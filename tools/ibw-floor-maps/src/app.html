@@ -1,0 +1,1760 @@
+<title>IBW 2026 Floor Maps</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/*FONTFACES*/
+/* Layout: one-screen tool. Top bar, map canvas on the left, a legend and details rail on the right; it stacks on phones. */
+:root {
+  --bg: #F6F5FA; --panel: #FFFFFF; --ink: #17151F; --muted: #6A6680; --line: #E3E1EC;
+  --accent: #D92E85; --accent-ink: #FFFFFF; --chip: #EFEDF7; --hover: #F1EFF8;
+  --irid: linear-gradient(90deg, #FFE14D, #FF9466, #FF5FA8, #A58BFF, #45CFF0, #D4F040);
+  --display: 'Jost', 'Segoe UI', system-ui, sans-serif;
+  --body: 'Jost', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #050507; --panel: #0E0E12; --ink: #F4F4F6; --muted: #9C9CA8; --line: #25252D;
+  --accent: #FF5FA8; --accent-ink: #050507; --chip: #1A1A21; --hover: #16161C; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #050507; --panel: #0E0E12; --ink: #F4F4F6; --muted: #9C9CA8; --line: #25252D;
+  --accent: #FF5FA8; --accent-ink: #050507; --chip: #1A1A21; --hover: #16161C; color-scheme: dark }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 13px; }
+* { box-sizing: border-box; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.app { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100%; }
+[hidden] { display: none !important; }
+svg.map [data-k] { cursor: pointer; }
+svg.map [data-k]:hover { filter: brightness(1.12) drop-shadow(0 0 3px rgba(255,255,255,.35)); }
+svg.map polygon.zone:hover { filter: brightness(1.12); }
+.bar { display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; padding-block: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  border-bottom: 1px solid var(--line); background: var(--panel); position: relative; }
+.bar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--irid); opacity: .9; }
+.brand { display: flex; flex-direction: column; line-height: 1.1; min-width: 0; }
+.brand .eyebrow { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.brand .name { font-family: var(--display); font-style: italic; font-weight: 400; font-size: 19px; letter-spacing: -.01em; }
+.brand .name b { font-weight: 700; }
+.brand .name em { font-weight: 600; font-size: 12px; letter-spacing: .02em; text-transform: uppercase; background: var(--ink); color: var(--panel); padding: 2px 9px 2px 7px; margin-left: 4px; display: inline-block; transform: skewX(-14deg); vertical-align: 3px; }
+.tabs { display: flex; gap: 4px; background: var(--chip); padding: 3px; border-radius: 10px; flex-wrap: wrap; }
+.tab { border: 0; background: transparent; padding: 7px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.tab small { font-weight: 500; opacity: .8; margin-left: 4px; }
+.tab[aria-selected="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.spacer { flex: 1; }
+.seg { display: flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+.seg button { border: 0; background: transparent; padding: 7px 11px; cursor: pointer; font-weight: 600; font-size: 12px; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
+.btn { border: 1px solid var(--line); background: var(--panel); padding: 8px 14px; border-radius: 9px; cursor: pointer; font-weight: 700; font-size: 12.5px; display: inline-flex; align-items: center; gap: 8px; }
+.btn:hover { background: var(--hover); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.btn.primary:hover { filter: brightness(1.08); background: var(--accent); }
+.btn:disabled { opacity: .5; cursor: progress; }
+.btn.icon { padding: 8px 10px; }
+.btn .deg { font-family: var(--mono); font-weight: 600; min-width: 4ch; text-align: right; color: var(--muted); }
+.btn.icon .sun { display: none; }
+:root[data-theme="dark"] .btn.icon .sun { display: block; }
+:root[data-theme="dark"] .btn.icon .moon { display: none; }
+
+.main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; min-height: 0; overflow: hidden; }
+.stage { position: relative; min-height: 0; overflow: hidden; touch-action: none; }
+.stage svg.map { width: 100%; height: 100%; display: block; cursor: grab; user-select: none; }
+.stage svg.map.dragging { cursor: grabbing; }
+.stage canvas.three { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+.stage canvas.three:active { cursor: grabbing; }
+.stage canvas.three[hidden], .stage svg.map[hidden] { display: none; }
+.loading3d { position: absolute; inset: 0; display: grid; place-items: center; color: #B4B4BE; font-size: 13px; background: #050507; }
+.hint3d .narrow { display: none; }
+@media (max-width: 640px) { .hint3d .wide { display: none; } .hint3d .narrow { display: inline; } }
+.hint3d { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); padding: 6px 12px; border-radius: 99px; background: rgba(8,8,12,.75); color: #C9C9D2; font-size: 11.5px; white-space: nowrap; pointer-events: none; max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis; }
+.zoom { position: absolute; right: max(12px, env(safe-area-inset-right, 0px)); top: 12px; display: flex; flex-direction: column; gap: 4px; }
+.zoom button { width: 34px; height: 34px; border-radius: 9px; border: 1px solid rgba(128,128,150,.35); background: rgba(20,19,28,.72); color: #fff; cursor: pointer; font-size: 16px; font-weight: 700; backdrop-filter: blur(6px); }
+.stage.day .zoom button { background: rgba(255,255,255,.85); color: #17151F; }
+.caption { position: absolute; left: max(12px, env(safe-area-inset-left, 0px)); bottom: 12px; font-family: var(--mono); font-size: 10.5px; padding: 5px 9px; border-radius: 7px; background: rgba(20,19,28,.72); color: #CFCBE6; backdrop-filter: blur(6px); max-width: calc(100% - 80px); }
+.stage.day .caption { background: rgba(255,255,255,.85); color: #514D66; }
+.tip { position: absolute; pointer-events: none; background: #0B0A12; color: #fff; padding: 6px 9px; border-radius: 7px; font-size: 12px; font-weight: 600; white-space: nowrap; transform: translate(-50%, calc(-100% - 12px)); box-shadow: 0 4px 16px rgba(0,0,0,.35); z-index: 3; }
+.tip small { display: block; font-weight: 500; color: #B9B5D0; font-size: 11px; }
+
+.rail { border-left: 1px solid var(--line); background: var(--panel); overflow: auto; min-height: 0; display: flex; flex-direction: column; }
+.rail.picked .detail { order: -1; }
+.rail .detail { order: 2; }
+.rail section { padding: 16px; border-bottom: 1px solid var(--line); }
+.rail h2 { font-family: var(--display); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+.rail h2 button { border: 0; background: none; color: var(--accent); font-size: 11px; letter-spacing: 0; text-transform: none; cursor: pointer; font-weight: 600; padding: 0; }
+.legend-group { margin-bottom: 12px; }
+.legend-group:last-child { margin-bottom: 0; }
+.legend-group h3 { font-size: 11px; font-weight: 600; color: var(--muted); margin: 0 0 4px; }
+.lg { display: grid; grid-template-columns: 18px 1fr auto 26px; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 7px; cursor: pointer; border: 0; background: none; width: 100%; text-align: left; }
+.lg:hover { background: var(--hover); }
+.lg.focus { background: var(--chip); box-shadow: inset 0 0 0 1px var(--accent); }
+.lg.off { opacity: .4; }
+.lg .sw { width: 16px; height: 12px; border-radius: 3px; }
+.lg .ct { font-family: var(--mono); font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.lg .eye { border: 0; background: none; cursor: pointer; color: var(--muted); padding: 2px; border-radius: 5px; display: grid; place-items: center; }
+.lg .eye:hover { color: var(--ink); background: var(--line); }
+.toggles { display: flex; flex-wrap: wrap; gap: 6px; }
+.chipbtn { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 5px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+.chipbtn[aria-pressed="true"] { background: var(--chip); border-color: var(--accent); }
+
+.detail h3 { font-family: var(--display); font-size: 19px; font-weight: 800; margin: 0 0 2px; text-wrap: balance; }
+.detail .kind { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.detail .kind i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 12px 0; font-size: 12.5px; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.detail p { line-height: 1.55; margin: 0 0 12px; color: var(--ink); }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.shots button { padding: 0; border: 0; border-radius: 8px; overflow: hidden; cursor: zoom-in; aspect-ratio: 16/9; background: var(--chip); }
+.shots img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.shots button:only-child { grid-column: span 2; }
+.dir { display: flex; flex-direction: column; gap: 2px; }
+.dir button { display: grid; grid-template-columns: 52px 1fr auto; gap: 8px; align-items: center; border: 0; background: none; text-align: left; padding: 5px 6px; border-radius: 7px; cursor: pointer; }
+.dir button:hover { background: var(--hover); }
+.dir code { font-family: var(--mono); font-size: 11px; font-weight: 600; padding: 2px 5px; border-radius: 5px; color: #0B0A12; text-align: center; }
+.dir span { font-size: 12.5px; }
+.dir em { font-style: normal; color: var(--muted); font-size: 11.5px; }
+.hint { color: var(--muted); line-height: 1.5; margin: 0 0 10px; }
+.back { border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0; font-weight: 600; font-size: 12px; margin-bottom: 10px; }
+
+/* export drawer */
+.scrim { position: fixed; inset: 0; background: rgba(8,7,14,.55); display: grid; place-items: center; z-index: 20; padding: 16px; }
+.dialog { background: var(--panel); color: var(--ink); border-radius: 16px; width: min(980px, 100%); max-height: calc(100% - 16px); overflow: auto; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+.dialog .pv { background: #08070E; display: grid; place-items: center; padding: 20px; min-height: 320px; position: relative; }
+.dialog .pv img { max-width: 100%; max-height: 64vh; box-shadow: 0 10px 40px rgba(0,0,0,.6); background-image: repeating-conic-gradient(#2a2838 0 25%, #1c1a27 0 50%); background-size: 16px 16px; }
+.dialog .pv .dims { position: absolute; left: 14px; bottom: 12px; font-family: var(--mono); font-size: 11px; color: #B9B5D0; }
+.dialog form { padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.dialog h2 { font-family: var(--display); font-weight: 800; font-size: 20px; margin: 0; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field > label, .field > .lbl { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.field select, .field input[type=number] { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); width: 100%; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.checks { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.checks label { display: flex; gap: 6px; align-items: center; font-size: 12.5px; cursor: pointer; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.status { font-size: 12px; color: var(--muted); min-height: 1.4em; line-height: 1.4; }
+.status.err { color: #E5484D; }
+/* version history: a timeline drawer on the right */
+.drawer { position: fixed; inset: 0; background: rgba(8,7,14,.45); z-index: 25; display: flex; justify-content: flex-end; }
+.drawer .sheet { background: var(--panel); color: var(--ink); width: min(440px, 100%); height: 100%; overflow: auto; box-shadow: -20px 0 60px rgba(0,0,0,.35);
+  padding-block: 18px 28px; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); }
+.sheet header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 6px; }
+.sheet h2 { font-family: var(--display); font-weight: 800; font-size: 20px; margin: 0; flex: 1; }
+.sheet .lead { color: var(--muted); line-height: 1.5; margin: 0 0 14px; font-size: 12.5px; }
+.sheet .filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.tl { list-style: none; margin: 0; padding: 0; position: relative; }
+.tl::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+.tl > li { position: relative; padding: 0 0 18px 28px; }
+.tl > li::before { content: ""; position: absolute; left: 1px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--panel); border: 2px solid var(--muted); }
+.tl > li.snap::before { border-color: var(--accent); background: var(--accent); }
+.tl > li.on::before { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent); }
+.tl > li.back { opacity: .62; }
+.tl > li.day { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; padding: 2px 0 12px 0; background: var(--panel); position: relative; z-index: 1; }
+.tl > li.day::before { display: none; }
+.tl .meta { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.tl .vn { font-family: var(--mono); font-weight: 600; font-size: 11.5px; background: var(--chip); padding: 1px 6px; border-radius: 5px; }
+.tl time { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.tl .tag { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tl .tag.now { color: var(--accent); }
+.tl h3 { font-size: 14px; font-weight: 700; margin: 4px 0 4px; text-wrap: balance; }
+.tl ul { margin: 0; padding-left: 16px; color: var(--muted); line-height: 1.5; font-size: 12.5px; }
+.tl .open { margin-top: 8px; padding: 6px 11px; font-size: 12px; }
+.verbar { position: absolute; left: max(12px, env(safe-area-inset-left, 0px)); top: 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; max-width: calc(100% - 80px);
+  padding: 7px 8px 7px 12px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 12px; box-shadow: 0 6px 20px rgba(0,0,0,.3); z-index: 2; }
+.verbar span { min-width: 0; }
+.verbar button { border: 0; border-radius: 7px; padding: 5px 10px; background: rgba(0,0,0,.22); color: inherit; font-weight: 700; font-size: 12px; cursor: pointer; }
+.verbar button:hover { background: rgba(0,0,0,.34); }
+.lightbox { position: fixed; inset: 0; background: rgba(5,4,10,.88); z-index: 30; display: grid; place-items: center; padding: 24px; cursor: zoom-out; }
+.lightbox img { max-width: 100%; max-height: 100%; border-radius: 10px; }
+
+@media (max-width: 860px) {
+  .app { height: auto; min-height: 100%; }
+  .app { grid-template-rows: auto auto; }
+  .main { grid-template-columns: 1fr; overflow: visible; }
+  .stage { height: 62vh; min-height: 360px; }
+  .rail { border-left: 0; border-top: 1px solid var(--line); overflow: visible; }
+  .dialog { grid-template-columns: 1fr; }
+  .dialog .pv { min-height: 220px; }
+  .tab { padding: 7px 10px; }
+}
+@media (prefers-reduced-motion: no-preference) { .tab, .lg, .btn { transition: background .15s, color .15s, box-shadow .15s; } }
+</style>
+
+<div class="app">
+  <header class="bar">
+    <div class="brand"><span class="eyebrow">India Blockchain Week</span><span class="name"><b>IBW</b> 2026 <em>Floor Maps</em></span></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="spacer"></div>
+    <div class="seg" role="group" aria-label="Map style">
+      <button type="button" data-style="navigate" aria-pressed="true">Navigate</button>
+      <button type="button" data-style="night" aria-pressed="false">Detailed</button>
+      <button type="button" data-style="3d" aria-pressed="false">3D</button>
+    </div>
+    <button class="btn" type="button" id="rotate" title="Rotate 90° clockwise (R)" aria-label="Rotate the map 90° clockwise">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5A8 8 0 1 1 17.4 5.6"/><path d="M20.5 3.5v5h-5"/></svg>
+      Rotate <span class="deg" id="turn-deg">0°</span>
+    </button>
+    <button class="btn" type="button" id="open-history" title="Version history">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 4v4.5h4.5"/><path d="M12 7.5V12l3 2"/></svg>
+      History
+    </button>
+    <button class="btn icon" type="button" id="theme" aria-label="Switch to light mode" title="Light / dark">
+      <svg class="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      <svg class="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+    </button>
+    <button class="btn primary" type="button" id="open-export">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v8m0 0 3.5-3.5M8 10 4.5 6.5M2.5 13.5h11"/></svg>
+      Export
+    </button>
+  </header>
+  <div class="main">
+    <div class="stage" id="stage">
+      <svg class="map" id="map" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Floor map"></svg>
+      <canvas class="three" id="three" hidden aria-label="3D floor model"></canvas>
+      <div class="loading3d" id="loading3d" hidden>Building the 3D model…</div>
+      <div class="hint3d" id="hint3d" hidden><span class="wide">Drag to turn · right-drag or two fingers to move · scroll or pinch to zoom</span><span class="narrow">Drag to turn · pinch to zoom · two fingers to move</span></div>
+      <div class="tip" id="tip" hidden></div>
+      <div class="caption" id="caption"></div>
+      <div class="verbar" id="verbar" hidden><span id="verbar-txt"></span><button type="button" id="ver-latest">Back to latest</button></div>
+      <div class="zoom">
+        <button type="button" id="z-in" aria-label="Zoom in">+</button>
+        <button type="button" id="z-out" aria-label="Zoom out">−</button>
+        <button type="button" id="z-fit" aria-label="Fit map" style="font-size:12px">⤢</button>
+      </div>
+    </div>
+    <aside class="rail">
+      <section class="detail" id="detail"></section>
+      <section>
+        <h2>Legend <button type="button" id="show-all">Show all</button></h2>
+        <div id="legend"></div>
+      </section>
+      <section id="labels-sec">
+        <h2>Labels</h2>
+        <div class="toggles">
+          <button type="button" class="chipbtn" id="tg-zones" aria-pressed="true">Area names</button>
+          <button type="button" class="chipbtn" id="tg-codes" aria-pressed="true">Booth codes</button>
+          <button type="button" class="chipbtn" id="tg-furn" aria-pressed="true">Furniture</button>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<div class="scrim" id="export" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="ex-title">
+    <div class="pv"><img id="ex-preview" alt="Export preview"><span class="dims" id="ex-dims"></span></div>
+    <form id="ex-form">
+      <h2 id="ex-title">Export map</h2>
+      <div class="field">
+        <label for="ex-map">Map</label>
+        <select id="ex-map"></select>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="ex-layout">Layout</label>
+          <select id="ex-layout">
+            <option value="sheet">Poster with title & legend</option>
+            <option value="map">Map only</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ex-style">Style</label>
+          <select id="ex-style">
+            <option value="navigate">Navigate</option>
+            <option value="navLight">Navigate (white)</option>
+            <option value="night">Detailed (dark)</option>
+            <option value="day">Detailed (white)</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="ex-turn">Rotation</label>
+        <select id="ex-turn">
+          <option value="0">0° · as drawn</option>
+          <option value="90">90° clockwise</option>
+          <option value="180">180° · upside down</option>
+          <option value="270">270° · 90° anticlockwise</option>
+        </select>
+      </div>
+      <div class="field" id="f-size">
+        <label for="ex-size">Size</label>
+        <select id="ex-size">
+          <optgroup label="Print · 300 dpi">
+            <option value="A3L">A3 landscape · 4961 × 3508</option>
+            <option value="A2L" selected>A2 landscape · 7016 × 4961</option>
+            <option value="A1L">A1 landscape · 9933 × 7016</option>
+            <option value="A2P">A2 portrait · 4961 × 7016</option>
+            <option value="A1P">A1 portrait · 7016 × 9933</option>
+          </optgroup>
+          <optgroup label="Ratios">
+            <option value="R23">2:3 portrait · 4000 × 6000</option>
+            <option value="R32">3:2 landscape · 6000 × 4000</option>
+            <option value="R169">16:9 screen · 3840 × 2160</option>
+            <option value="R916">9:16 standee · 2160 × 3840</option>
+          </optgroup>
+          <option value="custom">Custom size…</option>
+        </select>
+      </div>
+      <div class="row2" id="f-custom" hidden>
+        <div class="field"><label for="ex-w">Width px</label><input type="number" id="ex-w" min="400" max="16000" value="6000"></div>
+        <div class="field"><label for="ex-h">Height px</label><input type="number" id="ex-h" min="400" max="16000" value="4000"></div>
+      </div>
+      <div class="field" id="f-scale" hidden>
+        <label for="ex-scale">Resolution</label>
+        <select id="ex-scale">
+          <option value="3">Medium · 3×</option>
+          <option value="6" selected>High · 6×</option>
+          <option value="9">Very high · 9×</option>
+        </select>
+      </div>
+      <label class="checks" id="c-print"><span><input type="checkbox" id="ex-print" checked> Work-file size <b id="ex-print-size"></b></span></label>
+      <div class="field">
+        <span class="lbl">Include</span>
+        <div class="checks">
+          <label id="c-legend"><input type="checkbox" id="ex-legend" checked> Legend</label>
+          <label id="c-title"><input type="checkbox" id="ex-titleblock" checked> Title</label>
+          <label id="c-scale"><input type="checkbox" id="ex-scalebar" checked> Scale bar</label>
+          <label id="c-transp" hidden><input type="checkbox" id="ex-transparent"> Transparent background</label>
+        </div>
+      </div>
+      <p class="status" id="ex-note">The export uses the layers and labels currently shown on the map.</p>
+      <div class="actions">
+        <button class="btn primary" type="submit" id="ex-png">Download PNG</button>
+        <button class="btn" type="button" id="ex-svg">Download SVG (vector)</button>
+        <div class="spacer"></div>
+        <button class="btn" type="button" id="ex-close">Close</button>
+      </div>
+      <p class="status" id="ex-status" role="status"></p>
+    </form>
+  </div>
+</div>
+<div class="drawer" id="history" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="hist-title">
+    <header><h2 id="hist-title">Version history</h2><button class="btn" type="button" id="hist-close">Close</button></header>
+    <p class="lead">Every published version, newest first. Versions with a saved map open on the map: rotate, compare and export them like the latest. They are drawn with today's map engine, so only their content (spaces, names, colours, booths) is as it was.</p>
+    <div class="filters">
+      <button type="button" class="chipbtn" id="hist-all" aria-pressed="true">All versions</button>
+      <button type="button" class="chipbtn" id="hist-snaps" aria-pressed="false">Only versions you can open</button>
+    </div>
+    <ol class="tl" id="hist-list"></ol>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""></div>
+
+<script>
+/*FONTDATA*/
+/*SPONSORDATA*/
+/*DATA*/
+/*HISTORYDATA*/
+</script>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('ibwmap:' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('ibwmap:' + k, JSON.stringify(v)); } catch {} },
+};
+
+// ---------- palettes ----------
+// IBW brand colours, sampled from the cube logo in the IBW 2026 sponsor reel.
+const BRAND = {yellow: '#FFE14D', pink: '#FF5FA8', cyan: '#45CFF0', orange: '#FF9466', lime: '#D4F040', mint: '#5EE6C4', violet: '#A58BFF', emerald: '#04503B', peach: '#FEC978', white: '#FFFFFF', black: '#050507'};
+const KIND_HUE = {hall: 'yellow', lounge: 'pink', meet: 'cyan', fnb: 'orange'};
+const PAL = {
+  // 3D: the Navigate content as an orbitable model (see the 3D model section).
+  get '3d'() { return {...PAL[st.theme === 'light' ? 'navLight' : 'navigate'], three: true}; },
+  // Wayfinding style: black ground, white line-art walls, solid brand-colour destinations.
+  navigate: {
+    nav: true, bg: BRAND.black, road: 'none', roadEdge: '#E6E6EC', lawn: 'none', lawnEdge: '#3A3A44', site: '#4A4A55', plinth: 'none',
+    building: BRAND.black, wall: '#F4F4F6', text: '#FFFFFF', muted: '#A2A2AE', faint: '#55555F', itemStroke: BRAND.black,
+    zone: {hall: BRAND.black, lounge: BRAND.black, meet: BRAND.black, circ: BRAND.black, fnb: BRAND.black, service: '#0B0B0F', wash: BRAND.black, vert: BRAND.black, room: BRAND.black},
+    zoneLine: 'rgba(240,240,246,.6)', hatch: '#202027', seat: 'rgba(255,255,255,.3)', furn: 'rgba(255,255,255,.2)', furnLine: 'rgba(255,255,255,.42)',
+    entry: BRAND.lime, arrow: '#FFFFFF', flag: BRAND.lime, island: 'none', here: '#FF3D4F',
+    col: {stage: BRAND.black, titleBooth: BRAND.white, mainSponsor: BRAND.black, largeBooth: BRAND.violet, mediumBooth: BRAND.lime,
+      smallBooth: BRAND.pink, kiosk: BRAND.white, podcast: BRAND.mint, arch: BRAND.pink, branding: BRAND.orange, backdrop: BRAND.white,
+      massage: BRAND.pink, food: BRAND.orange, coffee: BRAND.peach, registration: BRAND.lime, greenRoom: BRAND.mint,
+      beanbags: 'rgba(255,255,255,.3)', table: 'rgba(255,255,255,.3)', console: 'rgba(255,255,255,.3)', camera: 'rgba(255,255,255,.3)'},
+  },
+  // White Navigate: the same solid colour blocks on paper, with dark line-art walls.
+  get navLight() {
+    const N = PAL.navigate, ink = '#17151F', soft = 'rgba(23,21,31,.22)';
+    return {...N, bg: '#FFFFFF', roadEdge: '#A8A6B8', lawnEdge: '#CFCDDA', site: '#B9B6CA', building: '#FFFFFF', wall: ink, text: ink, muted: '#5E5A72', faint: '#B4B1C4',
+      itemStroke: '#FFFFFF', zone: Object.fromEntries(Object.keys(N.zone).map(k => [k, k === 'service' ? '#F1F0F5' : '#FFFFFF'])),
+      gateInk: ink, zoneLine: 'rgba(23,21,31,.45)', hatch: '#E4E3EC', seat: soft, furn: 'rgba(23,21,31,.12)', furnLine: 'rgba(23,21,31,.32)', entry: ink, arrow: ink, here: '#E0283E',
+      col: {...N.col, stage: ink, mainSponsor: ink, titleBooth: '#E2E0EA', kiosk: '#E2E0EA', backdrop: '#E2E0EA', beanbags: soft, table: soft, console: soft, camera: soft}};
+  },
+  night: {
+    bg: '#0B0A12', road: '#191826', roadEdge: '#2E2C40', lawn: '#12251B', site: '#3A3752', plinth: '#14131D',
+    building: '#13121B', wall: '#3E3A58', text: '#F3F1FF', muted: '#8F8BAA', faint: '#5D5A78', itemStroke: '#0B0A12',
+    zone: {hall: '#1E1934', lounge: '#2A1830', meet: '#162236', circ: '#181724', fnb: '#2A1E17', service: '#100F17', wash: '#15141E', vert: '#15141E', room: '#15141E'},
+    zoneLine: '#433F5E', hatch: '#1B1A26', seat: '#5B5780', furn: '#3D3A55', furnLine: '#6A6690',
+    entry: '#FFFFFF', arrow: '#FF5A6A', flag: '#57E38A', island: '#1D1C2B', here: '#FF3D4F',
+  },
+  day: {
+    bg: '#FFFFFF', road: '#ECEBF2', roadEdge: '#D2D0DE', lawn: '#DCEFD9', site: '#B9B6CA', plinth: '#F2F1F6',
+    building: '#FAFAFC', wall: '#8E8AA6', text: '#15131F', muted: '#6A6680', faint: '#A9A6BC', itemStroke: '#FFFFFF',
+    zone: {hall: '#F0ECFF', lounge: '#FCEEF6', meet: '#EAF2FF', circ: '#F6F6FA', fnb: '#FFF2E8', service: '#EEEEF2', wash: '#F3F3F7', vert: '#F3F3F7', room: '#F3F3F7'},
+    zoneLine: '#C4C1D6', hatch: '#E0DFE8', seat: '#B4B0C8', furn: '#DAD8E6', furnLine: '#9C98B4',
+    entry: '#15131F', arrow: '#E5304A', flag: '#1FAE57', island: '#E3E2EA', here: '#E0283E',
+  },
+};
+const COL = {
+  stage: '#FFC53D', titleBooth: '#E040FB', mainSponsor: '#22D3EE', largeBooth: '#7C4DFF', mediumBooth: '#8BD450',
+  smallBooth: '#4FE0C2', kiosk: '#C7C3DB', podcast: '#B8F040', arch: '#FF5FA2', branding: '#FFA53D', backdrop: '#5B8CFF',
+  install: '#FF4FA3', massage: '#F9A8D4', easel: '#B8F040', food: '#FF7A45', coffee: '#D9A066', beanbags: '#FF6B8B', table: '#3CC8E6',
+  registration: '#FFD54F', greenRoom: '#6EE7B7', console: '#A3A0B8', camera: '#A3A0B8', led: '#FF4FA3',
+};
+const DARK_TEXT_ON = new Set(['largeBooth', 'titleBooth', 'backdrop']);
+const IRID = [BRAND.yellow, BRAND.orange, BRAND.pink, BRAND.violet, BRAND.cyan, BRAND.lime];
+const iridStops = () => IRID.map((c, i) => `<stop offset="${(i / (IRID.length - 1)).toFixed(3)}" stop-color="${c}"/>`).join('');
+const colFor = (t, P) => (P.col && P.col[t]) || COL[t];
+// Wayfinding colour of a zone, or null when it stays black line-art.
+// hue 'ink' is the text colour of the palette: a white block on the dark map, a black one on the light map.
+// A sponsor's space (`brand`) is a block in that sponsor's own colour.
+const zoneHue = (z, P) => P.nav && !z.navHide ? (z.brand || (z.hue === 'ink' ? P.text : BRAND[z.hue]) || BRAND[KIND_HUE[z.kind]] || null) : null;
+const inkOn = c => lum(c) > .18 ? BRAND.black : '#FFFFFF';
+const zoneFill = (z, P) => zoneHue(z, P) || P.zone[z.kind];
+// Sponsor logos keep their brand colours (the on-dark artwork) on a black badge, so they read on any colour block.
+// The badge is `h` × (logo height × 1.8); `maxW` caps its width. With a logo the map shows `logoName`, without the sponsor's name.
+const BADGE = {pad: .4, ar: L => L.ar + .8};
+const shownName = z => (z.logo && SPONSORS[z.logo] && z.logoName) || z.name;
+// On its own brand-colour block a logo is drawn in one ink instead (a `tint-<hex>` filter in the map's defs).
+const tintDef = c => `<filter id="tint-${c.slice(1)}" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feFlood flood-color="${c}"/><feComposite in2="SourceAlpha" operator="in"/></filter>`;
+function logoSVG(id, cx, cy, h, ink) {
+  const L = SPONSORS[id]; if (!L) return '';
+  const w = h * L.ar;
+  return `<image href="${L.src}" x="${(cx - w / 2).toFixed(2)}" y="${(cy - h / 2).toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" preserveAspectRatio="xMidYMid meet" filter="url(#tint-${ink.slice(1)})" pointer-events="none"/>`;
+}
+function badgeSVG(id, cx, cy, h, maxW = Infinity) {
+  const L = SPONSORS[id]; if (!L) return '';
+  if (h * BADGE.ar(L) > maxW) h = maxW / BADGE.ar(L);
+  const w = h * L.ar, pad = h * BADGE.pad, bw = w + pad * 2, bh = h + pad * 2;
+  return `<g pointer-events="none"><rect x="${(cx - bw / 2).toFixed(2)}" y="${(cy - bh / 2).toFixed(2)}" width="${bw.toFixed(2)}" height="${bh.toFixed(2)}" rx="${(bh * .22).toFixed(2)}" fill="${BRAND.black}"/>`
+    + `<image href="${L.src}" x="${(cx - w / 2).toFixed(2)}" y="${(cy - h / 2).toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" preserveAspectRatio="xMidYMid meet"/></g>`;
+}
+const LOGO_IMG = {};
+const logosReady = Promise.all(Object.entries(SPONSORS).map(([k, L]) => new Promise(res => { const im = new Image(); im.onload = im.onerror = res; im.src = L.src; LOGO_IMG[k] = im; })));
+
+// ---------- rotation ----------
+// The rotator turns a map clockwise in quarter turns. data.js stays in the drawing's frame; turnMap returns a turned copy.
+// Text stays upright: a room's name only stands on end when it no longer fits across the turned room.
+const norm90 = a => ((a + 90) % 180 + 180) % 180 - 90;
+const labelSize = (z, d) => (z.size || (z.small ? 4.6 : ({hall: 13, lounge: 10.5, meet: 8.5, circ: 8, fnb: 7.5}[z.kind] || 6.2))) * (d.labelScale || 1);
+function turnMap(d, deg) {
+  const q = ((deg / 90) % 4 + 4) % 4;
+  if (!q) return d;
+  const [vx, vy, vw, vh] = d.view, odd = q % 2 === 1;
+  const p = ([x, y]) => q === 1 ? [vx + vh - (y - vy), vy + (x - vx)] : q === 2 ? [vx + vw - (x - vx), vy + vh - (y - vy)] : [vx + (y - vy), vy + vw - (x - vx)];
+  const vec = ([x, y]) => q === 1 ? [-y, x] : q === 2 ? [-x, -y] : [y, -x];
+  const rect = ([x, y, w, h]) => { const [a, b] = [p([x, y]), p([x + w, y + h])]; return [Math.min(a[0], b[0]), Math.min(a[1], b[1]), odd ? h : w, odd ? w : h]; };
+  const box = ([x0, y0, x1, y1]) => { const [x, y, w, h] = rect([x0, y0, x1 - x0, y1 - y0]); return [x, y, x + w, y + h]; };
+  const path = s => s.replace(/(-?[\d.]+),(-?[\d.]+)/g, (_, x, y) => p([+x, +y]).join(','));
+  const DIRS = ['up', 'right', 'down', 'left'], dir = s => DIRS[(DIRS.indexOf(s) + q) % 4];
+  const quarter = it => it.h > it.w * 1.15 && it.t !== 'mainSponsor';
+  const zones = d.zones.map(z => {
+    const o = {...z}, pts = zonePts(z).map(p);
+    if (z.poly) o.poly = pts; else o.rect = rect(z.rect);
+    // A turned rect restarts at its new top-left corner, so its open edges move round by the quarter turns.
+    if (z.navOpen && !z.poly) o.navOpen = z.navOpen.map(j => (j + q) % 4);
+    for (const k of ['label', 'navAt', 'navLabel']) if (z[k]) o[k] = p(z[k]);
+    if (z.navBox) o.navBox = box(z.navBox);
+    if (z.callout) o.callout = {...z.callout, from: p(z.callout.from), at: p(z.callout.at)};
+    let rot = z.rot ? norm90(z.rot + deg) : 0;
+    if (odd && z.label) {
+      const xs = pts.map(v => v[0]), ys = pts.map(v => v[1]), bw = Math.max(...xs) - Math.min(...xs), bh = Math.max(...ys) - Math.min(...ys);
+      const words = shownName(z).toUpperCase().split(' '), br = z.detailBreak;
+      const tw = Math.max(...(br ? [words.slice(0, br), words.slice(br)] : [words]).map(l => l.join(' ').length)) * labelSize(z, d) * .7;
+      if (!rot && tw > bw * .92 && bh > bw) rot = -90;
+      else if (rot && tw > bh * .92 && tw <= bw * .92) rot = 0;
+    }
+    if (rot) o.rot = rot; else delete o.rot;
+    return o;
+  });
+  const items = d.items.map(it => {
+    const o = {...it};
+    if (it.cx != null) { [o.cx, o.cy] = p([it.cx, it.cy]); o.spin = (it.spin || 0) + deg; }
+    else if (it.w != null) {
+      [o.x, o.y, o.w, o.h] = rect([it.x, it.y, it.w, it.h]);
+      if (odd && it.rows) [o.rows, o.cols] = [it.cols, it.rows];
+      // 3D builders put an item's long side on x with its back wall at -z: keep that wall where the plan turns it.
+      o.yaw = (it.yaw || 0) + deg + (quarter(o) ? -90 : 0) - (quarter(it) ? -90 : 0);
+    } else [o.x, o.y] = p([it.x, it.y]);
+    if (it.dir) o.dir = dir(it.dir);
+    if (it.tag) o.tag = vec(it.tag);
+    if (it.a != null) o.a = it.a + deg;
+    return o;
+  });
+  const site = d.site && {...d.site, ...['boundary', 'road', 'lawn'].reduce((s, k) => (d.site[k] && (s[k] = path(d.site[k])), s), {}),
+    ...(d.site.plinth && {plinth: rect(d.site.plinth)}),
+    islands: (d.site.islands || []).map(g => { const [x, y, w, h] = rect([g.x, g.y, g.w, g.h]); return {...g, x, y, w, h}; })};
+  let here = null;
+  if (d.here) {
+    // The "you are here" pill sits under or over its dot, whichever side stays in the dot's room.
+    const [x, y] = p([d.here.x, d.here.y]), [ox, oy] = d.here.label ? vec([d.here.label[0] - d.here.x, d.here.label[1] - d.here.y]) : [0, 18];
+    const L = Math.hypot(ox, oy), room = zones.find(z => z.kind !== 'circ' && inPoly(x, y, zonePts(z))) || zones.find(z => inPoly(x, y, zonePts(z)));
+    const fits = s => !room || [[-28, -6], [28, -6], [-28, 6], [28, 6]].every(([a, b]) => inPoly(x + a, y + s * L + b, zonePts(room)));
+    const s = Math.abs(oy) >= Math.abs(ox) ? Math.sign(oy) : fits(1) || !fits(-1) ? 1 : -1;
+    here = {x, y, label: [x, y + s * L]};
+  }
+  return {...d, turned: deg, view: [vx, vy, odd ? vh : vw, odd ? vw : vh], site, zones, items, here, building: d.building.map(p),
+    labels: (d.labels || []).map(l => { const [x, y] = p([l.x, l.y]); return {...l, x, y, rot: l.rot ? norm90(l.rot + deg) : 0}; }),
+    routes: d.routes && d.routes.map(r => ({...r, p: r.p.map(p)}))};
+}
+
+// ---------- state ----------
+// `maps` is the latest data, or a saved version from HISTORY (`ver` names it); the rotation is remembered per map either way.
+const buildMaps = (list, ver = null) => list.map(m => { const base = m.build(), turn = (+store.get('turn:' + m.id, 0) || 0) % 360; return {...m, ver, base, turn, turned: {}, data: base}; });
+let maps = buildMaps(MAPS);
+// A map turned `deg` clockwise, built once per angle.
+const turnedData = (m, deg) => m.turned[deg] || (m.turned[deg] = turnMap(m.base, deg));
+const st = {
+  mapIdx: Math.max(0, maps.findIndex(m => m.id === store.get('map', 'ballroom-1'))),
+  style: ({navigate: 'navigate', night: 'night', day: 'night', '3d': '3d', iso: '3d'})[store.get('style2', 'navigate')] || 'navigate',
+  theme: store.get('theme', store.get('style2') === 'day' ? 'light' : 'dark'),
+  hidden: new Set(store.get('hidden', [])),
+  focusType: null,
+  sel: null,
+  zoneLabels: store.get('zoneLabels', true),
+  codes: store.get('codes', true),
+  furn: store.get('furn', true),
+  vb: null,
+  ver: null, // a saved version open from the history, or null for the latest
+};
+const cur = () => maps[st.mapIdx];
+// The palette for what's on screen: style tab × light/dark.
+const pk = () => st.style === 'night' ? (st.theme === 'light' ? 'day' : 'night') : st.style === 'navigate' ? (st.theme === 'light' ? 'navLight' : 'navigate') : '3d';
+const FURN = new Set(['seats', 'beanbags', 'table', 'lounge', 'meeting']);
+const isVisible = t => !st.hidden.has(t) && (st.furn || !FURN.has(t));
+
+// ---------- geometry ----------
+const zonePts = z => z.poly || [[z.rect[0], z.rect[1]], [z.rect[0] + z.rect[2], z.rect[1]], [z.rect[0] + z.rect[2], z.rect[1] + z.rect[3]], [z.rect[0], z.rect[1] + z.rect[3]]];
+const ptsStr = p => p.map(q => q.join(',')).join(' ');
+function inPoly(x, y, p) { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { if ((p[i][1] > y) !== (p[j][1] > y) && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; } return c; }
+const center = i => i.cx != null ? [i.cx, i.cy] : i.w != null ? [i.x + i.w / 2, i.y + i.h / 2] : [i.x, i.y];
+maps.forEach(m => { m.data = turnedData(m, m.turn); });
+function zoneOf(m, item) { const [x, y] = center(item); return m.zones.find(z => z.kind !== 'circ' && inPoly(x, y, zonePts(z))) || m.zones.find(z => inPoly(x, y, zonePts(z))); }
+function lum(hex) { const n = parseInt(hex.slice(1), 16); const c = [n >> 16, (n >> 8) & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; }
+const textOn = (t, fill, P) => P && P.nav ? (fill[0] === '#' && lum(fill) > .18 ? BRAND.black : '#FFFFFF')
+  : DARK_TEXT_ON.has(t) ? '#FFFFFF' : (lum(fill) > .3 ? '#0B0A12' : '#FFFFFF');
+// In the wayfinding style, furniture is a translucent tint: dark on a coloured block, light on black.
+const huedZoneCache = new WeakMap();
+function huedZoneAt(d, x, y, P) {
+  const z = d.zones.find(z => zoneHue(z, P) && inPoly(x, y, zonePts(z)));
+  return z ? zoneHue(z, P) : null;
+}
+function tintFor(d, it, P, a = .24) {
+  if (!huedZoneCache.has(it)) huedZoneCache.set(it, huedZoneAt(d, ...center(it), PAL.navigate));
+  return huedZoneCache.get(it) ? `rgba(5,5,7,${a})` : `rgba(255,255,255,${a + .04})`;
+}
+
+// ---------- SVG rendering (shared by screen and export) ----------
+function renderMapSVG(m, styleKey, opt = {}) {
+  const P = PAL[styleKey], d = m.data, out = [], nav = !!P.nav;
+  const interactive = !!opt.interactive;
+  const ida = (k) => interactive ? ` data-k="${k}"` : '';
+  const dim = (t) => interactive && st.focusType && st.focusType !== t ? ' opacity=".18"' : '';
+  const col = t => colFor(t, P);
+
+  out.push(`<defs>
+    <linearGradient id="irid" x1="0" y1="0" x2="1" y2="1">${iridStops()}</linearGradient>
+    <linearGradient id="iridV" x1="0" y1="0" x2="0" y2="1">${iridStops()}</linearGradient>
+    <pattern id="hatch-${styleKey}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="${P.zone.service}"/><line x1="0" y1="0" x2="0" y2="6" stroke="${P.hatch}" stroke-width="2.2"/></pattern>
+    ${nav ? [BRAND.black, '#FFFFFF'].map(tintDef).join('') : ''}
+  </defs>`);
+
+  // site
+  if (d.site) {
+    const s = d.site;
+    out.push(`<path d="${s.road}" fill="${P.road}" stroke="${P.roadEdge}" stroke-width="${nav ? 1.3 : 1}" stroke-linejoin="round"/>`);
+    out.push(`<path d="${s.lawn}" fill="${P.lawn}"${nav ? ` stroke="${P.lawnEdge}" stroke-width="1" stroke-dasharray="3 3"` : ''}/>`);
+    if (s.plinth) out.push(`<rect x="${s.plinth[0]}" y="${s.plinth[1]}" width="${s.plinth[2]}" height="${s.plinth[3]}" fill="${P.plinth}" stroke="${P.roadEdge}" stroke-width="1"/>`);
+    out.push(`<path d="${s.boundary}" fill="none" stroke="${P.site}" stroke-width="1" stroke-dasharray="5 4"/>`);
+    for (const g of s.islands) {
+      // Gates: in the wayfinding style the way in is lime and the way out is pink.
+      const gate = nav && g.io ? BRAND[g.io === 'in' ? 'lime' : 'pink'] : null;
+      const cx = g.x + g.w / 2, cy = g.y + g.h / 2, gt = g.h > g.w * 1.3 ? ` transform="rotate(-90 ${cx} ${cy})"` : '';
+      out.push(`<rect x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" rx="${g.r}" fill="${gate || P.island}" stroke="${gate ? P.bg : P.roadEdge}" stroke-width="${gate ? 2 : 1}"/>`);
+      if (gate) {
+        out.push(`<text x="${cx}" y="${cy - 1}" text-anchor="middle" font-family="Jost" font-weight="800" font-size="12.5" letter-spacing=".6" fill="${P.gateInk || P.bg}"${gt}>${esc(g.label.toUpperCase())}</text>`);
+        out.push(`<text x="${cx}" y="${cy + 12}" text-anchor="middle" font-family="Jost" font-weight="600" font-size="7.5" letter-spacing="1.6" fill="${P.gateInk || P.bg}"${gt}>${g.io === 'in' ? 'WAY IN' : 'WAY OUT'}</text>`);
+      } else out.push(`<text x="${cx}" y="${cy + 3.5}" text-anchor="middle" font-family="Jost" font-weight="800" font-size="10" letter-spacing="1.2" fill="${P.text}"${gt}>${esc(g.label.toUpperCase())}</text>`);
+    }
+  }
+  // building
+  out.push(`<polygon points="${ptsStr(d.building)}" fill="${P.building}" stroke="${P.wall}" stroke-width="2.2" stroke-linejoin="round"/>`);
+  // zones
+  d.zones.forEach((z, i) => {
+    if (nav && z.navDrop) return; // back-of-house and spare rooms: not on the visitor maps
+    const hue = zoneHue(z, P);
+    const fill = z.kind === 'service' ? `url(#hatch-${styleKey})` : zoneFill(z, P);
+    const stroke = hue ? P.bg : P.zoneLine, sw = hue ? 2.6 : 1.1;
+    // `navOpen` lists edges (point i to i+1) left undrawn in Navigate, so a corridor runs straight on into the next one.
+    const pts = zonePts(z), open = nav && z.navOpen;
+    out.push(`<polygon class="zone"${ida('z' + i)} points="${ptsStr(pts)}" fill="${fill}" stroke="${open ? 'none' : stroke}" stroke-width="${sw}" stroke-linejoin="round"${interactive && st.focusType ? ' opacity=".55"' : ''}/>`);
+    if (open) out.push(`<path d="${pts.map((p, j) => open.includes(j) ? '' : `M${p} L${pts[(j + 1) % pts.length]}`).join('')}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" pointer-events="none"/>`);
+  });
+  // Wayfinding: redraw the outer walls over the colour blocks so every block sits inside a white outline.
+  if (nav) out.push(`<polygon points="${ptsStr(d.building)}" fill="none" stroke="${P.wall}" stroke-width="2" stroke-linejoin="round" pointer-events="none"/>`);
+  if (interactive && st.sel && st.sel[0] === 'z') {
+    const z = d.zones[+st.sel.slice(1)];
+    if (z) out.push(nav
+      ? `<polygon points="${ptsStr(zonePts(z))}" fill="none" stroke="${P.bg}" stroke-width="7" pointer-events="none"/><polygon points="${ptsStr(zonePts(z))}" fill="none" stroke="#FFFFFF" stroke-width="3" pointer-events="none"/>`
+      : `<polygon points="${ptsStr(zonePts(z))}" fill="none" stroke="url(#irid)" stroke-width="3" pointer-events="none"/>`);
+  }
+
+  // items
+  const itemsOut = [], overlay = [];
+  d.items.forEach((it, i) => {
+    if (nav ? !navShows(d, it) : !isVisible(it.t)) return;
+    const k = 'i' + i, a = ida(k) + dim(it.t);
+    const tf = it.r ? ` transform="rotate(${it.r} ${it.x + it.w / 2} ${it.y + it.h / 2})"` : '';
+    const tint = nav ? tintFor(d, it, P) : null;
+    const boothSVG = () => {
+      const fill = col(it.t) || P.furn;
+      // Main sponsor booths get the iridescent edge in the wayfinding style.
+      const stroke = nav && it.t === 'mainSponsor' ? 'url(#irid)' : P.itemStroke;
+      const sw = nav ? (it.t === 'mainSponsor' ? 2 : Math.min(it.w, it.h) > 8 ? 1.3 : .8) : (Math.min(it.w, it.h) > 8 ? 1 : .6);
+      let shape;
+      if (it.thrust) {
+        const r = it.h * .22;
+        shape = `<path d="M${it.x + r},${it.y} H${it.x + it.w} V${it.y + it.h} H${it.x + r} Q${it.x - r * .6},${it.y + it.h / 2} ${it.x + r},${it.y} Z" fill="${fill}" stroke="${P.itemStroke}" stroke-width="1"/>`;
+      } else if (it.t === 'podcast' && it.w > 40) {
+        const c = it.w * .28;
+        shape = `<path d="M${it.x + c},${it.y} H${it.x + it.w - c} L${it.x + it.w},${it.y + c} V${it.y + it.h - c} L${it.x + it.w - c},${it.y + it.h} H${it.x + c} L${it.x},${it.y + it.h - c} V${it.y + c} Z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+      } else {
+        const rx = Math.min(it.w, it.h) > 14 ? 2.2 : 1;
+        shape = `<rect x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+      }
+      let label = '';
+      if (it.code && !nav && (st.codes || !interactive)) {
+        const vert = it.h > it.w * 1.35;
+        const L = vert ? it.h : it.w, S = vert ? it.w : it.h;
+        const fs = Math.min(S * .52, (L * .86) / (it.code.length * .66), it.t === 'stage' ? 9 : 11);
+        if (fs >= 2.6) {
+          const cx = it.x + it.w / 2, cy = it.y + it.h / 2;
+          label = `<text x="${cx}" y="${cy}" dy="${(fs * .36).toFixed(2)}" text-anchor="middle" font-family="Jost" font-weight="${nav ? 700 : 800}" font-size="${fs.toFixed(2)}" letter-spacing="${(fs * .03).toFixed(2)}" fill="${textOn(it.t, fill, P)}"${vert ? ` transform="rotate(-90 ${cx} ${cy})"` : ''} pointer-events="none">${esc(it.code)}</text>`;
+        }
+      }
+      return `<g class="it"${a}${tf}>${shape}${label}</g>`;
+    };
+    switch (it.t) {
+      case 'seats': {
+        const g = [], cw = it.w / it.cols, ch = it.h / it.rows;
+        for (let r = 0; r < it.rows; r++) for (let c = 0; c < it.cols; c++)
+          g.push(`<rect x="${(it.x + c * cw + cw * .14).toFixed(2)}" y="${(it.y + r * ch + ch * .18).toFixed(2)}" width="${(cw * .72).toFixed(2)}" height="${(ch * .62).toFixed(2)}" rx="${(Math.min(cw, ch) * .18).toFixed(2)}" fill="${tint || P.seat}"/>`);
+        itemsOut.push(`<g class="it"${a}><rect x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" fill="transparent"/>${g.join('')}</g>`);
+        break;
+      }
+      case 'beanbags': {
+        const g = [], cw = it.w / it.cols, ch = it.h / it.rows, r0 = Math.min(cw, ch) * .4;
+        for (let r = 0; r < it.rows; r++) for (let c = 0; c < it.cols; c++)
+          g.push(`<circle cx="${(it.x + cw * (c + .5)).toFixed(2)}" cy="${(it.y + ch * (r + .5)).toFixed(2)}" r="${r0.toFixed(2)}" fill="${tint || COL.beanbags}"/>`);
+        itemsOut.push(`<g class="it"${a}><rect x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" fill="transparent"/>${g.join('')}</g>`);
+        break;
+      }
+      case 'table': {
+        let g = `<circle cx="${it.cx}" cy="${it.cy}" r="${it.r}" fill="${tint || COL.table}" stroke="${nav ? 'none' : P.itemStroke}" stroke-width=".8"/>`;
+        if (it.seats) { const s = it.r * .55; chairAngles(it).forEach(an => { const rr = it.r * 1.45; g += `<rect x="${(it.cx + Math.cos(an) * rr - s / 2).toFixed(2)}" y="${(it.cy + Math.sin(an) * rr - s / 2).toFixed(2)}" width="${s.toFixed(2)}" height="${s.toFixed(2)}" rx="${(s * .3).toFixed(2)}" fill="${tint || P.furnLine}"/>`; }); }
+        itemsOut.push(`<g class="it"${a}>${g}</g>`);
+        break;
+      }
+      case 'console': case 'camera':
+        if (!nav) { itemsOut.push(boothSVG()); break; }
+        // falls through: tinted like furniture in the wayfinding style
+      case 'lounge': case 'meeting': {
+        const fill = nav ? tint : it.t === 'meeting' ? P.furnLine : P.furn;
+        itemsOut.push(`<rect class="it"${a} x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" rx="${Math.min(it.w, it.h) * .22}" fill="${fill}" stroke="${nav ? 'none' : P.furnLine}" stroke-width=".8"${tf}/>`);
+        break;
+      }
+      case 'stageSet':
+        itemsOut.push(`<rect class="it"${a} x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" fill="none" stroke="${nav ? tintFor(d, it, P, .5) : P.wall}" stroke-width="2.4" stroke-dasharray="2 2"/>`);
+        break;
+      case 'led':
+        overlay.push(`<rect class="it"${a} x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" rx="1" fill="url(#${it.h > it.w ? 'iridV' : 'irid'})"${nav ? ` stroke="${P.bg}" stroke-width=".8"` : ''}/>`);
+        break;
+      case 'flag':
+        overlay.push(`<g class="it"${a}><line x1="${it.x}" y1="${it.y}" x2="${it.x}" y2="${it.y - 15}" stroke="${P.muted}" stroke-width="1.2"/><path d="M${it.x},${it.y - 15} l13,3.5 l-13,4.5 z" fill="${P.flag}"/></g>`);
+        break;
+      case 'arrow': {
+        const c = it.vip ? (nav ? BRAND.yellow : COL.stage) : P.arrow;
+        overlay.push(`<path class="it"${a} d="M-9,-3 L2,-3 L2,-7 L10,0 L2,7 L2,3 L-9,3 Z" fill="${c}" transform="translate(${it.x} ${it.y}) rotate(${it.a})"/>`);
+        break;
+      }
+      case 'entry': {
+        const rot = {up: -90, down: 90, left: 180, right: 0}[it.dir] || 0;
+        if (nav) {
+          // Big lime door marker; only a door with its own `tagText` (the Binance Stage Entry) gets a tag, on the approach side.
+          const [ox, oy] = {up: [0, 1], down: [0, -1], left: [1, 0], right: [-1, 0]}[it.dir] || [0, 1];
+          // A tag beside the door starts just clear of it and reads away from it, so a long name never runs over the marker.
+          // If that lands on a colour block (a turned map can put one there), the tag moves under or over the marker.
+          const txt = it.tagText || '', tw = txt.length * 5.9;
+          const place = ([tdx, tdy]) => { const side = Math.abs(tdx) > Math.abs(tdy) ? Math.sign(tdx) : 0;
+            return {tx: side ? it.x + side * 13 : it.x + tdx, ty: it.y + tdy + 2.6, side, anchor: side > 0 ? 'start' : side < 0 ? 'end' : 'middle'}; };
+          // Room names drawn as plain text count as taken too.
+          const names = d.zones.filter(z => z.label && !z.navHide && (z.kind !== 'service' || z.keep) && !zoneHue(z, PAL.navigate)).map(z => {
+            const sz = labelSize(z, d), hw = z.name.length * sz * .36 + 2, hh = sz * .7 + 2, [lx, ly] = z.label;
+            return z.rot ? [lx - hh, ly - hw, lx + hh, ly + hw] : [lx - hw, ly - hh, lx + hw, ly + hh]; });
+          const clear = c => { const xa = c.side > 0 ? c.tx : c.side < 0 ? c.tx - tw : c.tx - tw / 2;
+            return [0, .5, 1].every(f => [-6, -1].every(dy => !huedZoneAt(d, xa + f * tw, c.ty + dy, PAL.navigate)))
+              && !names.some(([a, b2, c2, e]) => xa < c2 && xa + tw > a && c.ty - 7 < e && c.ty > b2); };
+          const tries = [it.tag || [ox * 24, oy * 18], [0, 19], [0, -14]].map(place);
+          const {tx, ty, anchor} = tries.find(clear) || tries[0];
+          overlay.push(`<g class="it"${a}><circle cx="${it.x}" cy="${it.y}" r="10" fill="${P.entry}" stroke="${P.bg}" stroke-width="2"/><path d="M-3.4,-4.6 L2.4,0 L-3.4,4.6" fill="none" stroke="${P.bg}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(${it.x} ${it.y}) rotate(${rot})"/>`
+            + (txt && `<text x="${tx}" y="${ty}" text-anchor="${anchor}" font-family="Jost" font-weight="800" font-size="7.5" letter-spacing="1" fill="${P.entry}" paint-order="stroke" stroke="${P.bg}" stroke-width="2.4">${esc(txt)}</text>`) + '</g>');
+        } else overlay.push(`<g class="it"${a} transform="translate(${it.x} ${it.y})"><circle r="8" fill="${P.entry}"/><path d="M-3,-4 L2,0 L-3,4" fill="none" stroke="${P.bg}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="rotate(${rot})"/></g>`);
+        break;
+      }
+      case 'install': {
+        const cx = it.x + it.w / 2, cy = it.y + it.h / 2;
+        overlay.push(`<g class="it"${a} transform="rotate(${it.r} ${cx} ${cy})"><rect x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" rx="3" fill="url(#irid)"/>${st.codes || !interactive ? `<text x="${cx}" y="${cy + 3.3}" text-anchor="middle" font-family="Jost" font-weight="800" font-style="italic" font-size="9" fill="#0B0A12">IBW</text>` : ''}</g>`);
+        break;
+      }
+      default: itemsOut.push(boothSVG());
+    }
+  });
+  out.push(itemsOut.join(''), overlay.join(''));
+  if (interactive && st.sel && st.sel[0] === 'i') {
+    const it = d.items[+st.sel.slice(1)];
+    if (it) {
+      const [cx, cy] = center(it);
+      const r = Math.max(it.cx != null ? it.r + 5 : Math.max(it.w || 0, it.h || 0) / 2 + 7, 9);
+      out.push(nav
+        ? `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${P.bg}" stroke-width="5.5" pointer-events="none"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#FFFFFF" stroke-width="2.5" pointer-events="none"/>`
+        : `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="url(#irid)" stroke-width="2.5" pointer-events="none"/>`);
+    }
+  }
+
+  // zone labels
+  if (opt.zoneLabels ?? st.zoneLabels) {
+    const L = [];
+    d.zones.forEach(z => {
+      if (nav && (z.navHide || z.navDrop || z.kind === 'service' && !z.keep)) return;
+      if (nav && zoneHue(z, P)) { L.push(z.callout ? fitLabel({...z, name: z.callout.box}, d, z.hue === 'ink' ? P.bg : BRAND.black) + calloutSVG(z, P) : fitLabel(z, d, inkOn(zoneHue(z, P)))); return; }
+      if (z.callout) { const zp = zonePts(z), cx = zp.reduce((t, q) => t + q[0], 0) / zp.length, cy = zp.reduce((t, q) => t + q[1], 0) / zp.length; L.push(`<text x="${cx}" y="${cy + 2.2}" text-anchor="middle" font-family="Jost" font-weight="700" font-size="6.2" letter-spacing=".5" fill="${P.muted}" pointer-events="none">${esc(z.callout.box)}</text>` + calloutSVG(z, P)); return; }
+      if (!z.label) return;
+      const size = labelSize(z, d);
+      const hue = zoneHue(z, P), quiet = z.kind === 'service' || z.kind === 'wash' || z.kind === 'vert';
+      const fg = hue ? BRAND.black : quiet ? P.muted : P.text, subFg = hue ? 'rgba(5,5,7,.72)' : P.muted;
+      const halo = hue ? ` stroke="${hue}" stroke-width="${(size * .34).toFixed(2)}"` : ` stroke="${P.bg}" stroke-opacity=".55" stroke-width="${(size * .28).toFixed(2)}"`;
+      const [x, y] = z.label;
+      const tf = z.rot ? ` transform="rotate(${z.rot} ${x} ${y})"` : '';
+      // A long name can break onto two lines after word `detailBreak`, centred on the label point.
+      const words = shownName(z).toUpperCase().split(' '), br = z.detailBreak;
+      const lines = br && br < words.length ? [words.slice(0, br).join(' '), words.slice(br).join(' ')] : [words.join(' ')];
+      const name = lines.map((l, i) => i ? `<tspan x="${x}" dy="${(size * 1.1).toFixed(2)}">${esc(l)}</tspan>` : esc(l)).join('');
+      let s = `<text x="${x}" y="${(y - (lines.length - 1) * size * .55).toFixed(2)}" text-anchor="middle" font-family="Jost" font-weight="${size > 7 ? 800 : 700}" font-size="${size}" letter-spacing="${(size * (nav ? .05 : .08)).toFixed(2)}" fill="${fg}"${tf} pointer-events="none" paint-order="stroke"${halo}>${name}`;
+      if (nav) {} // names only in the wayfinding style
+      else if (z.sub && z.inline) s += `<tspan dx="${(size * .5).toFixed(2)}" font-family="IBM Plex Mono" font-weight="600" font-size="${(size * .62).toFixed(2)}" letter-spacing="0" fill="${subFg}">${esc(z.sub.toUpperCase())}</tspan>`;
+      else if (z.sub) s += `<tspan x="${x}" dy="${(size * 1.15).toFixed(2)}" font-family="IBM Plex Mono" font-weight="600" font-size="${(size * .62).toFixed(2)}" letter-spacing="0" fill="${subFg}">${esc(z.sub)}</tspan>`;
+      s += '</text>';
+      // A sponsor logo sits over the name (or under it, `logoUnder`), no wider than the room.
+      if (z.logo) {
+        const zp = zonePts(z), ext = k => Math.max(...zp.map(q => q[k])) - Math.min(...zp.map(q => q[k]));
+        const lh = size * 1.4, bh = lh * (1 + BADGE.pad * 2), y0 = y - (lines.length - 1) * size * .55, maxW = (z.rot ? ext(1) : ext(0)) * .86;
+        const ly = z.logoUnder ? y0 + (lines.length - 1) * size * 1.1 + (z.sub && !z.inline ? size * 1.15 : 0) + size * .5 + bh / 2 : y0 - size * 1.05 - bh / 2;
+        s += tf ? `<g${tf}>${badgeSVG(z.logo, x, ly, lh, maxW)}</g>` : badgeSVG(z.logo, x, ly, lh, maxW);
+      }
+      L.push(s);
+    });
+    (d.labels || []).forEach(l => {
+      if (nav && l.size < 6) return;
+      const hue = nav ? huedZoneAt(d, l.x, l.y, P) : null;
+      L.push(`<text x="${l.x}" y="${l.y}" text-anchor="middle" font-family="Jost" font-weight="800" font-size="${l.size}" letter-spacing="${(l.size * .14).toFixed(2)}" fill="${hue ? BRAND.black : P.text}" transform="rotate(${l.rot || 0} ${l.x} ${l.y})" pointer-events="none">${esc(l.text)}</text>`);
+    });
+    out.push(L.join(''));
+  }
+  if (d.here) out.push(hereSVG(d.here, P));
+  return out.join('\n');
+}
+
+// "You are here": a red dot with a soft halo, and a callout pill pointing at it from below or above.
+function hereSVG(h, P) {
+  const [lx, ly] = h.label || [h.x, h.y + 18], fs = 5.8, w = fs * 9.4, hh = fs * 1.95, top = ly - hh / 2, up = ly < h.y;
+  const base = up ? top + hh - .6 : top + .6, tip = up ? h.y - 4.5 : h.y + 4.5;
+  return `<g pointer-events="none"><circle cx="${h.x}" cy="${h.y}" r="10" fill="${P.here}" fill-opacity=".24"/>`
+    + `<path d="M${lx - 3.2},${base} L${h.x},${tip} L${lx + 3.2},${base} Z" fill="${P.here}"/>`
+    + `<circle cx="${h.x}" cy="${h.y}" r="5" fill="${P.here}" stroke="${P.bg}" stroke-width="1.8"/>`
+    + `<rect x="${(lx - w / 2).toFixed(2)}" y="${top.toFixed(2)}" width="${w.toFixed(2)}" height="${hh.toFixed(2)}" rx="${(hh / 2).toFixed(2)}" fill="${P.here}" stroke="${P.bg}" stroke-width="1.2"/>`
+    + `<text x="${lx}" y="${(ly + fs * .36).toFixed(2)}" text-anchor="middle" font-family="Jost" font-weight="800" font-size="${fs}" letter-spacing="${(fs * .08).toFixed(2)}" fill="#FFFFFF">YOU ARE HERE</text></g>`;
+}
+
+// Chairs round a table: `seats: true` is four on the diagonals, a number spaces that many evenly.
+function chairAngles(it) {
+  const n = it.seats === true ? 4 : it.seats;
+  return Array.from({length: n}, (_, q) => (n === 4 ? Math.PI / 4 : -Math.PI / 2) + (it.spin || 0) * Math.PI / 180 + q * 2 * Math.PI / n);
+}
+
+// A name too long for its box sits outside it, on a leader line from `callout.from` (on the box edge) to `callout.at`,
+// the text's near edge: the text runs away from the box, to the left or the right.
+function calloutSVG(z, P) {
+  const c = z.callout, [fx, fy] = c.from, [tx, ty] = c.at, fs = c.size || 7, lh = fs * 1.15, ink = zoneHue(z, P) || P.muted;
+  // On a turned map the leader can run up or down instead: the text then sits centred over or under its end.
+  const side = Math.abs(tx - fx) >= Math.abs(ty - fy), n = c.lines.length;
+  const left = tx < fx, ex = side ? (left ? tx + 5 : tx - 5) : tx, ey = ty;
+  const y0 = side ? ty - (n - 1) * lh / 2 + fs * .36 : ty < fy ? ty - 4 - (n - 1) * lh : ty + 4 + fs * .74;
+  return `<g pointer-events="none"><line x1="${fx}" y1="${fy}" x2="${ex}" y2="${ey}" stroke="${ink}" stroke-width="1.2"/><circle cx="${fx}" cy="${fy}" r="2.2" fill="${ink}"/><circle cx="${ex}" cy="${ey}" r="1.4" fill="${ink}"/>`
+    + `<text text-anchor="${side ? (left ? 'end' : 'start') : 'middle'}" font-family="Jost" font-weight="800" font-size="${fs}" letter-spacing="${(fs * .05).toFixed(2)}" fill="${P.text}">${c.lines.map((s, i) => `<tspan x="${tx}" y="${(y0 + i * lh).toFixed(2)}">${esc(s)}</tspan>`).join('')}</text></g>`;
+}
+
+// Navigate style: a visitor map, so only the spaces, the doors and outdoor registration are drawn.
+function navShows(d, it) { return it.t === 'entry' || (it.t === 'registration' && !huedZoneAt(d, ...center(it), PAL.navigate)); }
+// Space name centred in its colour block, as big as fits, on one or two lines.
+function fitLabel(z, d, fill = BRAND.black) {
+  const p = zonePts(z), xs = p.map(q => q[0]), ys = p.map(q => q[1]);
+  const [x0, y0, x1, y1] = z.navBox || [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+  const cap = 22 * (d.labelScale || 1), k = .76, words = shownName(z).toUpperCase().split(' ');
+  const fit = (bw, bh) => {
+    const W = bw * .84, H = bh * .62;
+    let lines = [words.join(' ')], fs = Math.min(cap, W / (lines[0].length * k), H);
+    for (let i = 1; i < words.length; i++) {
+      const two = [words.slice(0, i).join(' '), words.slice(i).join(' ')];
+      const f = Math.min(cap, W / (Math.max(...two.map(s => s.length)) * k), H / 2.3);
+      if (f > fs * 1.15 || i === z.navBreak) { fs = f; lines = two; }
+      if (i === z.navBreak) break;
+    }
+    return {fs, lines};
+  };
+  // A sponsor logo takes the top of its brand-colour block, in the name's ink, centred over the name, which fits into what is left.
+  const L = z.logo && SPONSORS[z.logo];
+  const layout = (bw, bh) => {
+    if (!L) return {...fit(bw, bh), lg: 0};
+    const lg = Math.min(bh * (z.logoShare || .26), bw * .78 / L.ar, cap * 1.6 * (z.logoShare ? z.logoShare / .26 : 1));
+    return {...fit(bw, bh - lg * 1.5), lg};
+  };
+  // On a turned map a block can end up tall and thin: its name then reads up the block when that is much bigger.
+  let {fs, lines, lg} = layout(x1 - x0, y1 - y0), up = false;
+  if (d.turned && y1 - y0 > (x1 - x0) * 1.2) { const v = layout(y1 - y0, x1 - x0); if (v.fs > fs * 1.35) ({fs, lines, lg} = v, up = true); }
+  const [cx, cy] = z.navLabel || [(x0 + x1) / 2, (y0 + y1) / 2], lh = fs * 1.02, gap = lg * .5, bh = lg;
+  // The badge, the gap and the name's cap height make one block centred on the label point.
+  const tall = (lines.length - 1) * lh + fs * .72, top = cy - (bh + gap + tall) / 2;
+  const yt = lg ? top + bh + gap + fs * .72 : cy - (lines.length - 1) * lh / 2 + fs * .36;
+  const text = `<text text-anchor="middle" font-family="Jost" font-weight="800" font-size="${fs.toFixed(2)}" letter-spacing="${(fs * .03).toFixed(2)}" fill="${fill}" pointer-events="none">${lines.map((s, i) => `<tspan x="${cx}" y="${(yt + i * lh).toFixed(2)}">${esc(s)}</tspan>`).join('')}</text>`;
+  const logo = lg ? logoSVG(z.logo, cx, top + bh / 2, lg, fill) : '';
+  return `<g${up ? ` transform="rotate(-90 ${cx} ${cy})"` : ''}>${logo}${text}</g>`;
+}
+function navLegend(m, P = PAL.navigate) {
+  const d = m.data, spaces = new Map(), around = [];
+  d.zones.forEach((z, i) => { const c = zoneHue(z, P); if (c && !spaces.has(z.name)) spaces.set(z.name, {t: 'zone', sel: 'z' + i, name: z.name, color: c, n: z.pax ? `${z.pax} pax` : ''}); });
+  (d.site ? d.site.islands : []).forEach(g => { if (g.io) around.push({t: 'gate', name: g.io === 'in' ? 'Way in · ' + g.label : 'Way out · ' + g.label, color: BRAND[g.io === 'in' ? 'lime' : 'pink'], n: ''}); });
+  const doors = d.items.filter(it => it.t === 'entry').length;
+  if (doors) around.push({t: 'entry', name: 'Entrance', n: doors});
+  if (d.items.some(it => it.t === 'registration' && navShows(d, it))) around.push({t: 'registration', name: 'Registration', color: BRAND.lime, n: ''});
+  return [{name: 'Spaces', items: [...spaces.values()]}, {name: 'Getting around', items: around}].filter(g => g.items.length);
+}
+
+// ---------- legend model ----------
+function legendFor(m) {
+  const counts = {};
+  m.data.items.forEach(it => {
+    const T = TYPES[it.t]; if (!T || T.legend === false) return;
+    const n = it.t === 'seats' || it.t === 'beanbags' ? it.rows * it.cols : 1;
+    counts[it.t] = (counts[it.t] || 0) + n;
+  });
+  const groups = [];
+  for (const [t, n] of Object.entries(counts)) {
+    const g = TYPES[t].group;
+    let G = groups.find(x => x.name === g); if (!G) groups.push(G = {name: g, items: []});
+    G.items.push({t, n, name: TYPES[t].name});
+  }
+  const order = ['Stages & screens', 'Partner booths', 'Experiences', 'Food & drink', 'Seating', 'Services', 'Wayfinding'];
+  groups.sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
+  return groups;
+}
+function swatch(t, P) {
+  if (t === 'led' || t === 'install') return `background:${'linear-gradient(90deg,' + IRID.join(',') + ')'}`;
+  if (t === 'seats') return `background:${P.seat}`;
+  if (t === 'lounge') return `background:${P.furn};box-shadow:inset 0 0 0 1px ${P.furnLine}`;
+  if (t === 'meeting') return `background:${P.furnLine}`;
+  if (t === 'flag') return `background:${P.flag}`;
+  if (t === 'arrow') return `background:${P.arrow}`;
+  if (t === 'entry') return `background:${P.entry};border-radius:50%;box-shadow:inset 0 0 0 1px ${P.muted}`;
+  if (t === 'table' || t === 'beanbags') return `background:${colFor(t, P)};border-radius:50%`;
+  if (P.nav && (t === 'console' || t === 'camera')) return `background:${P.furn}`;
+  if (P.nav && (t === 'stage' || t === 'mainSponsor')) return `background:${colFor(t, P)};box-shadow:inset 0 0 0 1.5px ${t === 'stage' ? P.muted : BRAND.pink}`;
+  return `background:${colFor(t, P)}`;
+}
+function legendSwatchSVG(t, x, y, s, P) {
+  const c = colFor(t, P);
+  if (t === 'led' || t === 'install') return `<rect x="${x}" y="${y}" width="${s * 1.3}" height="${s}" rx="${s * .2}" fill="url(#irid)"/>`;
+  if (t === 'table' || t === 'beanbags') return `<circle cx="${x + s * .65}" cy="${y + s / 2}" r="${s / 2}" fill="${c}"/>`;
+  if (t === 'entry') return `<circle cx="${x + s * .65}" cy="${y + s / 2}" r="${s / 2}" fill="${P.entry}" stroke="${P.muted}" stroke-width="${s * .06}"/>`;
+  if (t === 'arrow') return `<path d="M-9,-3 L2,-3 L2,-7 L10,0 L2,7 L2,3 L-9,3 Z" fill="${P.arrow}" transform="translate(${x + s * .65} ${y + s / 2}) scale(${s / 16})"/>`;
+  if (t === 'flag') return `<path d="M${x + s * .2},${y} l${s * 1.1},${s * .3} l${-s * 1.1},${s * .38} z" fill="${P.flag}"/><line x1="${x + s * .2}" y1="${y}" x2="${x + s * .2}" y2="${y + s}" stroke="${P.muted}" stroke-width="${s * .08}"/>`;
+  const fill = t === 'seats' ? P.seat : t === 'lounge' ? P.furn : t === 'meeting' ? P.furnLine : c;
+  const edge = t === 'lounge' && !P.nav ? P.furnLine : P.nav && t === 'mainSponsor' ? 'url(#iridH)' : P.nav && (t === 'stage' || t === 'kiosk' || t === 'titleBooth') ? P.muted : 'none';
+  return `<rect x="${x}" y="${y}" width="${s * 1.3}" height="${s}" rx="${s * .2}" fill="${fill}" stroke="${edge}" stroke-width="${s * (edge === 'none' ? .06 : .14)}"/>`;
+}
+
+// ---------- screen ----------
+const svg = $('#map'), stage = $('#stage'), tip = $('#tip');
+function fitView() { const v = cur().data.view; st.vb = [...v]; applyVB(); }
+function applyVB() { svg.setAttribute('viewBox', st.vb.map(n => n.toFixed(2)).join(' ')); }
+function draw() {
+  const P = PAL[pk()], three = st.style === '3d';
+  svg.hidden = three; $('#three').hidden = !three; $('#hint3d').hidden = !three;
+  if (three) { stage.classList.toggle('day', st.theme === 'light'); if (!st.vb) st.vb = [...cur().data.view]; show3D(); return; }
+  $('#loading3d').hidden = true;
+  svg.style.background = P.bg;
+  stage.classList.toggle('day', st.theme === 'light');
+  svg.innerHTML = renderMapSVG(cur(), pk(), {interactive: true});
+  if (!st.vb) fitView(); else applyVB();
+}
+function renderTabs() {
+  $('#tabs').innerHTML = maps.map((m, i) => `<button type="button" class="tab" role="tab" aria-selected="${i === st.mapIdx}" data-i="${i}" id="tab-${m.id}">${esc(m.title)}${m.id.startsWith('ballroom') ? `<small>${esc(m.subtitle.replace('Layout ', ''))}</small>` : ''}</button>`).join('');
+  $('#caption').textContent = `Draft layout · ${cur().subtitle} · from ${cur().src || `event deck 25.06.2026, slide ${cur().slide}`}${cur().turn ? ` · turned ${cur().turn}°` : ''}`;
+  $('#turn-deg').textContent = cur().turn + '°';
+}
+function renderLegend() {
+  const P = PAL[pk()];
+  if (P.nav) {
+    $('#legend').innerHTML = navLegend(cur(), st.style === '3d' ? PAL[st.theme === 'light' ? 'navLight' : 'navigate'] : P).map(g => `<div class="legend-group"><h3>${esc(g.name)}</h3>${g.items.map(x =>
+      `<div class="lg${x.sel && x.sel === st.sel ? ' focus' : ''}"${x.sel ? ` data-sel="${x.sel}" role="button" tabindex="0" title="Show ${esc(x.name)}"` : ''}><span class="sw" style="${x.color ? `background:${x.color}` : swatch(x.t, P)}"></span><span>${esc(x.name)}</span><span class="ct">${x.n}</span><span></span></div>`).join('')}</div>`).join('');
+    return;
+  }
+  $('#legend').innerHTML = legendFor(cur()).map(g => `<div class="legend-group"><h3>${esc(g.name)}</h3>${g.items.map(x => {
+    const off = st.hidden.has(x.t), foc = st.focusType === x.t;
+    return `<div class="lg${off ? ' off' : ''}${foc ? ' focus' : ''}" data-t="${x.t}" role="button" tabindex="0" aria-pressed="${foc}" title="Highlight ${esc(x.name)}"><span class="sw" style="${swatch(x.t, P)}"></span><span>${esc(x.name)}</span><span class="ct">${x.n}</span><button type="button" class="eye" data-eye="${x.t}" aria-label="${off ? 'Show' : 'Hide'} ${esc(x.name)}">${off
+      ? '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 2l12 12M6.5 4.3A6.6 6.6 0 0 1 8 4c3.5 0 6 4 6 4a11 11 0 0 1-1.9 2.3M4 5.7A11 11 0 0 0 2 8s2.5 4 6 4a6 6 0 0 0 2.2-.4"/></svg>'
+      : '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8s2.5-4 6-4 6 4 6 4-2.5 4-6 4-6-4-6-4z"/><circle cx="8" cy="8" r="1.8"/></svg>'}</button></div>`;
+  }).join('')}</div>`).join('');
+}
+function itemTitle(it) {
+  const T = TYPES[it.t] || {name: it.t};
+  if (it.code && /^[A-Z]{1,3}\d/.test(it.code)) return `${T.name} ${it.code}`;
+  return it.name || T.name;
+}
+function zoneTypeColor(z) { return zoneFill(z, PAL[pk()]); }
+function renderDetail() {
+  const m = cur(), d = m.data, el = $('#detail');
+  const nav = !!PAL[pk()].nav;
+  if (!st.sel && nav) {
+    el.innerHTML = `<h2>${esc(m.title)} <span style="text-transform:none;letter-spacing:0;font-weight:600">${esc(m.subtitle)}</span></h2>
+      <p class="hint" style="margin:0">Tap a coloured space on the map or in the list for its details. Switch to <b>Detailed</b> to see every booth, stage and seat.</p>`;
+    return;
+  }
+  if (!st.sel) {
+    const booths = d.items.map((it, i) => ({it, i})).filter(({it}) => it.code && /^(MS|T|L|M|S|K|GR|A|B)\d/.test(it.code));
+    const ord = ['titleBooth', 'mainSponsor', 'largeBooth', 'mediumBooth', 'smallBooth', 'kiosk', 'arch', 'branding', 'greenRoom'];
+    booths.sort((a, b) => ord.indexOf(a.it.t) - ord.indexOf(b.it.t) || a.it.code.localeCompare(b.it.code));
+    const halls = d.zones.map((z, i) => ({z, i})).filter(({z}) => ['hall', 'lounge', 'meet', 'fnb'].includes(z.kind));
+    el.innerHTML = `<h2>${esc(m.title)} <span style="text-transform:none;letter-spacing:0;font-weight:600">${esc(m.subtitle)}</span></h2>
+      <p class="hint">Tap any area or booth for size and renders. Tap a legend row to highlight that type, and use the eye icon to hide it from the map and exports.</p>
+      <div class="dir">${halls.map(({z, i}) => `<button type="button" data-sel="z${i}"><code style="background:${zoneTypeColor(z)};color:${zoneHue(z, PAL[pk()]) ? BRAND.black : PAL[pk()].text};box-shadow:inset 0 0 0 1px ${PAL[pk()].zoneLine}">${esc(ZONE_KINDS[z.kind].split(' ')[0])}</code><span>${esc(z.name)}</span><em>${esc(z.sub || '')}</em></button>`).join('')}
+      ${booths.length ? `<div style="height:8px"></div>` : ''}
+      ${booths.map(({it, i}) => `<button type="button" data-sel="i${i}"><code style="background:${colFor(it.t, PAL[pk()])};color:${textOn(it.t, colFor(it.t, PAL[pk()]), PAL[pk()])};box-shadow:inset 0 0 0 1px ${PAL[pk()].zoneLine}">${esc(it.code)}</code><span>${esc(TYPES[it.t].name)}</span><em>${esc(it.size || TYPES[it.t].size || '')}</em></button>`).join('')}</div>`;
+    return;
+  }
+  let title, kind, color, facts = [], desc = '', renders = [];
+  if (st.sel[0] === 'z') {
+    const z = d.zones[+st.sel.slice(1)];
+    title = z.name; kind = ZONE_KINDS[z.kind]; color = zoneTypeColor(z);
+    if (z.sub) facts.push(['Details', z.sub]);
+    const pts = zonePts(z); let A = 0; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) A += (pts[j][0] + pts[i][0]) * (pts[j][1] - pts[i][1]);
+    facts.push(['Approx. area', `${Math.round(Math.abs(A / 2) / d.unit ** 2).toLocaleString()} sq ft`]);
+    const inside = d.items.filter(it => it.code && zoneOf(m.data, it) === z && /^(MS|T|L|M|S|K)\d/.test(it.code));
+    if (inside.length && !nav) facts.push(['Booths here', inside.map(i => i.code).join(', ')]);
+    desc = z.note || ''; renders = z.renders || [];
+  } else {
+    const it = d.items[+st.sel.slice(1)], T = TYPES[it.t] || {};
+    title = itemTitle(it); kind = T.name; color = colFor(it.t, PAL[pk()]) || PAL[pk()].furn;
+    const z = zoneOf(m.data, it);
+    if (z) facts.push(['Location', z.name]);
+    const size = it.size || T.size;
+    if (size) facts.push(['Size', size]);
+    else if (it.w && it.t !== 'seats' && it.t !== 'beanbags') facts.push(['Approx. size', `${Math.round(Math.max(it.w, it.h) / d.unit)}' × ${Math.round(Math.min(it.w, it.h) / d.unit)}'`]);
+    if (it.t === 'beanbags') facts.push(['Count', `${it.rows * it.cols}`]);
+    if (it.t === 'seats' && z && z.pax) facts.push(['Hall capacity', `${z.pax} pax, theatre style`]);
+    desc = [it.note, T.desc].filter(Boolean).join(' ');
+    renders = it.renders || T.renders || [];
+  }
+  el.innerHTML = `<button type="button" class="back" id="clear-sel">← All areas & booths</button>
+    <div class="kind"><i style="background:${color}"></i>${esc(kind)}</div>
+    <h3>${esc(title)}</h3>
+    <dl class="facts">${facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+    ${desc ? `<p>${esc(desc)}</p>` : ''}
+    ${renders.length ? `<div class="shots">${renders.map(r => `<button type="button" data-shot="renders/${r}.jpg"><img src="renders/${r}.jpg" alt="Render from the event deck" loading="lazy"></button>`).join('')}</div><p class="hint" style="margin-top:8px">Renders from the 25.06.2026 event deck.</p>` : ''}`;
+}
+function refresh() { const nav = !!PAL[pk()].nav; $('#show-all').hidden = nav; $('#labels-sec').hidden = nav; draw(); renderLegend(); renderDetail(); document.querySelector('.rail').classList.toggle('picked', !!st.sel); }
+
+// tabs
+$('#tabs').addEventListener('click', e => {
+  const b = e.target.closest('.tab'); if (!b) return;
+  st.mapIdx = +b.dataset.i; st.sel = null; st.focusType = null; st.vb = null;
+  store.set('map', cur().id); renderTabs(); refresh();
+});
+// style
+const styleBtns = [...document.querySelectorAll('[data-style]')];
+const markStyle = () => styleBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.style === st.style));
+function setStyle(s) { st.style = s; store.set('style2', s); markStyle(); refresh(); }
+function applyTheme() {
+  document.documentElement.dataset.theme = st.theme;
+  $('#theme').setAttribute('aria-label', st.theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
+}
+// Rotate: a quarter turn clockwise per click, remembered per map; the selection and style carry over.
+function rotateMap() {
+  const m = cur(); m.turn = (m.turn + 90) % 360; m.data = turnedData(m, m.turn); store.set('turn:' + m.id, m.turn);
+  st.vb = null; tip.hidden = true; renderTabs(); refresh();
+}
+$('#rotate').onclick = rotateMap;
+document.addEventListener('keydown', e => { if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && !e.altKey && $('#export').hidden && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) rotateMap(); });
+$('#theme').onclick = () => { st.theme = st.theme === 'light' ? 'dark' : 'light'; store.set('theme', st.theme); applyTheme(); refresh(); };
+applyTheme();
+styleBtns.forEach(b => { b.onclick = () => setStyle(b.dataset.style); });
+// legend
+$('#legend').addEventListener('click', e => {
+  const sel = e.target.closest('[data-sel]'); if (sel) { st.sel = st.sel === sel.dataset.sel ? null : sel.dataset.sel; refresh(); return; }
+  const eye = e.target.closest('[data-eye]');
+  if (eye) { const t = eye.dataset.eye; st.hidden.has(t) ? st.hidden.delete(t) : st.hidden.add(t); if (st.focusType === t) st.focusType = null; store.set('hidden', [...st.hidden]); refresh(); return; }
+  const row = e.target.closest('.lg'); if (!row) return;
+  st.focusType = st.focusType === row.dataset.t ? null : row.dataset.t; refresh();
+});
+$('#legend').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('lg')) { e.preventDefault(); e.target.click(); } });
+
+$('#show-all').onclick = () => { st.hidden.clear(); st.focusType = null; store.set('hidden', []); refresh(); };
+const tg = (id, key) => { const b = $(id); b.setAttribute('aria-pressed', st[key]); b.onclick = () => { st[key] = !st[key]; store.set(key, st[key]); b.setAttribute('aria-pressed', st[key]); refresh(); }; };
+tg('#tg-zones', 'zoneLabels'); tg('#tg-codes', 'codes'); tg('#tg-furn', 'furn');
+// detail
+$('#detail').addEventListener('click', e => {
+  const s = e.target.closest('[data-sel]'); if (s) { st.sel = s.dataset.sel; refresh(); return; }
+  if (e.target.closest('#clear-sel')) { st.sel = null; refresh(); return; }
+  const shot = e.target.closest('[data-shot]'); if (shot) { const lb = $('#lightbox'); lb.querySelector('img').src = shot.dataset.shot; lb.hidden = false; }
+});
+$('#lightbox').onclick = () => { $('#lightbox').hidden = true; };
+
+// ---------- pan / zoom / pick ----------
+const ptrs = new Map(); let drag = null, moved = false, pinch = null;
+function toMap(cx, cy) { const r = svg.getBoundingClientRect(); const [x, y, w, h] = st.vb; const s = Math.max(w / r.width, h / r.height); const ox = x + w / 2 - (r.width * s) / 2, oy = y + h / 2 - (r.height * s) / 2; return [ox + (cx - r.left) * s, oy + (cy - r.top) * s, s]; }
+function zoomAt(cx, cy, f) {
+  const [mx, my] = toMap(cx, cy); let [x, y, w, h] = st.vb;
+  const base = cur().data.view; const nw = Math.min(base[2] * 1.6, Math.max(base[2] / 14, w / f)); f = w / nw;
+  st.vb = [mx - (mx - x) / f, my - (my - y) / f, w / f, h / f]; applyVB();
+}
+svg.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0018))); }, {passive: false});
+svg.addEventListener('pointerdown', e => {
+  svg.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); moved = false;
+  if (ptrs.size === 1) drag = {x: e.clientX, y: e.clientY, vb: [...st.vb]};
+  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = {d: Math.hypot(a[0] - b[0], a[1] - b[1])}; drag = null; }
+});
+svg.addEventListener('pointermove', e => {
+  if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pinch && ptrs.size === 2) { const [a, b] = [...ptrs.values()]; const dd = Math.hypot(a[0] - b[0], a[1] - b[1]); zoomAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, dd / pinch.d); pinch.d = dd; moved = true; return; }
+  if (drag) {
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (Math.abs(dx) + Math.abs(dy) > 4) { moved = true; svg.classList.add('dragging'); tip.hidden = true; }
+    if (moved) { const r = svg.getBoundingClientRect(); const s = Math.max(drag.vb[2] / r.width, drag.vb[3] / r.height); st.vb = [drag.vb[0] - dx * s, drag.vb[1] - dy * s, drag.vb[2], drag.vb[3]]; applyVB(); }
+    return;
+  }
+  hover(e);
+});
+const endPtr = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) { drag = null; svg.classList.remove('dragging'); } };
+svg.addEventListener('pointerup', e => { const wasMoved = moved; endPtr(e); if (!wasMoved) pick(e); });
+svg.addEventListener('pointercancel', endPtr);
+svg.addEventListener('pointerleave', () => { tip.hidden = true; });
+function keyAt(e) { const el = document.elementFromPoint(e.clientX, e.clientY); const k = el && el.closest('[data-k]'); return k ? k.dataset.k : null; }
+function describe(k) {
+  const d = cur().data;
+  if (k[0] === 'z') { const z = d.zones[+k.slice(1)]; return [z.name, z.sub || ZONE_KINDS[z.kind]]; }
+  const it = d.items[+k.slice(1)], T = TYPES[it.t] || {};
+  return [itemTitle(it), it.size || T.size || (zoneOf(d, it) || {}).name || ''];
+}
+function hover(e) {
+  if (e.pointerType === 'touch') return;
+  const k = keyAt(e); if (!k) { tip.hidden = true; return; }
+  const [a, b] = describe(k); const r = stage.getBoundingClientRect();
+  tip.innerHTML = `${esc(a)}${b ? `<small>${esc(b)}</small>` : ''}`; tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px'; tip.hidden = false;
+}
+function pick(e) { const k = keyAt(e); st.sel = k; tip.hidden = true; refresh(); }
+$('#z-in').onclick = () => { if (st.style === '3d') return m3.renderer && zoom3D(1.4); const r = svg.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1.4); };
+$('#z-out').onclick = () => { if (st.style === '3d') return m3.renderer && zoom3D(1 / 1.4); const r = svg.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1 / 1.4); };
+$('#z-fit').onclick = () => st.style === '3d' ? m3.renderer && fit3D() : fitView();
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#lightbox').hidden) $('#lightbox').hidden = true; else if (!$('#export').hidden) closeExport(); else if (st.sel) { st.sel = null; refresh(); } } });
+
+// ---------- 3D model ----------
+// A low-poly scale model you can orbit, drawn like an architect's model: neutral solids with
+// crisp outlines, and the IBW brand colours only on screens (LED walls, TVs, the sponsor drum).
+// Booths follow the renders in the 25.06 deck. Heights are real feet × the plan's px-per-foot.
+// three.js loads on first use; all geometry is merged per material, and frames render only on change.
+const THREE_SRC = ['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
+  'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js',
+  'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/BufferGeometryUtils.js'];
+const M3_FT = {stage: 1.6, led: 11, backdrop: 8, titleBooth: 9, mainSponsor: 14, largeBooth: 10.5, mediumBooth: 10, smallBooth: 8, kiosk: 6,
+  podcast: 8, branding: 8, install: 9.5, massage: 3, food: 3.5, coffee: 3.5, registration: 3.5, greenRoom: 8, console: 3.5, camera: 4.5, arch: 11.2, easel: 5.5};
+// Theme looks: solids by role, outline ink, floor paint, label pills.
+const M3_THEME = {
+  dark: {bg: '#0A0A0D', ground: '#0A0A0D', floor: '#121217', building: '#17171D', circ: '#141419', room: '#1A1A21', floorLine: '#3A3A45', road: '#2A2A33',
+    solid: {wall: '#25252D', part: '#202027', plat: '#1A1A20', booth: '#2C2C35', trim: '#3B3B46', counter: '#34343E', furn: '#2A2A33', seat: '#31313B', stage: '#2F2F38'},
+    edge: '#C8C8D6', edgeOp: .34, sel: '#FFFFFF', pill: 'rgba(10,10,13,.88)', pillLine: 'rgba(255,255,255,.18)', ink: '#FFFFFF', here: '#FF3D4F', sky: .6, sun: .9},
+  light: {bg: '#ECECF1', ground: '#ECECF1', floor: '#F6F6F9', building: '#FFFFFF', circ: '#F8F8FB', room: '#FFFFFF', floorLine: '#C3C3CE', road: '#D2D2DB',
+    solid: {wall: '#FFFFFF', part: '#F7F7FA', plat: '#E2E2E9', booth: '#FFFFFF', trim: '#EDEDF2', counter: '#FAFAFC', furn: '#ECECF1', seat: '#E3E3EA', stage: '#F1F1F5'},
+    edge: '#2A2A33', edgeOp: .55, sel: '#111116', pill: 'rgba(255,255,255,.94)', pillLine: 'rgba(17,17,22,.16)', ink: '#15151B', here: '#E0283E', sky: .75, sun: .75},
+};
+const m3 = {ready: null, renderer: null, camera: null, controls: null, models: new Map(), model: null, mapId: null, down: null};
+const loadScript = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error(src)); document.head.appendChild(s); });
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+function ensure3D() {
+  if (!m3.ready) m3.ready = (async () => {
+    for (const s of THREE_SRC) await loadScript(s);
+    await logosReady;
+    const canvas = $('#three');
+    const r = new THREE.WebGLRenderer({canvas, antialias: true, powerPreference: 'high-performance'});
+    r.setPixelRatio(Math.min(devicePixelRatio, 2));
+    r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+    m3.renderer = r;
+    m3.camera = new THREE.PerspectiveCamera(32, 1, 5, 40000);
+    const c = new THREE.OrbitControls(m3.camera, canvas);
+    c.maxPolarAngle = Math.PI * .495; c.screenSpacePanning = true; c.zoomSpeed = 1.2; c.rotateSpeed = .7;
+    c.addEventListener('change', render3D);
+    m3.controls = c;
+    new ResizeObserver(() => { if (st.style === '3d') { size3D(); render3D(); } }).observe(stage);
+    canvas.addEventListener('pointerdown', e => { m3.down = [e.clientX, e.clientY]; tip.hidden = true; });
+    canvas.addEventListener('pointerup', e => {
+      if (!m3.down || Math.hypot(e.clientX - m3.down[0], e.clientY - m3.down[1]) > 5) return;
+      st.sel = pick3D(e); refresh();
+    });
+    canvas.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch' || e.buttons) return;
+      const k = pick3D(e); if (!k) { tip.hidden = true; return; }
+      const [a, b] = describe(k), sr = stage.getBoundingClientRect();
+      tip.innerHTML = `${esc(a)}${b ? `<small>${esc(b)}</small>` : ''}`; tip.style.left = (e.clientX - sr.left) + 'px'; tip.style.top = (e.clientY - sr.top) + 'px'; tip.hidden = false;
+    });
+    canvas.addEventListener('pointerleave', () => { tip.hidden = true; });
+  })();
+  return m3.ready;
+}
+function size3D() {
+  const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+  m3.renderer.setSize(w, h, false); m3.camera.aspect = w / h; m3.camera.updateProjectionMatrix();
+}
+// Names pop up as the view tips toward the horizon: every booth, stage and screen name appears
+// and the space names grow; from above only the space names show, so the plan stays clean.
+// Names keep one on-screen size, and where two would overlap the nearer one wins.
+function render3D() {
+  const md = m3.model; if (!md || st.style !== '3d') return;
+  const cam = m3.camera, el = m3.renderer.domElement, W = el.clientWidth, H = el.clientHeight;
+  const t = smooth(.85, 1.3, m3.controls.getPolarAngle()), k = H / 2 / Math.tan(cam.fov * Math.PI / 360);
+  const v = new THREE.Vector3(), placed = [];
+  // "You are here" places first, then the space names, then the nearest booth names.
+  const order = md.labels.map(s => [s, {item: s.position.distanceTo(cam.position), here: -2}[s.userData.kind] ?? -1]).sort((a, b) => a[1] - b[1]);
+  for (const [s] of order) {
+    const item = s.userData.kind === 'item';
+    s.scale.copy(s.userData.base).multiplyScalar(item ? .85 + .3 * t : 1 + .25 * t);
+    let show = !item || t > .02;
+    if (show) {
+      v.copy(s.position).project(cam);
+      if (v.z > 1 || Math.abs(v.x) > 1.05 || Math.abs(v.y) > 1.05) show = false;
+      else {
+        const x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H, w = s.scale.x * k / 2 + 3, h = s.scale.y * k / 2 + 2;
+        if (placed.some(q => x - w < q[2] && x + w > q[0] && y - h < q[3] && y + h > q[1])) show = false;
+        else placed.push([x - w, y - h, x + w, y + h]);
+      }
+    }
+    s.visible = show;
+    if (item) s.material.opacity = t;
+  }
+  m3.renderer.render(md.scene, cam);
+}
+
+async function show3D() {
+  $('#loading3d').hidden = !!m3.renderer;
+  try { await ensure3D(); } catch { $('#loading3d').textContent = 'The 3D view needs an internet connection to load.'; return; }
+  $('#loading3d').hidden = true;
+  if (st.style !== '3d') return;
+  const m = cur(), key = (m.ver || 'latest') + ':' + m.id + ':' + m.turn + ':' + st.theme;
+  if (!m3.models.has(key)) m3.models.set(key, buildModel(m, M3_THEME[st.theme]));
+  m3.model = m3.models.get(key);
+  size3D();
+  if (m3.mapId !== (m.ver || '') + m.id + ':' + m.turn) { m3.mapId = (m.ver || '') + m.id + ':' + m.turn; fit3D(); }
+  mark3D(); render3D();
+}
+function fit3D() {
+  const {cx, cz, span} = m3.model, cam = m3.camera, c = m3.controls, az = -.42, el = .9;
+  c.target.set(cx, 0, cz);
+  // Pull in or out until the floor's corners just fit the screen.
+  const [vx, vy, vw, vh] = cur().data.view, corners = [[vx, vy], [vx + vw, vy], [vx, vy + vh], [vx + vw, vy + vh]].map(([x, z]) => new THREE.Vector3(x, 0, z));
+  const at = D => { cam.position.set(cx + Math.sin(az) * Math.cos(el) * D, Math.sin(el) * D, cz + Math.cos(az) * Math.cos(el) * D); cam.lookAt(cx, 0, cz); cam.updateMatrixWorld(); };
+  let D = span * 1.6;
+  for (let n = 0; n < 8; n++) { at(D); D *= Math.max(...corners.map(v => { const q = v.clone().project(cam); return Math.max(Math.abs(q.x), Math.abs(q.y)); })) / .94; }
+  at(D);
+  c.minDistance = span * .04; c.maxDistance = span * 3;
+  c.update(); render3D();
+}
+function zoom3D(f) {
+  const c = m3.controls, v = m3.camera.position.clone().sub(c.target).multiplyScalar(1 / f);
+  if (v.length() < c.minDistance || v.length() > c.maxDistance) return;
+  m3.camera.position.copy(c.target).add(v); c.update(); render3D();
+}
+function pick3D(e) {
+  const md = m3.model; if (!md) return null;
+  const r = m3.renderer.domElement.getBoundingClientRect();
+  const ray = new THREE.Raycaster(); ray.setFromCamera({x: (e.clientX - r.left) / r.width * 2 - 1, y: -(e.clientY - r.top) / r.height * 2 + 1}, m3.camera);
+  const hit = ray.intersectObjects(md.pickables, false)[0]; if (!hit) return null;
+  if (hit.object.userData.k) return hit.object.userData.k;
+  const {x, z} = hit.point, d = cur().data;
+  const zs = d.zones.map((z, i) => [z, i]).filter(([z]) => inPoly(x, z, zonePts(z)));
+  const best = zs.find(([z]) => zoneHue(z, PAL.navigate)) || zs[0];
+  return best ? 'z' + best[1] : null;
+}
+// Selection: an outline round the picked booth, or a line round the picked room.
+function mark3D() {
+  const md = m3.model, d = cur().data;
+  md.selItem.visible = md.selRing.visible = false;
+  if (!st.sel) return;
+  if (st.sel[0] === 'i') {
+    const box = md.pickables.find(p => p.userData.k === st.sel); if (!box) return;
+    md.selItem.geometry.dispose(); md.selItem.geometry = new THREE.EdgesGeometry(box.geometry); md.selItem.matrix.copy(box.matrix); md.selItem.matrixAutoUpdate = false; md.selItem.visible = true;
+  } else {
+    const z = d.zones[+st.sel.slice(1)]; if (!z) return;
+    const pts = zonePts(z), y = d.unit * 7.4, v = [];
+    pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length]; v.push(p[0], y, p[1], q[0], y, q[1], p[0], .3, p[1], q[0], .3, q[1], p[0], .3, p[1], p[0], y, p[1]); });
+    md.selRing.geometry.dispose(); md.selRing.geometry = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); md.selRing.visible = true;
+  }
+}
+
+function buildModel(m, T) {
+  const d = m.data, U = d.unit, F = ft => ft * U;
+  const scene = new THREE.Scene(), pickables = [], labels = [];
+  scene.background = new THREE.Color(T.bg);
+  const [vx, vy, vw, vh] = d.view, cx = vx + vw / 2, cz = vy + vh / 2, span = Math.max(vw, vh);
+
+  // Parts collect per material and merge at the end: a few draw calls for the whole venue.
+  const parts = new Map(), edges = [];
+  const M = new THREE.Matrix4(), tmp = new THREE.Matrix4();
+  const add = (geo, role, outline = true) => {
+    geo.applyMatrix4(M);
+    let g = geo.index ? geo.toNonIndexed() : geo;
+    // Screens keep their UVs for the gradient; everything else is plain position + normal so it merges.
+    for (const a of Object.keys(g.attributes)) if (a !== 'position' && a !== 'normal' && !(a === 'uv' && role === 'screen')) g.deleteAttribute(a);
+    (parts.get(role) || parts.set(role, []).get(role)).push(g);
+    if (outline) edges.push(new THREE.EdgesGeometry(g, 28).attributes.position.array);
+  };
+  // Frame for one item: its centre, its rotation, and (for tall-thin footprints) a quarter turn so
+  // every builder can treat x as the long side with the back wall at -z.
+  const frame = (it, quarter) => {
+    const [gx, gz] = center(it), a = -((it.r || 0) + (it.yaw || 0)) * Math.PI / 180 + (quarter ? -Math.PI / 2 : 0);
+    M.makeRotationY(a).setPosition(gx, 0, gz);
+  };
+  const local = (geo, x, y, z, ry = 0) => { if (ry) geo.rotateY(ry); geo.translate(x, y, z); return geo; };
+  const B = (x0, z0, w, dd, y0, h, role, ry, outline) => add(local(new THREE.BoxGeometry(Math.max(w, .4), Math.max(h, .4), Math.max(dd, .4)), x0 + w / 2, y0 + h / 2, z0 + dd / 2, ry), role, outline);
+  const C = (x, z, r, y0, h, role, seg = 10, r1 = r, open = false) => add(local(new THREE.CylinderGeometry(r, r1, h, seg, 1, open), x, y0 + h / 2, z), role);
+  const screen = (x0, z0, w, dd, y0, h) => B(x0, z0, w, dd, y0, h, 'screen');
+  const prism = (pts, y0, h, role) => {
+    const g = new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(p => new THREE.Vector2(p[0], p[1]))), {depth: h, bevelEnabled: false, curveSegments: 8});
+    g.rotateX(Math.PI / 2); g.translate(0, y0 + h, 0); add(g, role);
+  };
+  const wallSeg = (a, b, h, t, role) => {
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < .5) return;
+    M.makeRotationY(-Math.atan2(b[1] - a[1], b[0] - a[0])).setPosition((a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2);
+    add(local(new THREE.BoxGeometry(L + t, h, t), 0, h / 2, 0), role);
+  };
+  const pickBox = (it, H, k) => {
+    const [gx, gz] = center(it), w = it.w ?? (it.r || 4) * 2, h = it.h ?? (it.r || 4) * 2;
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, Math.max(H, F(1)), h), new THREE.MeshBasicMaterial());
+    mesh.visible = false; mesh.position.set(gx, Math.max(H, F(1)) / 2, gz); mesh.rotation.y = -((it.r || 0) + (it.yaw || 0)) * Math.PI / 180; mesh.updateMatrix();
+    mesh.userData.k = k; pickables.push(mesh); scene.add(mesh);
+  };
+  const tag = (text, x, y, z, h, kind, logo) => labels.push(label3D(scene, text, x, y, z, h, kind, T, logo));
+
+  // Lights: a soft sky and one sun for shadows.
+  scene.add(new THREE.HemisphereLight(0xffffff, T === M3_THEME.dark ? 0x1a1a22 : 0xb8b8c4, T.sky));
+  const sun = new THREE.DirectionalLight(0xffffff, T.sun);
+  sun.position.set(cx - span * .35, span * .9, cz + span * .55); sun.target.position.set(cx, 0, cz);
+  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = U * .2;
+  Object.assign(sun.shadow.camera, {left: -span * .7, right: span * .7, top: span * .7, bottom: -span * .7, near: 1, far: span * 3});
+  scene.add(sun, sun.target);
+
+  // Floor: painted plan (drive, building, rooms and their outlines), no colour blocks.
+  {
+    const K = Math.min(4096 / vw, 4096 / vh, 3), c = document.createElement('canvas');
+    c.width = Math.round(vw * K); c.height = Math.round(vh * K);
+    const g = c.getContext('2d');
+    g.fillStyle = T.floor; g.fillRect(0, 0, c.width, c.height);
+    g.setTransform(K, 0, 0, K, -vx * K, -vy * K); g.lineJoin = 'round';
+    const poly = pts => { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); };
+    if (d.site) {
+      g.strokeStyle = T.road; g.lineWidth = 1.4;
+      for (const p of [d.site.road, d.site.lawn]) if (p) g.stroke(new Path2D(p));
+      g.setLineDash([5, 4]); if (d.site.boundary) g.stroke(new Path2D(d.site.boundary)); g.setLineDash([]);
+    }
+    poly(d.building); g.fillStyle = T.building; g.fill();
+    for (const z of d.zones) { poly(zonePts(z)); g.fillStyle = z.kind === 'circ' ? T.circ : T.room; g.fill(); g.strokeStyle = T.floorLine; g.lineWidth = 1.2; g.stroke(); }
+    const tex = new THREE.CanvasTexture(c); tex.anisotropy = m3.renderer.capabilities.getMaxAnisotropy();
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(vw, vh), new THREE.MeshStandardMaterial({map: tex, roughness: .95}));
+    floor.rotation.x = -Math.PI / 2; floor.position.set(cx, 0, cz); floor.receiveShadow = true; scene.add(floor); pickables.push(floor);
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(span * 8, span * 8), new THREE.MeshBasicMaterial({color: T.ground}));
+    ground.rotation.x = -Math.PI / 2; ground.position.set(cx, -.5, cz); scene.add(ground);
+  }
+
+  // Walls: the building shell, then each room (pulled in a hair so neighbours don't share a plane).
+  const t = Math.max(1.4, F(.5));
+  d.building.forEach((p, i) => wallSeg(p, d.building[(i + 1) % d.building.length], F(9), t * 1.3, 'wall'));
+  d.zones.forEach(z => {
+    if (z.kind === 'circ' || z.open) return;
+    const pts = zonePts(z), n = pts.length, mx = pts.reduce((s, p) => s + p[0], 0) / n, my = pts.reduce((s, p) => s + p[1], 0) / n;
+    const ins = pts.map(([x, y]) => { const dx = mx - x, dy = my - y, L = Math.hypot(dx, dy) || 1; return [x + dx / L * t * .6, y + dy / L * t * .6]; });
+    // Zones that share a `room` are one open room: no wall where they meet.
+    const mates = z.room ? d.zones.filter(o => o !== z && o.room === z.room) : [];
+    ins.forEach((p, j) => {
+      const a = pts[j], b = pts[(j + 1) % n], ex = b[0] - a[0], ey = b[1] - a[1], L = Math.hypot(ex, ey) || 1;
+      const ux = (a[0] + b[0]) / 2, uy = (a[1] + b[1]) / 2;
+      if (mates.some(o => [1, -1].some(s => inPoly(ux - ey / L * s * 2, uy + ex / L * s * 2, zonePts(o))))) return;
+      wallSeg(p, ins[(j + 1) % n], F(7), t, 'part');
+    });
+  });
+
+  // Gates on the drive.
+  for (const g of d.site ? d.site.islands : []) {
+    M.identity(); B(g.x, g.y, g.w, g.h, 0, F(g.io ? 2.5 : 1), 'plat');
+    if (g.io) tag(`${g.label} · ${g.io === 'in' ? 'Way in' : 'Way out'}`, g.x + g.w / 2, F(7), g.y + g.h / 2, .0135, 'zone');
+  }
+
+  // Everything that stands on the floor.
+  d.items.forEach((it, i) => {
+    const k = 'i' + i, H = F(M3_FT[it.t] || 3);
+    const name = it.code || it.name || TYPES[it.t].name;
+    switch (it.t) {
+      case 'arrow': case 'stageSet': return;
+      case 'seats': case 'beanbags': {
+        // Theatre seats face the nearest stage: the backrest goes on the far side of each seat.
+        const [gx, gz] = center(it), cw = it.w / it.cols, ch = it.h / it.rows, x0 = -it.w / 2, z0 = -it.h / 2;
+        const [qx, qz] = d.items.filter(o => o.t === 'stage').map(center).sort((a, b) => Math.hypot(a[0] - gx, a[1] - gz) - Math.hypot(b[0] - gx, b[1] - gz))[0] || [gx, gz - 1];
+        const across = Math.abs(qx - gx) > Math.abs(qz - gz), sg = Math.sign(across ? qx - gx : qz - gz) || -1;
+        M.makeTranslation(gx, 0, gz);
+        for (let r = 0; r < it.rows; r++) for (let c = 0; c < it.cols; c++) {
+          const sx = x0 + cw * (c + .5), sz = z0 + ch * (r + .5);
+          if (it.t === 'seats' && across) { B(sx - cw * .3, sz - ch * .36, cw * .6, ch * .72, 0, F(1.5), 'seat'); B(sg > 0 ? sx - cw * .32 : sx + cw * .2, sz - ch * .36, cw * .12, ch * .72, F(1.5), F(1.3), 'seat'); }
+          else if (it.t === 'seats') { B(sx - cw * .36, sz - ch * .3, cw * .72, ch * .6, 0, F(1.5), 'seat'); B(sx - cw * .36, sg < 0 ? sz + ch * .2 : sz - ch * .32, cw * .72, ch * .12, F(1.5), F(1.3), 'seat'); }
+          else add(new THREE.IcosahedronGeometry(1, 0).scale(Math.min(cw, ch) * .42, F(.6), Math.min(cw, ch) * .42).translate(sx, F(.6), sz), 'furn');
+        }
+        pickBox(it, F(2.8), k); return;
+      }
+      case 'table': {
+        M.identity(); const r = it.r;
+        C(it.cx, it.cy, r, F(3.4), F(.15), 'counter', 8); C(it.cx, it.cy, r * .1, 0, F(3.4), 'trim', 6);
+        if (it.seats) chairAngles(it).forEach(an => C(it.cx + Math.cos(an) * r * 1.45, it.cy + Math.sin(an) * r * 1.45, r * .3, 0, F(2.4), 'furn', 6));
+        pickBox(it, F(3.6), k); return;
+      }
+      case 'entry': {
+        M.identity(); C(it.x, it.y, F(.3), 0, F(6.5), 'trim', 6); B(it.x - F(1.2), it.y - F(.15), F(2.4), F(.3), F(6.5), F(1.2), 'booth');
+        if (it.tagText) tag(it.name, it.x, F(10), it.y, .011, 'item');
+        pickBox({x: it.x - F(1.2), y: it.y - F(1.2), w: F(2.4), h: F(2.4)}, F(7.7), k); return;
+      }
+      case 'flag': {
+        const [fx, fz] = center(it); M.identity(); C(fx, fz, F(.1), 0, F(9), 'trim', 5); B(fx, fz - F(.05), F(1.6), F(.1), F(5.5), F(3.4), 'booth'); return;
+      }
+    }
+    if (it.w == null) return;
+    const quarter = it.h > it.w * 1.15 && it.t !== 'mainSponsor';
+    frame(it, quarter);
+    const W = quarter ? it.h : it.w, D = quarter ? it.w : it.h, x0 = -W / 2, z0 = -D / 2, P = F(.25);
+    switch (it.t) {
+      case 'stage':
+        if (it.thrust) {
+          const r = it.h * .22, a = -it.w / 2, b = -it.h / 2, pts = [[a + r, b], [a + it.w, b], [a + it.w, b + it.h], [a + r, b + it.h]];
+          frame(it, false);
+          for (let s = 1; s < 8; s++) { const q = s / 8, u = 1 - q; pts.push([u * u * (a + r) + 2 * u * q * (a - r * .6) + q * q * (a + r), u * u * (b + it.h) + 2 * u * q * (b + it.h / 2) + q * q * b]); }
+          prism(pts, 0, H, 'stage');
+        } else { B(x0, z0, W, D, 0, H, 'stage'); B(x0 + W * .3, z0 + D, W * .4, F(1.2), 0, H * .5, 'stage'); }
+        break;
+      case 'led': screen(x0, z0, W, D, F(1), H); break;
+      case 'install': B(x0, z0, W, D, 0, F(.5), 'plat'); screen(x0 + W * .03, z0 + D * .2, W * .94, D * .6, F(.5), H - F(.5)); break;
+      case 'backdrop': B(x0, z0, W, D, 0, H, 'booth'); break;
+      case 'arch': {
+        const post = Math.max(D, F(1)), bw = Math.min(post * 1.6, W * .2);
+        B(x0, z0, bw, D, 0, F(10), 'booth'); B(x0 + W - bw, z0, bw, D, 0, F(10), 'booth'); B(x0, z0, W, D, F(10), F(1.2), 'booth');
+        break;
+      }
+      case 'mainSponsor': {
+        // Round platform, two TV pillars, backlit counter, café table, and the LED drum with ring lights overhead.
+        const r = Math.min(W, D) / 2;
+        C(0, 0, r, 0, F(.6), 'plat', 16);
+        for (const s of [-1, 1]) { B(s * r * .45 - F(.9), -r * .62, F(1.8), F(1.2), F(.6), F(6.8), 'booth'); screen(s * r * .45 - F(.8), -r * .62 + F(1.2), F(1.6), F(.1), F(3.6), F(1.1)); }
+        B(r * .2, r * .3, F(3), F(1.6), F(.6), F(3.3), 'counter'); C(-r * .2, r * .15, F(1.1), F(.6) + F(3), F(.12), 'counter', 8); C(-r * .2, r * .15, F(.12), F(.6), F(3), 'trim', 5);
+        C(0, 0, r * .78, F(11), F(3), 'screen', 16, r * .78, true);
+        for (const [rr, y] of [[r * .5, F(10)], [r * .32, F(9.4)]]) add(new THREE.TorusGeometry(rr, F(.1), 4, 16).rotateX(Math.PI / 2).translate(0, y, 0), 'glow', false);
+        break;
+      }
+      case 'titleBooth':
+        // White profile frame: tall branded side pillar, back wall, top beam to a front post.
+        B(x0, z0, W, D, 0, P, 'plat');
+        B(x0, z0, W, F(.6), P, F(9), 'booth');
+        B(x0, z0, F(1.4), D, P, F(9), 'booth');
+        B(x0, z0 + D - F(1), F(1.4), F(1), P, F(9.6), 'trim');
+        B(x0 + W - F(.8), z0, F(.8), D * .75, F(8.4), F(.8), 'trim'); B(x0 + W - F(.8), z0 + D * .75 - F(.8), F(.8), F(.8), P, F(8.4), 'trim');
+        screen(x0 + W * .35, z0 + F(.6), W * .32, F(.12), F(4.5), F(2.1));
+        B(x0 + F(1.8), z0 + D - F(2.6), F(3.6), F(1.8), P, F(3.3), 'counter'); screen(x0 + F(1.9), z0 + D - F(.8) + .05, F(3.4), F(.08), F(.9), F(2.2));
+        C(x0 + W * .62, z0 + D * .55, F(1.1), P + F(2.9), F(.12), 'counter', 8); C(x0 + W * .62, z0 + D * .55, F(.12), P, F(2.9), 'trim', 5);
+        for (const s of [-1, 1]) C(x0 + W * .62 + s * F(1.6), z0 + D * .55, F(.45), P, F(2.4), 'furn', 6);
+        break;
+      case 'largeBooth':
+        // Backdrop, a branded panel stepped forward, backlit logo box on posts, TV, counter, lounge chairs.
+        B(x0, z0, W, D, 0, P, 'plat');
+        B(x0, z0, W, F(.5), P, F(8), 'booth');
+        B(x0 + W * .05, z0 + F(.5), W * .3, F(.4), P, F(7.4), 'trim');
+        for (const px of [x0 + F(.4), x0 + W * .36]) B(px, z0 + F(.2), F(.25), F(.25), F(8), F(1), 'trim');
+        B(x0, z0, W * .4, F(.8), F(9), F(1.5), 'booth');
+        screen(x0 + W * .5, z0 + F(.5), W * .26, F(.12), F(4.2), F(2));
+        B(x0 + W - F(3.4), z0 + D - F(2.4), F(3), F(2), P, F(3.3), 'counter');
+        for (const s of [0, 1]) B(x0 + F(1) + s * F(2.2), z0 + D - F(2.6), F(1.6), F(1.6), P, F(2.6), 'furn');
+        break;
+      case 'mediumBooth':
+        B(x0, z0, W, D, 0, P, 'plat');
+        B(x0 + W * .35, z0, W * .65, F(.5), P, F(8), 'booth');
+        B(x0 + F(.4), z0 + F(.3), F(.25), F(.25), P, F(8.6), 'trim'); B(x0, z0, W * .4, F(.7), F(8.6), F(1.4), 'booth');
+        screen(x0 + F(.6), z0 + F(1), W * .3, F(.12), F(4.2), F(1.8)); B(x0 + F(1.6), z0 + F(1.1), F(.2), F(.2), P, F(4), 'trim');
+        B(x0 + W - F(3), z0 + D - F(2.2), F(2.6), F(1.8), P, F(3.3), 'counter');
+        C(x0 + W * .45, z0 + D * .55, F(.9), P + F(3.4), F(.1), 'counter', 8); C(x0 + W * .45, z0 + D * .55, F(.1), P, F(3.4), 'trim', 5);
+        break;
+      case 'smallBooth':
+        B(x0, z0, W, D, 0, P, 'plat');
+        B(x0 + W * .15, z0, W * .7, F(.5), P, F(8), 'booth');
+        screen(x0 + W * .18, z0 + F(.5), W * .64, F(.12), F(4.6), F(1.8));
+        B(x0 + W * .22, z0 + F(.6), W * .56, F(1.4), P, F(3.3), 'counter');
+        break;
+      case 'kiosk':
+        B(x0, z0, W, D * .7, 0, F(3.3), 'counter');
+        B(-F(.15), z0 + D * .2, F(.3), F(.2), F(3.3), F(1), 'trim'); screen(x0 + W * .1, z0 + D * .15, W * .8, F(.15), F(4.3), F(1.4));
+        break;
+      case 'branding': {
+        // Zig-zag fabric panels under a canopy.
+        const n = Math.max(3, Math.round(W / F(1.8))), pw = W / n;
+        B(x0, z0, W, D, F(7.6), F(.5), 'booth');
+        for (let s = 0; s < n; s++) B(x0 + s * pw + pw * .05, -F(.1), pw * .9, F(.2), 0, F(7.6), 'trim', s % 2 ? .35 : -.35);
+        break;
+      }
+      case 'podcast':
+        B(x0, z0, W, D, 0, F(.2), 'plat');
+        B(x0, z0, W, F(.5), F(.2), F(8), 'booth');
+        for (const s of [-1, 1]) { B(s * W * .18 - F(1), F(.2), F(2), F(2), F(.2), F(1.4), 'furn'); B(s * W * .18 - F(1), F(.2) - F(.3) + F(2), F(2), F(.3), F(1.4), F(1.4), 'furn'); }
+        C(0, D * .05, F(.6), F(.2), F(1.6), 'counter', 8);
+        break;
+      case 'greenRoom':
+        for (const [a, b] of [[[x0, z0], [x0 + W, z0]], [[x0 + W, z0], [x0 + W, z0 + D]], [[x0, z0 + D], [x0 + W * .6, z0 + D]], [[x0, z0], [x0, z0 + D]]]) {
+          const L = Math.hypot(b[0] - a[0], b[1] - a[1]), ang = -Math.atan2(b[1] - a[1], b[0] - a[0]);
+          add(local(new THREE.BoxGeometry(L, F(8), F(.3)), 0, F(4), 0, ang).translate((a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2), 'booth');
+        }
+        break;
+      case 'lounge': B(x0, z0, W, D, 0, F(1.4), 'furn'); B(x0, z0, W, D * .25, F(1.4), F(1.3), 'furn'); break;
+      case 'meeting': B(x0, z0, W, D, F(2.4), F(.15), 'counter'); B(-W * .3, -D * .1, W * .6, D * .2, 0, F(2.4), 'trim'); break;
+      case 'massage': for (let s = 0; s < Math.max(1, Math.round(W / F(3))); s++) { B(x0 + s * F(3) + F(.3), z0, F(2.4), D, 0, F(2), 'furn'); B(x0 + s * F(3) + F(.3), z0, F(2.4), D * .3, F(2), F(2), 'furn'); } break;
+      default: B(x0, z0, W, D, 0, H, 'counter');
+    }
+    pickBox(it, H, k);
+    if (!FURN.has(it.t) && it.t !== 'massage') {
+      const [lx, lz] = center(it);
+      tag(name, lx, H + F(it.t === 'stage' ? 9 : 2.6), lz, it.t === 'stage' || it.t === 'led' ? .0125 : .011, 'item');
+    }
+  });
+
+  // Merge: one mesh per material, one line set for every outline.
+  const solid = role => role === 'screen' ? screenMat() : role === 'glow' ? new THREE.MeshBasicMaterial({color: 0xffffff})
+    : new THREE.MeshStandardMaterial({color: T.solid[role], roughness: .85, metalness: 0, flatShading: true});
+  for (const [role, list] of parts) {
+    const mesh = new THREE.Mesh(THREE.BufferGeometryUtils.mergeBufferGeometries(list), solid(role));
+    mesh.castShadow = role !== 'glow'; mesh.receiveShadow = true; scene.add(mesh);
+    list.forEach(g => g.dispose());
+  }
+  const n = edges.reduce((s, a) => s + a.length, 0), all = new Float32Array(n); let o = 0;
+  for (const a of edges) { all.set(a, o); o += a.length; }
+  scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(all, 3)),
+    new THREE.LineBasicMaterial({color: T.edge, transparent: true, opacity: T.edgeOp})));
+
+  // Space names float above the rooms.
+  d.zones.forEach(z => {
+    const hue = zoneHue(z, PAL.navigate); if (!hue && !(z.kind === 'circ' && z.label)) return;
+    const pts = zonePts(z), [lx, ly] = z.label || [pts.reduce((s, p) => s + p[0], 0) / pts.length, pts.reduce((s, p) => s + p[1], 0) / pts.length];
+    tag(shownName(z), lx, F(hue ? 17 : 12), ly, hue ? .0165 : .0115, 'zone', z.logo);
+  });
+
+  // "You are here": a red pin with a ring on the floor, and a red name tag that always shows.
+  if (d.here) {
+    const {x, y} = d.here, mat = new THREE.MeshBasicMaterial({color: T.here, side: THREE.DoubleSide});
+    for (const g of [new THREE.CylinderGeometry(F(.14), F(.14), F(7.5), 6).translate(0, F(3.75), 0), new THREE.SphereGeometry(F(1.1), 14, 10).translate(0, F(8.3), 0),
+      new THREE.RingGeometry(F(1.3), F(2.1), 28).rotateX(-Math.PI / 2).translate(0, .4, 0)]) {
+      const mesh = new THREE.Mesh(g, mat); mesh.position.set(x, 0, y); scene.add(mesh);
+    }
+    tag('You are here', x, F(12), y, .016, 'here');
+  }
+
+  const selMat = new THREE.LineBasicMaterial({color: T.sel, depthTest: false, transparent: true});
+  const selItem = new THREE.LineSegments(new THREE.BufferGeometry(), selMat), selRing = new THREE.LineSegments(new THREE.BufferGeometry(), selMat);
+  selItem.renderOrder = selRing.renderOrder = 10; selItem.visible = selRing.visible = false; scene.add(selItem, selRing);
+  return {scene, pickables, labels, cx, cz, span, selItem, selRing};
+}
+
+// Screens carry the IBW colours: the aurora gradient, unlit so they glow in both themes.
+function screenMat() {
+  if (m3.screen) return m3.screen;
+  const c = document.createElement('canvas'); c.width = 8; c.height = 256;
+  const x = c.getContext('2d'), gr = x.createLinearGradient(0, 256, 0, 0);
+  IRID.forEach((col, i) => gr.addColorStop(i / (IRID.length - 1), col)); x.fillStyle = gr; x.fillRect(0, 0, 8, 256);
+  const tex = new THREE.CanvasTexture(c);
+  return (m3.screen = new THREE.MeshBasicMaterial({map: tex, side: THREE.DoubleSide}));
+}
+
+// A name tag that always faces the camera.
+// `hWorld` is the tag's height as a share of the view (it keeps that size at any distance).
+function label3D(parent, text, x, y, z, hWorld, kind, T, logo) {
+  const fs = 60, pad = 24, c = document.createElement('canvas'), g = c.getContext('2d');
+  const here = kind === 'here', font = `${kind === 'item' ? 500 : here ? 700 : 600} ${fs}px Jost, system-ui, sans-serif`;
+  // A sponsor badge (brand colours on black) leads the name inside the pill.
+  const im = logo && LOGO_IMG[logo], L = im && im.naturalWidth ? SPONSORS[logo] : null, lgH = fs * .58, lgPad = lgH * .42, lgW = L ? lgH * L.ar + lgPad * 2 : 0, lgGap = L ? fs * .3 : 0;
+  g.font = font; const tw = g.measureText(text).width; c.width = Math.ceil(tw + lgW + lgGap) + pad * 2; c.height = Math.round(fs * 1.5);
+  g.font = font;
+  g.fillStyle = here ? T.here : T.pill; g.strokeStyle = here ? T.bg : T.pillLine; g.lineWidth = 3;
+  g.beginPath(); if (g.roundRect) g.roundRect(1.5, 1.5, c.width - 3, c.height - 3, c.height / 2); else g.rect(1.5, 1.5, c.width - 3, c.height - 3); g.fill(); g.stroke();
+  if (L) {
+    const bh = lgH + lgPad * 2, bx = pad * .5, by = (c.height - bh) / 2;
+    g.fillStyle = BRAND.black; g.beginPath(); if (g.roundRect) g.roundRect(bx, by, lgW, bh, bh * .3); else g.rect(bx, by, lgW, bh); g.fill();
+    g.drawImage(im, bx + lgPad, by + lgPad, lgW - lgPad * 2, lgH);
+  }
+  g.fillStyle = here ? '#FFFFFF' : T.ink; g.textBaseline = 'middle'; g.textAlign = 'center'; g.fillText(text, pad + lgW + lgGap + tw / 2, c.height / 2 + fs * .04);
+  const tex = new THREE.CanvasTexture(c); tex.anisotropy = 4;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: tex, depthTest: false, transparent: true, sizeAttenuation: false}));
+  sp.userData = {kind, base: new THREE.Vector3(hWorld * c.width / c.height, hWorld, 1)};
+  sp.scale.copy(sp.userData.base); sp.position.set(x, y, z); sp.renderOrder = {here: 7, zone: 6}[kind] || 5;
+  parent.add(sp); return sp;
+}
+
+// ---------- export ----------
+const SIZES = {A3L: [4961, 3508], A2L: [7016, 4961], A1L: [9933, 7016], A2P: [4961, 7016], A1P: [7016, 9933], R23: [4000, 6000], R32: [6000, 4000], R169: [3840, 2160], R916: [2160, 3840]};
+function fontCSS() { return Object.entries(FONTS).map(([k, b64]) => { const [fam, w, it] = k.split('|'); return `@font-face{font-family:'${fam}';font-weight:${w};font-style:${it || 'normal'};src:url(data:font/woff2;base64,${b64}) format('woff2');}`; }).join(''); }
+function niceFeet(maxFt) { const c = [5, 10, 20, 25, 50, 100]; let best = c[0]; for (const v of c) if (v <= maxFt) best = v; return best; }
+
+function exportOpts() {
+  const base = maps[+$('#ex-map').value], turn = +$('#ex-turn').value;
+  return {m: {...base, data: turnedData(base, turn)}, turn, layout: $('#ex-layout').value, style: $('#ex-style').value, size: $('#ex-size').value,
+    w: +$('#ex-w').value, h: +$('#ex-h').value, scale: +$('#ex-scale').value,
+    legend: $('#ex-legend').checked, title: $('#ex-titleblock').checked, scalebar: $('#ex-scalebar').checked, transparent: $('#ex-transparent').checked,
+    print: $('#ex-print').checked ? printSize(base, turn) : null};
+}
+// The map's artwork size in inches [w, h], long side across when the turned map is landscape.
+function printSize(m, turn) {
+  if (!m.print) return null;
+  const [, , vw, vh] = turnedData(m, turn).view, [a, b] = m.print;
+  return vw >= vh ? [a, b] : [b, a];
+}
+const ftIn = n => { const ft = Math.floor(n / 12 + 1e-9), i = +(n - ft * 12).toFixed(1); return `${ft}′ ${i}″`; };
+function buildExportSVG(o, previewMax) {
+  const P = PAL[o.style], d = o.m.data; let [vx, vy, vw, vh] = d.view;
+  const body = renderMapSVG(o.m, o.style, {zoneLabels: st.zoneLabels});
+  let W, H, parts = [];
+  if (o.layout === 'map') {
+    // At work-file size the frame widens (or deepens) to the print's proportions, map centred.
+    if (o.print) { const r = o.print[1] / o.print[0];
+      if (vh / vw < r) { const nh = vw * r; vy -= (nh - vh) / 2; vh = nh; } else { const nw = vh / r; vx -= (nw - vw) / 2; vw = nw; } }
+    W = Math.round(vw * o.scale); H = Math.round(vh * o.scale);
+    if (!o.transparent) parts.push(`<rect width="${vw}" height="${vh}" x="${vx}" y="${vy}" fill="${P.bg}"/>`);
+    parts.push(body);
+    if (o.scalebar) parts.push(scaleBar(vx + vw * .03, vy + vh * .965, d.unit, vw * .12, vw * .009, P));
+    const vb = `${vx} ${vy} ${vw} ${vh}`;
+    return {W, H, svg: wrap(W, H, vb, parts.join(''), previewMax, o.print)};
+  }
+  [W, H] = o.print ? [o.print[0], o.print[1]].map(n => Math.round(n / Math.max(...o.print) * 9933)) : o.size === 'custom' ? [Math.max(400, Math.min(16000, o.w || 6000)), Math.max(400, Math.min(16000, o.h || 4000))] : SIZES[o.size];
+  // sheet units: 1000 wide
+  const U = 1000, SH = o.print ? U * o.print[1] / o.print[0] : U * H / W, pad = 40 * Math.min(1, SH / U + .2);
+  const land = W / H >= 1.15;
+  const legend = !o.legend ? [] : P.nav ? navLegend(o.m, P) : legendFor(o.m).map(g => ({...g, items: g.items.filter(x => isVisible(x.t))})).filter(g => g.items.length);
+  let top = pad, bottom = SH - pad, left = pad, right = U - pad;
+  parts.push(`<rect width="${U}" height="${SH}" fill="${P.bg}"/>`);
+  if (o.title) {
+    // IBW 2026 lockup, as in the sponsor reel: italic "IBW 2026", then the map name in a slanted bar.
+    const ts = land ? 30 : 38, F = ts * 1.18, bh = ts * .86, name = o.m.title.toUpperCase();
+    const nameW = name.length * ts * .5 * .62 + name.split(' ').length * 2, sk = bh * .27, bx = left + 2;
+    parts.push(`<text x="${left}" y="${top + F * .8}" font-family="Jost" font-style="italic" font-size="${F}" fill="${P.text}"><tspan font-weight="700">IBW</tspan><tspan font-weight="400" dx="${F * .22}">2026</tspan></text>`);
+    const by = top + F * .98;
+    parts.push(`<path d="M${bx + sk},${by} H${bx + nameW + ts * .9 + sk} L${bx + nameW + ts * .9},${by + bh} H${bx} Z" fill="${P.text}"/>`);
+    parts.push(`<text x="${bx + ts * .45 + sk * .5}" y="${by + bh * .74}" font-family="Jost" font-style="italic" font-weight="700" font-size="${ts * .62}" textLength="${nameW.toFixed(1)}" lengthAdjust="spacingAndGlyphs" fill="${P.bg}">${esc(name)}</text>`);
+    parts.push(`<text x="${right}" y="${top + F * .38}" text-anchor="end" font-family="Jost" font-weight="600" font-size="${ts * .3}" letter-spacing="${ts * .1}" fill="${P.muted}">INDIA BLOCKCHAIN WEEK · NAVIGATE THE VENUE</text>`);
+    parts.push(`<text x="${right}" y="${top + F * .8}" text-anchor="end" font-family="Jost" font-weight="500" font-style="italic" font-size="${ts * .52}" fill="${P.text}">${esc(o.m.subtitle)}</text>`);
+    parts.push(`<rect x="${left}" y="${by + bh + 14}" width="${right - left}" height="2.4" fill="url(#iridH)"/>`);
+    top = by + bh + 14 + 2.4 + 22;
+  }
+  if (o.scalebar) bottom -= 26;
+  // legend placement
+  let legendBox = null;
+  if (legend.length) {
+    const rowH = 15, gH = 27;
+    if (land) {
+      const total = legend.reduce((a, g) => a + gH + g.items.length * rowH + 8, 0);
+      const cols = Math.min(3, Math.ceil(total / ((bottom - top) * .97)));
+      const lw = 175 * cols; legendBox = {x: right - lw, y: top, w: lw, cols}; right -= lw + 30;
+    } else {
+      const cols = Math.min(3, Math.max(2, Math.ceil(legend.length / 2)));
+      const per = Array.from({length: cols}, () => 0); legend.forEach((g, i) => { per[i % cols] += gH + g.items.length * rowH; });
+      const lh = Math.max(...per) + 8; legendBox = {x: left, y: bottom - lh, w: right - left, cols}; bottom -= lh + 24;
+    }
+  }
+  // map fit
+  const aw = right - left, ah = bottom - top, s = Math.min(aw / vw, ah / vh);
+  const mx = left + (aw - vw * s) / 2, my = top + (ah - vh * s) / 2;
+  parts.push(`<g transform="translate(${mx.toFixed(2)} ${my.toFixed(2)}) scale(${s.toFixed(5)}) translate(${-vx} ${-vy})">${body}</g>`);
+  if (legendBox) parts.push(legendSVG(legend, legendBox, P, land));
+  if (o.scalebar) {
+    parts.push(scaleBar(left, SH - pad - 6, d.unit * s, Math.min(150, aw * .25), 5, P));
+    parts.push(`<text x="${right + (legendBox && land ? legendBox.w + 30 : 0)}" y="${SH - pad - 2}" text-anchor="end" font-family="IBM Plex Mono" font-weight="400" font-size="8" fill="${P.muted}">Draft layout · ${esc(o.m.src || 'event deck 25.06.2026')}${o.m.ver ? ` · version ${o.m.ver}` : ''} · not for construction</text>`);
+  }
+  return {W, H, svg: wrap(W, H, `0 0 ${U} ${SH}`, parts.join(''), previewMax, o.print)};
+}
+function legendSVG(groups, box, P, land) {
+  const rowH = 15, gH = 27, out = [];
+  const colW = Math.min(land ? Infinity : 250, box.w / box.cols); const colY = Array(box.cols).fill(box.y);
+  groups.forEach((g, gi) => {
+    const c = colY.indexOf(Math.min(...colY));
+    let x = box.x + c * colW, y = colY[c];
+    out.push(`<text x="${x}" y="${y + 9}" font-family="Jost" font-weight="800" font-size="8" letter-spacing="1" fill="${P.muted}">${esc(g.name.toUpperCase())}</text>`);
+    y += gH;
+    g.items.forEach(it => {
+      out.push(it.color ? `<rect x="${x}" y="${y - 9}" width="13" height="10" rx="2" fill="${it.color}"/>` : legendSwatchSVG(it.t, x, y - 9, 10, P));
+      out.push(`<text x="${x + 20}" y="${y}" font-family="Jost" font-weight="600" font-size="9.5" fill="${P.text}">${esc(it.name)}</text>`);
+      out.push(`<text x="${x + colW - 14}" y="${y}" text-anchor="end" font-family="IBM Plex Mono" font-weight="400" font-size="8.5" fill="${P.muted}">${it.n}</text>`);
+      y += rowH;
+    });
+    colY[c] = y + 8;
+  });
+  return out.join('');
+}
+function scaleBar(x, y, pxPerFt, maxLen, h, P) {
+  const ft = niceFeet(maxLen / pxPerFt), L = ft * pxPerFt, fs = h * 1.9;
+  return `<g><rect x="${x}" y="${y - h}" width="${L / 2}" height="${h}" fill="${P.text}"/><rect x="${x + L / 2}" y="${y - h}" width="${L / 2}" height="${h}" fill="none" stroke="${P.text}" stroke-width="${h * .2}"/>
+    <text x="${x}" y="${y - h - fs * .5}" font-family="IBM Plex Mono" font-weight="600" font-size="${fs}" fill="${P.text}">0</text>
+    <text x="${x + L}" y="${y - h - fs * .5}" text-anchor="middle" font-family="IBM Plex Mono" font-weight="600" font-size="${fs}" fill="${P.text}">${ft} ft</text></g>`;
+}
+// `print` ([w, h] inches) gives the saved SVG its real size, so it drops into a print file at 100%.
+function wrap(W, H, vb, inner, previewMax, print) {
+  let w = W, h = H;
+  if (previewMax) { const k = Math.min(1, previewMax / Math.max(W, H)); w = Math.round(W * k); h = Math.round(H * k); }
+  else if (print && wrap.inches) { w = print[0] + 'in'; h = print[1] + 'in'; }
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${vb}"><style>${fontCSS()}</style><defs><linearGradient id="iridH" x1="0" x2="1">${iridStops()}</linearGradient></defs>${inner}</svg>`;
+}
+function svgToImage(svgText) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(new Blob([svgText], {type: 'image/svg+xml'}));
+    const img = new Image(); img.onload = () => res({img, url}); img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('render')); }; img.src = url;
+  });
+}
+async function svgToPNG(svgText, W, H) {
+  const {img, url} = await svgToImage(svgText);
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const ctx = c.getContext('2d'); if (!ctx) throw new Error('canvas');
+  ctx.drawImage(img, 0, 0, W, H); URL.revokeObjectURL(url);
+  const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+  c.width = c.height = 0;
+  if (!blob) throw new Error('canvas');
+  return blob;
+}
+let downloads; const dlReady = (async () => { try { downloads = window.claude?.use ? await window.claude.use('downloads') : null; } catch { downloads = null; } })();
+async function saveFile(filename, blob) {
+  await dlReady;
+  if (downloads) { await downloads.save({filename, data: blob}); return 'saved'; }
+  if (window.claude) throw {code: 'unavailable'};
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  return 'saved';
+}
+function fname(o, ext) { const sz = (o.layout === 'map' ? 'map' : 'poster') + (o.print ? `-${o.print[0]}x${o.print[1]}in` : o.layout === 'map' ? `-${o.scale}x` : `-${o.size === 'custom' ? `${o.w}x${o.h}` : o.size}`); return `IBW26-${o.m.ver ? o.m.ver + '-' : ''}${o.m.id}-${o.style}${o.turn ? `-rot${o.turn}` : ''}-${sz}.${ext}`; }
+
+let pvTimer, pvUrl;
+function syncExportUI() {
+  const map = $('#ex-layout').value === 'map', m = maps[+$('#ex-map').value], pr = printSize(m, +$('#ex-turn').value);
+  const print = !!pr && $('#ex-print').checked;
+  $('#c-print').hidden = !pr; if (pr) $('#ex-print-size').textContent = `${ftIn(pr[0])} × ${ftIn(pr[1])}`;
+  $('#f-size').hidden = map || print; $('#f-custom').hidden = map || print || $('#ex-size').value !== 'custom'; $('#f-scale').hidden = !map;
+  $('#c-legend').hidden = map; $('#c-title').hidden = map; $('#c-transp').hidden = !map;
+  clearTimeout(pvTimer); pvTimer = setTimeout(updatePreview, 60);
+}
+async function updatePreview() {
+  const o = exportOpts(); const {W, H, svg: s} = buildExportSVG(o, 1400);
+  try { const {url} = await svgToImage(s); if (pvUrl) URL.revokeObjectURL(pvUrl); pvUrl = url; $('#ex-preview').src = url; } catch {}
+  const inch = (n) => (n / 300).toFixed(1);
+  $('#ex-dims').textContent = o.print ? `SVG ${ftIn(o.print[0])} × ${ftIn(o.print[1])} (${o.print[0]} × ${o.print[1]} in) · PNG ${W.toLocaleString()} × ${H.toLocaleString()} px`
+    : `${W.toLocaleString()} × ${H.toLocaleString()} px · ${inch(W)} × ${inch(H)} in at 300 dpi`;
+}
+function openExport() {
+  $('#ex-map').innerHTML = maps.map((m, i) => `<option value="${i}"${i === st.mapIdx ? ' selected' : ''}>${esc(m.title)} · ${esc(m.subtitle)}</option>`).join('');
+  $('#ex-turn').value = String(cur().turn);
+  $('#ex-style').value = pk() === '3d' ? (st.theme === 'light' ? 'navLight' : 'navigate') : pk(); $('#ex-status').textContent = ''; $('#ex-status').className = 'status';
+  $('#export').hidden = false; syncExportUI(); $('#ex-png').focus();
+}
+function closeExport() { $('#export').hidden = true; $('#open-export').focus(); }
+$('#open-export').onclick = openExport; $('#ex-close').onclick = closeExport;
+$('#export').addEventListener('click', e => { if (e.target.id === 'export') closeExport(); });
+$('#ex-map').addEventListener('change', () => { $('#ex-turn').value = String(maps[+$('#ex-map').value].turn); });
+['#ex-map', '#ex-turn', '#ex-layout', '#ex-style', '#ex-size', '#ex-scale', '#ex-legend', '#ex-titleblock', '#ex-scalebar', '#ex-transparent', '#ex-w', '#ex-h', '#ex-print'].forEach(s => $(s).addEventListener('change', syncExportUI));
+function errMsg(e) {
+  const c = e && e.code;
+  if (c === 'declined') return 'Download cancelled.';
+  if (c === 'rate_limited') return 'Another download prompt is still open. Finish it, then try again.';
+  if (c === 'too_large') return 'That file is too large to save here. Pick a smaller size.';
+  if (c === 'unavailable' || c === 'not_granted' || c === 'capability_disabled') return 'Downloads are not available in this view. Open the artifact in claude.ai to save files.';
+  if (e && e.message === 'canvas') return 'Your browser could not draw an image this large. Pick a smaller size or use the SVG, which scales to any size.';
+  return 'Something went wrong while drawing the image. Try a smaller size.';
+}
+async function doExport(kind) {
+  const o = exportOpts(), stEl = $('#ex-status'); stEl.className = 'status';
+  const btns = ['#ex-png', '#ex-svg'].map(s => $(s)); btns.forEach(b => b.disabled = true);
+  try {
+    const {W, H, svg: s} = buildExportSVG(o);
+    let blob;
+    if (kind === 'svg') { wrap.inches = true; const f = buildExportSVG(o).svg; wrap.inches = false; blob = new Blob([f], {type: 'image/svg+xml'}); stEl.textContent = 'Preparing SVG…'; }
+    else { stEl.textContent = `Drawing ${W.toLocaleString()} × ${H.toLocaleString()} px…`; await new Promise(r => setTimeout(r, 30)); blob = await svgToPNG(s, W, H); }
+    stEl.textContent = 'Confirm the download to save the file.';
+    await saveFile(fname(o, kind), blob);
+    stEl.textContent = `Saved ${fname(o, kind)} (${(blob.size / 1048576).toFixed(1)} MB).`;
+  } catch (e) { stEl.textContent = errMsg(e); stEl.className = 'status err'; }
+  finally { btns.forEach(b => b.disabled = false); }
+}
+$('#ex-form').addEventListener('submit', e => { e.preventDefault(); doExport('png'); });
+$('#ex-svg').onclick = () => doExport('svg');
+
+// ---------- version history ----------
+const LATEST = Math.max(...HISTORY.log.map(e => e.v));
+const IST = {timeZone: 'Asia/Kolkata'};
+const dayOf = e => new Date(e.at.length > 10 ? e.at : e.at + 'T12:00:00Z').toLocaleDateString('en-GB', {...IST, weekday: 'short', day: 'numeric', month: 'short'});
+const timeOf = e => e.at.length > 10 ? new Date(e.at).toLocaleTimeString('en-GB', {...IST, hour: '2-digit', minute: '2-digit'}) + ' IST' : '';
+let histSnapsOnly = false;
+function renderHistory() {
+  let day = '';
+  $('#hist-list').innerHTML = HISTORY.log.slice().reverse().filter(e => !histSnapsOnly || e.snap || e.v === LATEST).map(e => {
+    const d = dayOf(e), head = d !== day ? `<li class="day">${esc(d)}</li>` : ''; day = d;
+    const open = e.v === LATEST ? !st.ver : st.ver === e.snap && !!e.snap;
+    const tag = e.v === LATEST ? '<span class="tag now">Latest</span>' : e.rolledBack ? '<span class="tag">Rolled back</span>' : !e.snap ? '<span class="tag">Notes only</span>' : '';
+    const btn = e.v === LATEST ? (st.ver ? `<button type="button" class="btn open" data-ver="">Back to latest</button>` : '')
+      : e.snap ? `<button type="button" class="btn open" data-ver="${esc(e.snap)}"${open ? ' disabled' : ''}>${open ? 'Open on the map now' : 'Open on the map'}</button>` : '';
+    return `${head}<li class="${e.snap || e.v === LATEST ? 'snap' : ''}${open ? ' on' : ''}${e.rolledBack ? ' back' : ''}"><div class="meta"><span class="vn">v${e.v}</span><time>${esc(timeOf(e))}</time>${tag}</div>`
+      + `<h3>${esc(e.title)}</h3><ul>${e.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>${btn}</li>`;
+  }).join('');
+}
+// Open a saved version (or the latest with ''): its maps replace the current ones until you go back.
+function openVersion(ver) {
+  const snap = ver && HISTORY.snaps[ver];
+  if (ver && !snap) return;
+  if (snap) { for (const [k, v] of Object.entries(snap.TYPES)) if (!TYPES[k]) TYPES[k] = v; for (const [k, v] of Object.entries(snap.ZONE_KINDS)) if (!ZONE_KINDS[k]) ZONE_KINDS[k] = v; }
+  const id = cur().id;
+  st.ver = snap ? ver : null; maps = buildMaps(snap ? snap.MAPS : MAPS, st.ver);
+  maps.forEach(m => { m.data = turnedData(m, m.turn); });
+  st.mapIdx = Math.max(0, maps.findIndex(m => m.id === id)); st.sel = null; st.focusType = null; st.vb = null; tip.hidden = true;
+  const e = HISTORY.log.find(x => x.snap === ver);
+  $('#verbar').hidden = !snap;
+  if (e) $('#verbar-txt').textContent = `Viewing v${e.v} · ${dayOf(e)}${timeOf(e) ? ', ' + timeOf(e) : ''} · ${e.title}`;
+  renderTabs(); refresh(); renderHistory();
+}
+function openHistory() { renderHistory(); $('#history').hidden = false; $('#hist-close').focus(); }
+function closeHistory() { $('#history').hidden = true; $('#open-history').focus(); }
+$('#open-history').onclick = openHistory; $('#hist-close').onclick = closeHistory;
+$('#history').addEventListener('click', e => {
+  if (e.target.id === 'history') { closeHistory(); return; }
+  const b = e.target.closest('[data-ver]'); if (b) { openVersion(b.dataset.ver); closeHistory(); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#history').hidden) closeHistory(); });
+const histFilter = only => { histSnapsOnly = only; $('#hist-all').setAttribute('aria-pressed', !only); $('#hist-snaps').setAttribute('aria-pressed', only); renderHistory(); };
+$('#hist-all').onclick = () => histFilter(false); $('#hist-snaps').onclick = () => histFilter(true);
+$('#ver-latest').onclick = () => openVersion('');
+
+window.ibwDebug = {buildExportSVG, exportOpts, fname, wrap, get maps() { return maps; }, m3, render3D, openVersion};
+// boot
+markStyle();
+renderTabs(); refresh();
+if (location.hash) { const i = maps.findIndex(m => m.id === location.hash.slice(1)); if (i >= 0) { st.mapIdx = i; st.vb = null; renderTabs(); refresh(); } }
+new ResizeObserver(() => applyVB()).observe(stage);
+})();
+</script>

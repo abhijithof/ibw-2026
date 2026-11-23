@@ -1,0 +1,13 @@
+## PhotoOp.ai
+AB1 'Artboard 1' L 0.00 T 56.81 w 144.00 h 96.00
+AB2 'Artboard 1' L 0.00 T -54.47 w 144.00 h 96.00
+LAYER 'Layer 1' vis=true locked=false n=9
+  GroupItem '' L 15.4 T -109.2 w 9.4 h 2.2 n=2
+  GroupItem 'Logo' L 61.1 T -58.0 w 21.8 h 12.6 n=4
+  GroupItem '' L 30.5 T -107.1 w 6.5 h 16.5 n=5
+  GroupItem '' L 2.4 T -107.1 w 6.5 h 16.5 n=5
+  GroupItem '' L 40.7 T 47.6 w 62.7 h 77.5 n=3
+  GroupItem '' L 185.8 T -100.6 w 50.8 h 24.0 n=1
+  RasterItem '' L -3.0 T 59.8 w 150.0 h 102.0
+  PlacedItem '' L -3.9 T -56.0 w 150.9 h 113.2
+  PlacedItem '' L -2.6 T -51.5 w 152.5 h 114.4

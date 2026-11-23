@@ -1,0 +1,239 @@
+{
+ "text": {
+  "intro_title": {
+   "w": 3075.2,
+   "h": 182,
+   "items": [
+    {
+     "file": "text/intro_title-0.png",
+     "w": 462,
+     "h": 166,
+     "dx": -1306.61,
+     "dy": 6.0
+    },
+    {
+     "file": "text/intro_title-1.png",
+     "w": 1275,
+     "h": 181,
+     "dx": -400.55,
+     "dy": -0.5
+    },
+    {
+     "file": "text/intro_title-2.png",
+     "w": 677,
+     "h": 167,
+     "dx": 629.56,
+     "dy": 6.5
+    },
+    {
+     "file": "text/intro_title-3.png",
+     "w": 507,
+     "h": 172,
+     "dx": 1284.11,
+     "dy": 5.0
+    }
+   ]
+  },
+  "intro_meta": {
+   "w": 1259.0,
+   "h": 32,
+   "items": [
+    {
+     "file": "text/intro_meta-0.png",
+     "w": 614,
+     "h": 32,
+     "dx": -322.52,
+     "dy": 0.0
+    },
+    {
+     "file": "text/intro_meta-1.png",
+     "w": 13,
+     "h": 12,
+     "dx": 25.38,
+     "dy": 0.0
+    },
+    {
+     "file": "text/intro_meta-2.png",
+     "w": 563,
+     "h": 32,
+     "dx": 348.02,
+     "dy": 0.0
+    }
+   ]
+  },
+  "partners_title": {
+   "w": 572.0,
+   "h": 106,
+   "items": [
+    {
+     "file": "text/partners_title-0.png",
+     "w": 572,
+     "h": 106,
+     "dx": 0.0,
+     "dy": 0.0
+    }
+   ]
+  },
+  "out_title": {
+   "w": 2294.8,
+   "h": 136,
+   "items": [
+    {
+     "file": "text/out_title-0.png",
+     "w": 346,
+     "h": 124,
+     "dx": -974.38,
+     "dy": 5.0
+    },
+    {
+     "file": "text/out_title-1.png",
+     "w": 952,
+     "h": 136,
+     "dx": -298.65,
+     "dy": 0.0
+    },
+    {
+     "file": "text/out_title-2.png",
+     "w": 505,
+     "h": 125,
+     "dx": 468.85,
+     "dy": 5.5
+    },
+    {
+     "file": "text/out_title-3.png",
+     "w": 378,
+     "h": 128,
+     "dx": 958.38,
+     "dy": 4.0
+    }
+   ]
+  },
+  "out_hosted": {
+   "w": 304.0,
+   "h": 27,
+   "items": [
+    {
+     "file": "text/out_hosted-0.png",
+     "w": 304,
+     "h": 27,
+     "dx": 0.0,
+     "dy": 0.0
+    }
+   ]
+  },
+  "out_partner": {
+   "w": 579.0,
+   "h": 27,
+   "items": [
+    {
+     "file": "text/out_partner-0.png",
+     "w": 579,
+     "h": 27,
+     "dx": 0.0,
+     "dy": 0.0
+    }
+   ]
+  },
+  "partner_word": {
+   "w": 411.0,
+   "h": 108,
+   "items": [
+    {
+     "file": "text/partner_word-0.png",
+     "w": 411,
+     "h": 108,
+     "dx": 0.0,
+     "dy": 0.0
+    }
+   ]
+  }
+ },
+ "logos": {
+  "logo-colored": "logo-colored.png",
+  "ibw-full": "ibw-full.png",
+  "hashed": "hashed.png"
+ },
+ "map": {
+  "size": [
+   1900,
+   1060
+  ],
+  "hub": [
+   1257,
+   563
+  ],
+  "cities": [
+   [
+    1086,
+    348
+   ],
+   [
+    1163,
+    539
+   ],
+   [
+    1463,
+    447
+   ],
+   [
+    670,
+    784
+   ],
+   [
+    894,
+    371
+   ],
+   [
+    536,
+    445
+   ],
+   [
+    1486,
+    503
+   ],
+   [
+    1456,
+    546
+   ],
+   [
+    1634,
+    842
+   ],
+   [
+    1402,
+    657
+   ],
+   [
+    312,
+    474
+   ]
+  ]
+ },
+ "pattern": "pattern.png",
+ "text_edit": {
+  "intro_title": {
+   "markup": "IBW *Institutional* Forum 2026",
+   "default": "IBW *Institutional* Forum 2026"
+  },
+  "intro_meta": {
+   "markup": "1\u20132 November 2026 \u2022 Fairmont Mumbai",
+   "default": "1\u20132 November 2026 \u2022 Fairmont Mumbai"
+  },
+  "partners_title": {
+   "markup": "*Partners*",
+   "default": "*Partners*"
+  },
+  "out_title": {
+   "markup": "IBW *Institutional* Forum 2026",
+   "default": "IBW *Institutional* Forum 2026"
+  },
+  "out_hosted": {
+   "markup": "Hosted by",
+   "default": "Hosted by"
+  },
+  "out_partner": {
+   "markup": "Strategic partner",
+   "default": "Strategic partner"
+  }
+ }
+}

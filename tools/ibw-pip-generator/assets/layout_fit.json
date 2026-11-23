@@ -1,0 +1,62 @@
+{
+ "small": {
+  "name": {
+   "size": 72.278,
+   "x": 450.6,
+   "baseline": 139.18,
+   "tracking": -0.02233
+  },
+  "desig": {
+   "size": 55.733,
+   "x": 450.75,
+   "baseline": 217.52,
+   "tracking": -0.01435
+  },
+  "org": {
+   "size": 44.317,
+   "x": 450.79,
+   "baseline": 329.7,
+   "tracking": -0.02131
+  }
+ },
+ "medium": {
+  "name": {
+   "size": 63.67,
+   "x": 519.25,
+   "baseline": 173.14,
+   "tracking": -0.01713
+  },
+  "desig": {
+   "size": 52.0,
+   "x": 519.19,
+   "baseline": 246.77,
+   "tracking": -0.0149
+  },
+  "org": {
+   "size": 40.0,
+   "x": 519.27,
+   "baseline": 361.72,
+   "tracking": -0.01597
+  }
+ },
+ "large": {
+  "name": {
+   "size": 102.187,
+   "x": 671.2,
+   "baseline": 199.67,
+   "tracking": -0.0197
+  },
+  "desig": {
+   "size": 72.266,
+   "x": 671.23,
+   "baseline": 305.01,
+   "tracking": -0.01557
+  },
+  "org": {
+   "size": 56.0,
+   "x": 671.11,
+   "baseline": 463.77,
+   "tracking": -0.01637
+  }
+ }
+}

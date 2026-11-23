@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBW PIP Generator</title>
+<style>
+@font-face { font-family: 'Jost IBW'; src: url(/font.ttf) format('truetype'); font-weight: 100 900; }
+:root {
+  --bg: #0b0b0c; --panel: #141416; --panel2: #1b1b1e; --line: #2a2a2f; --text: #ededee; --muted: #8d8d95;
+  --ok: #6fdc8c; --warn: #ffb547; --err: #ff6b6b;
+  --ibw: linear-gradient(90deg, #FFF42F 0%, #FFA232 30%, #F450B2 55%, #3FCBFF 85%, #D0D81D 100%);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 15px/1.4 'Jost IBW', system-ui, sans-serif; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.app { display: grid; grid-template-columns: 300px 1fr; grid-template-rows: 58px 1fr; height: 100vh; }
+
+/* top bar */
+header { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 0 18px; border-bottom: 1px solid var(--line); background: var(--panel); position: relative; }
+header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--ibw); opacity: .55; }
+.brand { font-weight: 600; letter-spacing: .02em; font-size: 17px; }
+.brand span { color: var(--muted); font-weight: 400; margin-left: 6px; }
+.spacer { flex: 1; }
+.btn { background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 7px 13px; transition: border-color .15s, background .15s; white-space: nowrap; }
+.btn:hover { border-color: #45454c; background: #222226; }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn.primary { position: relative; background: #f4f4f5; color: #0b0b0c; border-color: transparent; font-weight: 600; }
+.btn.primary:hover { background: #fff; }
+.btn.small { padding: 4px 10px; font-size: 13px; }
+select.btn { padding-right: 8px; }
+.exportinfo { font-size: 13px; color: var(--muted); max-width: 360px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.exportinfo a { color: var(--text); }
+
+/* sidebar */
+aside { border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; background: var(--panel); }
+.side-actions { display: flex; gap: 8px; padding: 14px; border-bottom: 1px solid var(--line); }
+.side-actions .btn { flex: 1; }
+.list { flex: 1; overflow-y: auto; padding: 8px; }
+.list.drop { outline: 2px dashed #555; outline-offset: -6px; }
+.item { display: grid; grid-template-columns: 18px 46px 1fr; gap: 10px; align-items: center; padding: 8px; border-radius: 10px; cursor: pointer; border: 1px solid transparent; }
+.item:hover { background: var(--panel2); }
+.item.sel { background: var(--panel2); border-color: var(--line); }
+.item input { margin: 0; accent-color: #ddd; }
+.thumb { width: 46px; height: 46px; border-radius: 8px; background: #222 center/cover no-repeat; position: relative; overflow: hidden; }
+.thumb.empty { display: grid; place-items: center; color: #555; font-size: 20px; }
+.iname { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.isub { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.isub.err { color: var(--err); }
+.side-foot { padding: 10px 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; gap: 12px; align-items: center; }
+.side-foot a { color: var(--text); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.hint { font-size: 12.5px; color: var(--muted); }
+.spin { display: inline-block; width: 10px; height: 10px; border: 2px solid #666; border-top-color: #eee; border-radius: 50%; animation: s .8s linear infinite; vertical-align: -1px; margin-right: 5px; }
+@keyframes s { to { transform: rotate(360deg); } }
+
+/* main */
+main { overflow-y: auto; min-height: 0; }
+.empty-main { height: 100%; display: grid; place-items: center; color: var(--muted); text-align: center; }
+.editor { padding: 22px 26px 60px; max-width: 1500px; }
+.fields { display: grid; grid-template-columns: 1.1fr 1.3fr 1fr auto; gap: 12px; align-items: end; }
+label.f { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; color: var(--muted); }
+label.f input, label.f textarea, label.f select { background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; color: var(--text); font-size: 15px; outline: none; }
+label.f input:focus, label.f textarea:focus { border-color: #55555d; }
+.section { margin-top: 22px; }
+.section h3 { margin: 0 0 10px; font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+
+.photo-row { display: grid; grid-template-columns: repeat(3, 170px) 1fr; gap: 14px; align-items: stretch; }
+.pcard { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.pcard .img { height: 190px; background: #1d1d20 center/contain no-repeat; position: relative; }
+.pcard .img.checker { background-color: #2a2a2e; background-image: linear-gradient(45deg, #333 25%, transparent 25%), linear-gradient(-45deg, #333 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #333 75%), linear-gradient(-45deg, transparent 75%, #333 75%); background-size: 16px 16px; background-position: 0 0, 0 8px, 8px -8px, -8px 0; }
+.pcard .img .ph { position: absolute; inset: 0; background: center/contain no-repeat; }
+.pcard .cap { font-size: 12.5px; color: var(--muted); padding: 7px 10px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; }
+.drop-zone { cursor: pointer; }
+.drop-zone.over { outline: 2px dashed #888; outline-offset: -6px; }
+.drop-zone .empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: var(--muted); font-size: 13px; padding: 12px; }
+.controls { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.seg { display: flex; background: var(--panel2); border: 1px solid var(--line); border-radius: 9px; padding: 3px; gap: 3px; }
+.seg button { flex: 1; border: 0; background: transparent; border-radius: 7px; padding: 7px 8px; color: var(--muted); font-size: 13.5px; }
+.seg button.on { background: #f1f1f2; color: #0b0b0c; font-weight: 600; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.chk { display: inline-flex; gap: 7px; align-items: center; font-size: 14px; cursor: pointer; }
+.chk input { accent-color: #ddd; }
+.chip { font-size: 12.5px; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--line); background: var(--panel2); }
+.chip.ok { color: var(--ok); border-color: #2e5a3a; }
+.chip.warn { color: var(--warn); border-color: #5e4a22; }
+.chip.err { color: var(--err); border-color: #5e2a2a; }
+.status { font-size: 13.5px; color: var(--muted); }
+.warnings { margin: 0; padding-left: 18px; color: var(--warn); font-size: 13px; }
+
+.previews { display: flex; flex-direction: column; gap: 16px; }
+.prev { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.prev-head { display: flex; align-items: center; gap: 12px; padding: 9px 14px; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+.prev-head .dim { color: var(--muted); }
+.stage { padding: 18px; background: #3a3a3a; }
+.stage.dark { background: #0d0d0e; }
+.stage.checker { background-color: #2b2b2b; background-image: linear-gradient(45deg, #353535 25%, transparent 25%), linear-gradient(-45deg, #353535 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #353535 75%), linear-gradient(-45deg, transparent 75%, #353535 75%); background-size: 20px 20px; background-position: 0 0, 0 10px, 10px -10px, -10px 0; }
+.stage svg { display: block; width: 100%; height: auto; max-width: var(--maxw); touch-action: none; }
+.stage svg .pip-photo { cursor: grab; }
+.stage.dragging svg .pip-photo { cursor: grabbing; }
+.prev.off .stage { opacity: .35; }
+.adjust-bar { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.adjust-bar input[type=range] { width: 160px; accent-color: #ddd; }
+
+.banner { margin: 14px 18px 0; padding: 10px 14px; border-radius: 10px; border: 1px solid #5e4a22; background: #2a2214; color: var(--warn); font-size: 14px; }
+dialog { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 14px; padding: 20px; min-width: 380px; }
+dialog::backdrop { background: rgba(0,0,0,.6); }
+dialog h2 { margin: 0 0 14px; font-size: 18px; font-weight: 600; }
+dialog .f { margin-bottom: 12px; }
+.tabs { width: 230px; margin-left: 10px; }
+.brands { width: 300px; }
+.brands button small { opacity: .6; margin-left: 4px; font-size: 11.5px; }
+.brands button.on small { opacity: .7; }
+.snum { width: 26px; height: 26px; border-radius: 7px; background: #222; display: grid; place-items: center; font-size: 12.5px; color: var(--muted); }
+.item.sess { grid-template-columns: 18px 26px 1fr; }
+.sp-rows { display: flex; flex-direction: column; gap: 8px; max-width: 760px; }
+.sp-row { display: grid; grid-template-columns: 22px 40px 1fr auto; gap: 10px; align-items: center; padding: 7px 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.sp-row .thumb { width: 40px; height: 40px; }
+.sp-row .n { color: var(--muted); font-size: 13px; text-align: center; }
+.sp-row a { color: var(--text); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.add-row { display: flex; gap: 8px; margin-top: 10px; max-width: 760px; }
+.add-row input { flex: 1; background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px; outline: none; }
+.wall { background: #000; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.wall svg { display: block; width: 100%; height: auto; }
+.wall .wcap { padding: 8px 12px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); }
+.wall .wcap:first-child { border-top: 0; }
+.searchbar { display: flex; gap: 6px; padding: 10px 14px 0; }
+.searchbar input { flex: 1; min-width: 0; background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; outline: none; }
+.searchbar input:focus { border-color: #55555d; }
+.searchbar select { width: 116px; padding: 6px; font-size: 13px; }
+.ghead { font-size: 12px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; padding: 12px 8px 4px; }
+.ichip { font-size: 11px; padding: 0 6px; border-radius: 99px; border: 1px solid #5e4a22; color: var(--warn); }
+.bulk { display: none; flex-wrap: wrap; gap: 6px; align-items: center; padding: 10px 14px; border-top: 1px solid var(--line); font-size: 13px; }
+.bulk.on { display: flex; }
+.bulk select { font-size: 13px; padding: 4px 6px; }
+.history { display: flex; gap: 10px; flex-wrap: wrap; }
+.history .h { width: 92px; cursor: pointer; text-align: center; font-size: 11.5px; color: var(--muted); }
+.history .h div { height: 92px; border-radius: 8px; border: 1px solid var(--line); background: #1d1d20 center/cover no-repeat; margin-bottom: 4px; }
+.history .h:hover div { border-color: #999; }
+.held-note { margin-top: 8px; font-size: 13px; color: var(--warn); }
+@media (max-width: 1100px) { .photo-row { grid-template-columns: repeat(3, 1fr); } .controls { grid-column: 1 / -1; } .fields { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">IBW 2026 <span>PIP Card Generator</span></div>
+    <div class="seg tabs" id="tabs"><button data-view="speakers">Speakers</button><button data-view="sessions">Sessions</button></div>
+    <div class="seg brands" id="brands" title="Which event's walls and speakers to show"></div>
+    <div class="spacer"></div>
+    <span class="exportinfo" id="exportinfo"></span>
+    <select class="btn" id="scale" title="Export resolution">
+      <option value="1">1x (template size)</option>
+      <option value="2">2x (matches BG art)</option>
+      <option value="3">3x</option>
+      <option value="4">4x</option>
+    </select>
+    <button class="btn" id="exportSel">Export ticked</button>
+    <button class="btn" id="exportAll">Export all</button>
+    <button class="btn primary" id="packageBtn" title="Render every wall that isn't on hold into Downloads\IBW2026_PIP_Sessions, with the overview and CSVs">Package for hand-off</button>
+    <button class="btn" id="openOut" title="Open the output folder">Open folder</button>
+    <button class="btn" id="settingsBtn" title="Settings">Settings</button>
+  </header>
+
+  <aside>
+    <div class="side-actions">
+      <button class="btn" id="addBtn">+ New speaker</button>
+      <button class="btn" id="csvBtn">Import CSV</button>
+      <input type="file" id="csvFile" accept=".csv,text/csv" hidden>
+    </div>
+    <div class="searchbar">
+      <input id="q" type="search" placeholder="Search (Ctrl+F)" autocomplete="off">
+      <select class="btn" id="filt" title="Show only"></select>
+    </div>
+    <div class="list" id="list"></div>
+    <div class="bulk" id="bulk"></div>
+    <div class="side-foot">
+      <a id="selAll" title="Tick everything in the list as filtered (Ctrl+A)">Tick all</a><a id="selNone">None</a>
+      <span class="spacer"></span><span id="qinfo"></span>
+    </div>
+  </aside>
+
+  <main id="main"></main>
+</div>
+
+<dialog id="settings">
+  <h2>Settings</h2>
+  <label class="f">Codex model (ChatGPT sign-in)
+    <select id="setModel">
+      <option value="gpt-5.6-luna">gpt-5.6-luna (faster, ~40 s)</option>
+      <option value="gpt-5.6-terra">gpt-5.6-terra (~90 s)</option>
+    </select>
+  </label>
+  <label class="f">Default photo mode for new speakers
+    <select id="setMode">
+      <option value="chatgpt">ChatGPT enhance</option>
+      <option value="asis">Use as-is (already edited)</option>
+      <option value="local">Local only</option>
+    </select>
+  </label>
+  <label class="f">Events on hold (listed, but left out of Package for hand-off), comma separated
+    <input id="setHold" placeholder="e.g. FAF">
+  </label>
+  <label class="f">Change password for the public link (leave blank to keep it; everyone else has to log in again)
+    <input id="setPw" type="password" autocomplete="new-password" placeholder="New password, at least 8 characters">
+  </label>
+  <p class="hint">ChatGPT enhance runs <code>codex exec</code> with your ChatGPT sign-in, so it uses ChatGPT's own image model without an API key. If it stops working, run <code>codex login</code> in a terminal.</p>
+  <div class="row" style="justify-content:flex-end;margin-top:14px">
+    <button class="btn" id="logout" style="margin-right:auto">Log out</button>
+    <button class="btn" onclick="settingsDlg.close()">Cancel</button>
+    <button class="btn primary" id="saveSettings">Save</button>
+  </div>
+</dialog>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const SIZES = ['large', 'medium', 'small'];
+let S = null, selId = null, checked = new Set(), linkSizes = true, stageBg = localGet('stageBg', 'mid');
+let view = localGet('view', 'speakers'), selSes = null, checkedSes = new Set(), wallSig = null;
+const svgCache = {};   // key -> render signature
+const settingsDlg = $('#settings');
+
+function localGet(k, d) { try { return localStorage.getItem(k) ?? d; } catch { return d; } }
+function localSet(k, v) { try { localStorage.setItem(k, v); } catch {} }
+const api = async (path, body, opts = {}) => {
+  const r = await fetch(path, { method: body === undefined ? 'GET' : 'POST', headers: opts.headers || { 'Content-Type': 'application/json' },
+    body: body === undefined ? undefined : (opts.raw ? body : JSON.stringify(body)) });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401) location.reload();  // logged out (password changed): back to the login page
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+};
+// on the PC itself "Open folder" opens Explorer; from another computer (remote link) it downloads the folder as a zip
+const ON_PC = ['localhost', '127.0.0.1'].includes(location.hostname);
+const openFolder = (o = {}) => ON_PC ? api('/api/open', o) : (location.href = '/api/folder.zip?' + new URLSearchParams(o));
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const cur = () => S?.speakers.find(s => s.id === selId);
+const curSes = () => S?.sessions.find(s => s.id === selSes);
+const spById = id => S.speakers.find(s => s.id === id);
+
+let brand = localGet('brand', 'ibw');  // ibw | iif | faf | all
+const EVENT_OF = { ibw: '', iif: 'IIF', faf: 'FAF' };  // brand -> the session's event value
+const PAIRED = ['ibw', 'iif', 'faf'];  // brands exported without and with the side screen(s) (layouts.PAIRED)
+const inBrand = se => brand === 'all' || se.brand === brand;
+function brandSpeakerIds() {
+  if (brand === 'all') return null;
+  const ids = new Set();
+  S.sessions.filter(inBrand).forEach(se => se.speakers.forEach(id => ids.add(id)));
+  return ids;
+}
+function keepSelection() {  // the open speaker / session must be one the current tab lists
+  if (selId && !cur()) selId = null;
+  const ids = brandSpeakerIds();
+  if (selId && ids && !ids.has(selId)) selId = null;
+  if (!selId) selId = S.speakers.find(s => !ids || ids.has(s.id))?.id ?? null;
+  if (selSes && (!curSes() || !inBrand(curSes()))) selSes = null;
+  if (!selSes) selSes = S.sessions.find(inBrand)?.id ?? null;
+}
+async function refresh() {
+  S = await api('/api/state');
+  keepSelection();
+  renderList(); renderMain(); renderTop();
+}
+function renderBrands() {
+  const n = b => b === 'all' ? S.sessions.length : S.sessions.filter(se => se.brand === b).length;
+  const html = [...Object.entries(S.brands), ['all', 'All']].map(([b, l]) =>
+    `<button data-brand="${b}" class="${b === brand ? 'on' : ''}" title="${b === 'all' ? 'Every event' : l + (S.designed.includes(b) ? '' : ': design pending')}">${esc(l)}<small>${n(b)}</small></button>`).join('');
+  if ($('#brands').innerHTML !== html) $('#brands').innerHTML = html;
+}
+$('#brands').onclick = e => {
+  const b = e.target.closest('[data-brand]'); if (!b || b.dataset.brand === brand) return;
+  brand = b.dataset.brand; localSet('brand', brand);
+  checked.clear(); checkedSes.clear(); lastTick = null; mainFor = null; wallSig = null;
+  keepSelection(); $('#main').innerHTML = ''; renderList(); renderMain(); renderTop();
+};
+
+function statusText(sp) {
+  if (sp.busy) return `<span class="spin"></span>${esc(sp.status)}`;
+  if (String(sp.status).startsWith('error')) return esc(sp.status);
+  if (!sp.photo) return 'no photo yet';
+  return sp.photo_ready ? esc(sp.company || 'ready') : esc(sp.status);
+}
+
+/* ---------- search + filters ---------- */
+let query = '', visIds = [], lastTick = null;
+const filt = { speakers: localGet('filt-speakers', 'all'), sessions: localGet('filt-sessions', 'all') };
+const words = () => query.toLowerCase().split(/\s+/).filter(Boolean);
+const hits = (hay, ws) => { hay = hay.join(' ').toLowerCase(); return ws.every(w => hay.includes(w)); };
+function speakerFilters() { return [['all', 'All speakers'], ['nophoto', 'No photo'], ['problem', 'Errors / busy'], ['unused', 'In no session'], ['form', 'Photo from form']]; }
+function sessionFilters() {
+  const groups = [...new Set(S.sessions.filter(inBrand).map(s => s.group).filter(Boolean))];
+  return [['all', 'All sessions'], ['ready', 'To package'], ['held', 'On hold'], ['nophoto', 'Missing photos'], ...groups.map(g => ['g:' + g, g])];
+}
+function visibleSpeakers() {
+  const ws = words(), f = filt.speakers, inSes = {}, ids = brandSpeakerIds();
+  S.sessions.forEach(se => se.speakers.forEach(id => (inSes[id] = inSes[id] || []).push(se.title)));
+  return S.speakers.filter(sp => {
+    if (ids && !ids.has(sp.id)) return false;
+    if (f === 'nophoto' && sp.photo_ready) return false;
+    if (f === 'problem' && !sp.busy && !String(sp.status).startsWith('error')) return false;
+    if (f === 'unused' && inSes[sp.id]) return false;
+    if (f === 'form' && sp.source !== 'speaker form') return false;
+    return hits([sp.name, sp.designation, sp.company, ...(inSes[sp.id] || [])], ws);
+  });
+}
+function visibleSessions() {
+  const ws = words(), f = filt.sessions;
+  return S.sessions.filter(se => {
+    if (!inBrand(se)) return false;
+    if (f === 'ready' && se.held) return false;
+    if (f === 'held' && !se.held) return false;
+    if (f === 'nophoto' && !sesInfo(se).noPhoto) return false;
+    if (f.startsWith('g:') && se.group !== f.slice(2)) return false;
+    return hits([se.title, se.group, se.stage, se.time, se.event, se.format, ...sesInfo(se).sps.flatMap(s => [s.name, s.company])], ws);
+  });
+}
+function renderFilters() {
+  renderBrands();
+  const opts = view === 'sessions' ? sessionFilters() : speakerFilters();
+  if (!opts.some(o => o[0] === filt[view])) filt[view] = 'all';
+  const html = opts.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('');
+  if ($('#filt').dataset.html !== html) { $('#filt').innerHTML = html; $('#filt').dataset.html = html; }
+  $('#filt').value = filt[view];
+  $('#q').placeholder = view === 'sessions' ? 'Search sessions, speakers, stage (Ctrl+F)' : 'Search name, company, session (Ctrl+F)';
+}
+function eventOptions(selected) {  // <option>s for the event select: the three brands, plus any other event in use
+  const known = { '-': 'IBW main stage', IIF: 'IIF (Institutional Forum)', FAF: 'FAF (Future Asset Forum)' };
+  const extra = [...new Set(S.sessions.map(s => s.event).filter(e => e && !(e in known)))];
+  return [...Object.entries(known), ...extra.map(e => [e, e])]
+    .map(([v, l]) => `<option value="${esc(v)}" ${selected === v ? 'selected' : ''}>${esc(l)}</option>`).join('');
+}
+function tickedSet() { return view === 'sessions' ? checkedSes : checked; }
+function renderBulk() {
+  const set = tickedSet(), n = set.size, el = $('#bulk');
+  el.classList.toggle('on', n > 0);
+  if (!n) { el.innerHTML = ''; return; }
+  if (view === 'sessions') {
+    el.innerHTML = `<b>${n} ticked</b><select class="btn" id="bEvent"><option value="">Move to...</option>${eventOptions()}</select>`
+      + `<button class="btn small" id="bExport">Export ticked</button>`;
+    $('#bEvent').onchange = async e => {
+      const v = e.target.value; if (!v) return;
+      await api('/api/sessions/bulk', { ids: [...set], event: v === '-' ? '' : v }); refresh();
+    };
+    $('#bExport').onclick = () => doExportSessions([...set]);
+  } else {
+    el.innerHTML = `<b>${n} ticked</b><button class="btn small" id="bRe" title="Run the photo step again for every ticked speaker that has a photo">Regenerate photos</button><button class="btn small" id="bExport">Export ticked</button>`;
+    $('#bRe').onclick = async () => {
+      const ids = [...set].filter(id => spById(id)?.photo);
+      if (!ids.length || !confirm(`Regenerate the photos of ${ids.length} speaker${ids.length > 1 ? 's' : ''}? ChatGPT mode takes about a minute each.`)) return;
+      for (const id of ids) await api(`/api/speakers/${id}/reprocess`, {}).catch(() => {});
+      refresh();
+    };
+    $('#bExport').onclick = () => doExport([...set]);
+  }
+}
+
+function renderList() {
+  renderFilters();
+  renderBulk();
+  if (view === 'sessions') return renderSessionList();
+  const el = $('#list');
+  if (!S.speakers.length) { el.innerHTML = `<div class="hint" style="padding:14px">No speakers yet.<br><br>Click <b>+ New speaker</b>, import a CSV (name, designation, company, photo), or drop photos here to add one speaker per photo.</div>`; return; }
+  const vis = visibleSpeakers(); visIds = vis.map(s => s.id);
+  if (!vis.length) { el.innerHTML = `<div class="hint" style="padding:14px">No speaker matches.</div>`; $('#qinfo').textContent = `0 of ${S.speakers.length}`; return; }
+  el.innerHTML = vis.map(sp => {
+    const th = sp.photo_ready ? `style="background-image:url(/cutouts/${sp.id}_view.png?v=${Math.round(sp.meta?.t || 0)})"` : '';
+    const err = String(sp.status).startsWith('error');
+    return `<div class="item ${sp.id === selId ? 'sel' : ''}" data-id="${sp.id}">
+      <input type="checkbox" ${checked.has(sp.id) ? 'checked' : ''} data-chk="${sp.id}">
+      <div class="thumb ${sp.photo_ready ? '' : 'empty'}" ${th}>${sp.photo_ready ? '' : '◇'}</div>
+      <div style="min-width:0"><div class="iname">${esc(sp.name || 'Untitled speaker')}</div><div class="isub ${err ? 'err' : ''}">${statusText(sp)}</div></div>
+    </div>`;
+  }).join('');
+  const busy = S.speakers.filter(s => s.busy).length;
+  $('#qinfo').textContent = busy ? `${busy} photo${busy > 1 ? 's' : ''} processing` : vis.length < S.speakers.length ? `${vis.length} of ${S.speakers.length}` : `${S.speakers.length} speakers`;
+}
+
+function renderTop() {
+  if (!renderTop.init) { $('#scale').value = localGet('scale', String(S.settings.scale || 2)); renderTop.init = true; }
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.view === view));
+  $('#scale').style.display = view === 'sessions' ? 'none' : '';
+  $('#addBtn').textContent = view === 'sessions' ? '+ New session' : '+ New speaker';
+  $('#packageBtn').style.display = view === 'sessions' ? '' : 'none';
+  $('#exportAll').classList.toggle('primary', view !== 'sessions');
+  const ex = S.exports[S.exports.length - 1], pk = S.package;
+  const el = $('#exportinfo');
+  $('#packageBtn').disabled = !!pk?.running;
+  if (pk && (pk.running || !ex || pk.t > ex.t)) {
+    el.innerHTML = pk.running ? `<span class="spin"></span>Packaging: ${esc(pk.last)}`
+      : pk.ok ? `${esc(pk.last.replace(/ in .*?;/, ';'))} · <a href="#" id="openPkg">open folder</a>` : `<span style="color:var(--err)">Packaging failed: ${esc(pk.last)}</span>`;
+    el.title = pk.last;
+    $('#openPkg')?.addEventListener('click', e => { e.preventDefault(); openFolder({ package: 1 }); });
+  }
+  else if (!ex) el.innerHTML = '';
+  else if (ex.status === 'done') el.innerHTML = `Exported ${ex.files.length} PNGs · <a href="${ex.kind === 'sessions' ? `/api/zip?job=${ex.id}` : `/api/zip?ids=${ex.ids.join(',')}`}">download zip</a>`;
+  else if (ex.status.startsWith('error')) el.innerHTML = `<span style="color:var(--err)">${esc(ex.status)}</span>`;
+  else el.innerHTML = `<span class="spin"></span>Rendering ${ex.done}/${ex.total}...`;
+  const banner = $('#codexBanner');
+  if (!S.codex && !banner) $('main').insertAdjacentHTML('afterbegin', `<div class="banner" id="codexBanner">Codex CLI isn't installed, so ChatGPT enhance is unavailable. Install it with <code>npm i -g @openai/codex</code> and run <code>codex login</code>. Use as-is and Local still work.</div>`);
+}
+
+/* ---------- editor ---------- */
+let mainFor = null;
+function renderMain() {
+  if (view === 'sessions') return renderSessionMain();
+  const sp = cur(), m = $('#main');
+  if (!sp) { m.innerHTML = `<div class="empty-main"><div><div style="font-size:42px;opacity:.3">◇</div>Add a speaker to start.</div></div>`; mainFor = null; return; }
+  if (mainFor !== sp.id) { buildEditor(sp); mainFor = sp.id; }
+  updatePhotoPanel(sp);
+  updatePreviews(sp);
+}
+
+function buildEditor(sp) {
+  $('#main').innerHTML = `<div class="editor">
+    <div class="fields">
+      <label class="f">Name<input id="fName" value="${esc(sp.name)}" placeholder="Speaker name"></label>
+      <label class="f">Designation<input id="fDesig" value="${esc(sp.designation)}" placeholder="e.g. Co-Founder & CEO"></label>
+      <label class="f">Company<input id="fOrg" value="${esc(sp.company)}" placeholder="e.g. Monad Labs"></label>
+      <button class="btn" id="delBtn" title="Delete this speaker">Delete</button>
+    </div>
+    <div class="hint" style="margin-top:6px">Long text wraps and shrinks automatically. Type <b>|</b> to force a line break.</div>
+
+    <div class="section"><h3>Photo</h3>
+      <div class="photo-row">
+        <div class="pcard"><div class="img drop-zone" id="dropOrig"><div class="ph" id="phOrig"></div><div class="empty" id="emptyOrig">Drop a photo here<br>or click to choose</div></div><div class="cap"><span>Original</span><span id="origSize"></span></div></div>
+        <div class="pcard"><div class="img"><div class="ph" id="phEnh"></div></div><div class="cap"><span id="enhCap">ChatGPT result</span><span id="likeness"></span></div></div>
+        <div class="pcard"><div class="img checker"><div class="ph" id="phCut"></div></div><div class="cap"><span>Cut-out</span><span id="cutSize"></span></div></div>
+        <div class="controls">
+          <div class="seg" id="modeSeg">
+            <button data-mode="chatgpt" title="ChatGPT's image model turns the photo into a clean studio portrait, then it's cut out locally">ChatGPT enhance</button>
+            <button data-mode="asis" title="Use the photo exactly as uploaded (for example one you already edited in ChatGPT) and just cut it out">Use as-is</button>
+            <button data-mode="local" title="No ChatGPT: local cut-out with Real-ESRGAN upscaling for small photos">Local only</button>
+          </div>
+          <div class="row">
+            <label class="chk"><input type="checkbox" id="bw"> Black &amp; white</label>
+            <span class="spacer"></span>
+            <button class="btn small" id="reBtn">Regenerate</button>
+          </div>
+          <label class="f">Extra instructions for ChatGPT (optional)<input id="extra" placeholder="e.g. remove the lanyard, close the mouth slightly"></label>
+          <div class="add-row" style="margin:0"><input id="pUrl" placeholder="New photo: paste an image link, or Ctrl+V an image"><button class="btn small" id="pUrlBtn">Use link</button></div>
+          <div class="status" id="pStatus"></div>
+          <ul class="warnings" id="warn"></ul>
+          <input type="file" id="photoFile" accept="image/*" hidden>
+        </div>
+      </div>
+      <div id="histWrap" style="margin-top:14px"><div class="hint" style="margin-bottom:8px">Other photos of this speaker (earlier picks and their form upload). Click one to switch back to it.</div><div class="history" id="hist"></div></div>
+    </div>
+
+    <div class="section"><h3>Cards</h3>
+      <div class="adjust-bar">
+        <span class="hint">Drag the photo to move it, scroll to zoom.</span>
+        <label class="chk"><input type="checkbox" id="link" ${linkSizes ? 'checked' : ''}> Same framing for all sizes</label>
+        <label class="chk">Zoom <input type="range" id="zoom" min="0.6" max="1.8" step="0.01"></label>
+        <button class="btn small" id="resetAdj">Reset framing</button>
+        <span class="spacer"></span>
+        <div class="seg" id="bgSeg" style="width:250px">
+          <button data-bg="mid">Grey</button><button data-bg="dark">Black</button><button data-bg="checker">Checker</button>
+        </div>
+      </div>
+      <div class="previews">${SIZES.map(k => {
+        const t = S.templates[k];
+        return `<div class="prev" id="prev-${k}"><div class="prev-head">
+          <label class="chk"><input type="checkbox" data-size="${k}"> <b>${t.label}</b></label>
+          <span class="dim">${t.w}×${t.h} · exports <span class="expdim" data-w="${t.w}" data-h="${t.h}"></span></span>
+          <span class="spacer"></span><button class="btn small" data-open="1">Open exported files</button></div>
+          <div class="stage" id="stage-${k}" style="--maxw:${Math.round(t.w * 0.62)}px"></div></div>`;
+      }).join('')}</div>
+    </div>
+  </div>`;
+
+  const save = debounce(async () => {
+    await api(`/api/speakers/${selId}`, { name: $('#fName').value, designation: $('#fDesig').value, company: $('#fOrg').value, extra: $('#extra').value });
+    unsaved = false;
+    await refresh();
+  }, 300);
+  ['#fName', '#fDesig', '#fOrg', '#extra'].forEach(s => $(s).addEventListener('input', () => { unsaved = true; save(); }));
+  $('#delBtn').onclick = async () => { if (!confirm(`Delete ${sp.name || 'this speaker'}?`)) return; await api(`/api/speakers/${sp.id}/delete`, {}); selId = null; mainFor = null; refresh(); };
+  $('#modeSeg').onclick = async e => { const b = e.target.closest('button'); if (!b) return; await api(`/api/speakers/${selId}`, { mode: b.dataset.mode }); refresh(); };
+  $('#bw').onchange = async e => { await api(`/api/speakers/${selId}`, { bw: e.target.checked }); refresh(); };
+  $('#reBtn').onclick = async () => { try { await api(`/api/speakers/${selId}/reprocess`, { extra: $('#extra').value }); } catch (e) { alert(e.message); } refresh(); };
+  const dz = $('#dropOrig');
+  dz.onclick = () => $('#photoFile').click();
+  $('#photoFile').onchange = e => e.target.files[0] && uploadPhoto(selId, e.target.files[0]);
+  dz.ondragover = e => { e.preventDefault(); e.stopPropagation(); dz.classList.add('over'); };
+  dz.ondragleave = () => dz.classList.remove('over');
+  dz.ondrop = e => { e.preventDefault(); e.stopPropagation(); dz.classList.remove('over'); const f = [...e.dataTransfer.files].find(f => f.type.startsWith('image/')); if (f) uploadPhoto(selId, f); };
+  const useUrl = async () => {
+    const url = $('#pUrl').value.trim(); if (!url) return;
+    $('#pUrlBtn').disabled = true;
+    try { await api(`/api/speakers/${selId}/photo-url`, { url }); $('#pUrl').value = ''; } catch (e) { alert(`Couldn't download that image: ${e.message}`); }
+    $('#pUrlBtn').disabled = false; refresh();
+  };
+  $('#pUrlBtn').onclick = useUrl; $('#pUrl').onkeydown = e => { if (e.key === 'Enter') useUrl(); };
+  $('#hist').onclick = async e => {
+    const h = e.target.closest('[data-path]'); if (!h) return;
+    if (!confirm(`Switch ${cur().name || 'this speaker'} to this photo (${h.dataset.label})? It goes through the photo step again; the current one stays in this list.`)) return;
+    try { await api(`/api/speakers/${selId}/use-photo`, { path: h.dataset.path }); } catch (err) { alert(err.message); }
+    refresh();
+  };
+  $('#link').onchange = e => { linkSizes = e.target.checked; };
+  $('#resetAdj').onclick = () => saveAdjust({});
+  $('#zoom').oninput = e => setZoom(+e.target.value);
+  $('#bgSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; stageBg = b.dataset.bg; localSet('stageBg', stageBg); paintBg(); };
+  document.querySelectorAll('[data-size]').forEach(c => c.onchange = async () => {
+    const sizes = [...document.querySelectorAll('[data-size]')].filter(x => x.checked).map(x => x.dataset.size);
+    await api(`/api/speakers/${selId}`, { sizes }); refresh();
+  });
+  document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openFolder({ name: cur().name }));
+  SIZES.forEach(k => bindStage(k));
+  paintBg();
+}
+
+function paintBg() {
+  SIZES.forEach(k => { const st = $(`#stage-${k}`); if (st) st.className = 'stage ' + (stageBg === 'mid' ? '' : stageBg); });
+  document.querySelectorAll('#bgSeg button').forEach(b => b.classList.toggle('on', b.dataset.bg === stageBg));
+}
+
+let unsaved = false;  // typed but not saved yet: don't overwrite it with what the server has
+function syncField(sel, v) { const el = $(sel); if (el && !unsaved && document.activeElement !== el && el.value !== (v ?? '')) el.value = v ?? ''; }
+function updatePhotoPanel(sp) {
+  document.querySelectorAll('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.mode === sp.mode));
+  $('#bw').checked = sp.bw !== false;
+  [['#fName', sp.name], ['#fDesig', sp.designation], ['#fOrg', sp.company], ['#extra', sp.extra]].forEach(([s, v]) => syncField(s, v));
+  const v = Math.round(sp.meta?.t || sp.photo_v || 0);
+  $('#phOrig').style.backgroundImage = sp.photo ? `url(/${sp.photo}?v=${v})` : '';
+  $('#emptyOrig').style.display = sp.photo ? 'none' : '';
+  const hasEnh = sp.photo_ready;
+  $('#phEnh').style.backgroundImage = hasEnh ? `url(/work/${sp.id}/enhanced.png?v=${v})` : '';
+  $('#enhCap').textContent = sp.meta?.mode === 'chatgpt' ? 'ChatGPT result' : 'Source used';
+  $('#phCut').style.backgroundImage = hasEnh ? `url(/cutouts/${sp.id}_view.png?v=${v})` : '';
+  $('#cutSize').textContent = sp.meta ? `${sp.meta.size[0]}×${sp.meta.size[1]}` : '';
+  const id = sp.meta?.identity;
+  $('#likeness').innerHTML = id == null ? '' : `<span class="chip ${id >= 0.5 ? 'ok' : id >= 0.363 ? 'warn' : 'err'}" title="Face similarity to the original photo (SFace). Above 0.36 = same person.">likeness ${id.toFixed(2)}</span>`;
+  const err = String(sp.status).startsWith('error');
+  $('#pStatus').innerHTML = sp.busy ? `<span class="spin"></span>${esc(sp.status)}` : err ? `<span style="color:var(--err)">${esc(sp.status)}</span>` : sp.photo_ready ? 'Ready.' : sp.photo ? esc(sp.status) : 'Add a photo: any decent photo of the person works; ChatGPT rebuilds it as a studio portrait.';
+  $('#warn').innerHTML = (sp.meta?.warnings || []).map(w => `<li>${esc(w)}</li>`).join('');
+  $('#reBtn').disabled = !sp.photo || sp.busy;
+  const hist = sp.photos || [], hsig = JSON.stringify(hist);
+  $('#histWrap').style.display = hist.length ? '' : 'none';
+  if ($('#hist').dataset.sig !== hsig) {
+    $('#hist').dataset.sig = hsig;
+    $('#hist').innerHTML = hist.map(h => `<div class="h" data-path="${esc(h.path)}" data-label="${esc(h.label)}" title="${esc(h.path)}"><div style="background-image:url('/${esc(encodeURI(h.path))}')"></div>${esc(h.label)}</div>`).join('');
+  }
+  document.querySelectorAll('[data-size]').forEach(c => { c.checked = (sp.sizes || SIZES).includes(c.dataset.size); $(`#prev-${c.dataset.size}`).classList.toggle('off', !c.checked); });
+  const sc = +$('#scale').value || 2;
+  document.querySelectorAll('.expdim').forEach(e => e.textContent = `${e.dataset.w * sc}×${e.dataset.h * sc} PNG`);
+  $('#zoom').value = adjFor(sp, 'large').zoom ?? 1;
+}
+
+async function updatePreviews(sp) {
+  for (const k of SIZES) {
+    const sig = JSON.stringify([sp.name, sp.designation, sp.company, sp.photo_ready, sp.meta?.t, sp.adjust]);
+    if (svgCache[sp.id + k] === sig) continue;
+    svgCache[sp.id + k] = sig;
+    const txt = await (await fetch(`/api/svg/${sp.id}/${k}?_=${Date.now()}`)).text();
+    if (cur()?.id !== sp.id) return;
+    $(`#stage-${k}`).innerHTML = txt;
+  }
+}
+
+/* ---------- framing (mirrors template.place) ---------- */
+function adjFor(sp, k) { const a = sp.adjust || {}; return a[k] || a.all || {}; }
+function place(t, meta, zoom = 1, dx = 0, dy = 0) {
+  const [w, h] = meta.size; let k, fcx, fcy;
+  if (meta.face) { k = t.face_h / meta.face[3] * zoom; fcx = meta.face[0] + meta.face[2] / 2; fcy = meta.face[1] + meta.face[3] / 2; }
+  else { k = 0.62 * t.d / w * zoom; fcx = w / 2; fcy = h * 0.22; }
+  return [t.face_cx + dx * t.d - fcx * k, t.face_cy + dy * t.d - fcy * k, w * k, h * k];
+}
+function applyBox(k, a) {
+  const sp = cur(), img = $(`#stage-${k} .pip-photo`);
+  if (!sp?.meta || !img) return;
+  const [x, y, w, h] = place(S.templates[k], sp.meta, a.zoom ?? 1, a.dx ?? 0, a.dy ?? 0);
+  img.setAttribute('x', x); img.setAttribute('y', y); img.setAttribute('width', w); img.setAttribute('height', h);
+}
+function editKeys(k) { return linkSizes ? SIZES : [k]; }
+function working(k) { return { ...adjFor(cur(), k) }; }
+function saveAdjust(adjust) { const sp = cur(); sp.adjust = adjust; SIZES.forEach(k => applyBox(k, adjFor(sp, k))); return api(`/api/speakers/${sp.id}`, { adjust }).then(refresh); }
+function commit(k, a) {
+  const sp = cur(); let adj = { ...(sp.adjust || {}) };
+  if (linkSizes) adj = { all: a }; else adj[k] = a;
+  return saveAdjust(adj);
+}
+function setZoom(z) {
+  const k = 'large', a = working(k); a.zoom = z;
+  editKeys(k).forEach(kk => applyBox(kk, { ...working(kk), zoom: z }));
+  clearTimeout(setZoom.t); setZoom.t = setTimeout(() => commit(k, a), 250);
+}
+function bindStage(k) {
+  const st = $(`#stage-${k}`);
+  let drag = null;
+  st.addEventListener('pointerdown', e => {
+    if (!e.target.classList.contains('pip-photo')) return;
+    const svg = st.querySelector('svg'), sc = svg.getBoundingClientRect().width / S.templates[k].w;
+    drag = { x: e.clientX, y: e.clientY, a: working(k), sc }; st.classList.add('dragging'); st.setPointerCapture(e.pointerId);
+  });
+  st.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const d = S.templates[k].d, a = { ...drag.a, dx: (drag.a.dx || 0) + (e.clientX - drag.x) / drag.sc / d, dy: (drag.a.dy || 0) + (e.clientY - drag.y) / drag.sc / d };
+    drag.cur = a; editKeys(k).forEach(kk => applyBox(kk, kk === k ? a : { ...working(kk), dx: a.dx, dy: a.dy, zoom: a.zoom }));
+  });
+  const end = () => { if (!drag) return; st.classList.remove('dragging'); const a = drag.cur; drag = null; if (a) commit(k, a); };
+  st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
+  st.addEventListener('wheel', e => {
+    if (!st.querySelector('.pip-photo')) return;
+    e.preventDefault();
+    const a = working(k); a.zoom = Math.min(2.5, Math.max(0.4, (a.zoom ?? 1) * Math.exp(-e.deltaY * 0.0012)));
+    cur().adjust = linkSizes ? { all: a } : { ...(cur().adjust || {}), [k]: a };
+    editKeys(k).forEach(kk => applyBox(kk, adjFor(cur(), kk)));
+    $('#zoom').value = a.zoom;
+    clearTimeout(st._t); st._t = setTimeout(() => commit(k, a), 300);
+  }, { passive: false });
+}
+
+/* ---------- sessions ---------- */
+function sesInfo(se) {
+  // a session's own wording for a speaker (speaker_text) wins on its wall, as on the server
+  const sps = se.speakers.map(id => { const s = spById(id), t = (se.speaker_text || {})[id]; return s && t ? { ...s, ...t, ownText: true } : s; }).filter(Boolean);
+  return { sps, noPhoto: sps.filter(s => !s.photo_ready).length };
+}
+function renderSessionList() {
+  const el = $('#list');
+  if (!S.sessions.length) { $('#qinfo').textContent = '0 sessions'; el.innerHTML = `<div class="hint" style="padding:14px">No sessions yet.<br><br>Import a CSV with a <b>session</b> column and one row per speaker (name, designation, company), or click <b>+ New session</b>.<br><br>1 speaker = Keynote (PIP Large), 2 = Medium stacked, 3+ = Small in a row.</div>`; return; }
+  const vis = visibleSessions(); visIds = vis.map(s => s.id);
+  $('#qinfo').textContent = vis.length < S.sessions.length ? `${vis.length} of ${S.sessions.length}` : `${S.sessions.length} sessions`;
+  if (!vis.length) { el.innerHTML = `<div class="hint" style="padding:14px">No session matches.</div>`; return; }
+  let group;
+  el.innerHTML = vis.map(se => {
+    const { sps, noPhoto } = sesInfo(se), busy = sps.some(s => s.busy);
+    const sub = busy ? '<span class="spin"></span>photos processing' : noPhoto ? `${noPhoto} without photo` : esc(se.layout_label.replace(/^.*design pending · /, ''));
+    const head = se.group && se.group !== group ? `<div class="ghead">${esc(group = se.group)}</div>` : '';
+    return `${head}<div class="item sess ${se.id === selSes ? 'sel' : ''}" data-id="${se.id}">
+      <input type="checkbox" ${checkedSes.has(se.id) ? 'checked' : ''} data-schk="${se.id}">
+      <div class="snum">${se.seq ?? S.sessions.indexOf(se) + 1}</div>
+      <div style="min-width:0"><div class="iname">${esc(se.title || 'Untitled session')}</div><div class="isub ${noPhoto && !busy ? 'err' : ''}">${se.event && (brand === 'all' || se.held) ? `<span class="ichip" ${se.held ? 'title="On hold: not packaged"' : 'style="color:var(--muted);border-color:var(--line)"'}>${esc(se.event)}</span> ` : ''}${sps.length} speaker${sps.length === 1 ? '' : 's'} · ${sub}</div></div>
+    </div>`;
+  }).join('');
+}
+function renderSessionMain() {
+  const se = curSes(), m = $('#main');
+  if (!se) { m.innerHTML = `<div class="empty-main"><div><div style="font-size:42px;opacity:.3">◇</div>Import a sessions CSV or add a session.</div></div>`; mainFor = null; return; }
+  if (mainFor !== 'ses:' + se.id) buildSessionEditor(se);
+  const evHtml = eventOptions(se.event || '-');
+  if ($('#sEvent').dataset.html !== evHtml) { $('#sEvent').innerHTML = evHtml; $('#sEvent').dataset.html = evHtml; }
+  SES_INPUTS.forEach(([sel, k]) => syncField(sel, k === 'event' ? (se.event || '-') : se[k] == null ? '' : String(se[k])));
+  $('#sWallHead').textContent = `Wall preview · ${S.brands[se.brand]}${se.held ? ' (on hold: not packaged)' : ''} · exports ${se.size[0]}×${se.size[1]} PNG`
+    + (PAIRED.includes(se.brand) ? ' ×2: without and with the screen (for talks with slides)' : '');
+  $('#grpNames').innerHTML = [...new Set(S.sessions.map(s => s.group).filter(Boolean))].map(g => `<option value="${esc(g)}">`).join('');
+  $('#sHeld').textContent = se.held ? `${se.event} is on hold, so Package for hand-off leaves this wall out until its design is in (Settings > "Events on hold").` : '';
+  const { sps } = sesInfo(se);
+  $('#sLayout').textContent = `→ ${se.layout_label}`;
+  $('#spNames').innerHTML = S.speakers.filter(s => !se.speakers.includes(s.id)).map(s => `<option value="${esc(s.name)}">`).join('');
+  $('#sRows').innerHTML = sps.length ? sps.map((sp, i) => {
+    const th = sp.photo_ready ? `style="background-image:url(/cutouts/${sp.id}_view.png?v=${Math.round(sp.meta?.t || 0)})"` : '';
+    const st = sp.busy ? `<span class="spin"></span>${esc(sp.status)}` : !sp.photo ? '<span style="color:var(--err)">no photo yet</span>'
+      : String(sp.status).startsWith('error') ? `<span style="color:var(--err)">${esc(sp.status)}</span>` : esc([sp.designation, sp.company].filter(Boolean).join(' · '));
+    const own = sp.ownText ? ' <span class="ichip" title="Worded for this session only (as in its agenda row); the speaker\'s own designation and company are used everywhere else">this session</span>' : '';
+    return `<div class="sp-row"><div class="n">${i + 1}</div><div class="thumb ${sp.photo_ready ? '' : 'empty'}" ${th}>${sp.photo_ready ? '' : '◇'}</div>
+      <div style="min-width:0"><div class="iname">${esc(sp.name)}</div><div class="isub">${st}${own}</div></div>
+      <div class="row" style="gap:6px"><a data-act="edit" data-i="${i}">${sp.photo ? 'Edit' : 'Add photo'}</a>
+        <a data-act="text" data-i="${i}" title="Designation and company on this wall only">Wording</a>
+        <button class="btn small" data-act="up" data-i="${i}" title="Move earlier (left / top)">↑</button><button class="btn small" data-act="down" data-i="${i}" title="Move later (right / bottom)">↓</button><button class="btn small" data-act="rm" data-i="${i}" title="Remove from this session">✕</button></div></div>`;
+  }).join('') : '<div class="hint">No speakers: exports the wall with just the session name.</div>';
+  updateWall(se, sps);
+}
+const SES_INPUTS = [['#sTitle', 'title'], ['#sEvent', 'event'], ['#sStage', 'stage'], ['#sGroup', 'group'], ['#sSeq', 'seq'], ['#sTime', 'time']];
+function buildSessionEditor(se) {
+  $('#main').innerHTML = `<div class="editor">
+    <div class="fields" style="grid-template-columns:1fr auto auto auto">
+      <label class="f">Session name<input id="sTitle" placeholder="e.g. Registration & Networking"></label>
+      <button class="btn" id="sCopy" title="Copy the session name and every speaker's name, designation and company">Copy text</button>
+      <button class="btn" id="sExport">Export this session</button>
+      <button class="btn" id="sDel">Delete</button>
+    </div>
+    <div class="hint" style="margin-top:6px">Shown in capitals in the box. Long names widen the box, then wrap to two lines. Type <b>|</b> to force a line break.</div>
+    <div class="fields" style="grid-template-columns:1.1fr 1.4fr 1fr 64px 1fr;margin-top:14px">
+      <label class="f">Event<select id="sEvent"></select></label>
+      <label class="f">Stage / day<input id="sStage" placeholder="e.g. Infinity Stage, Day 2"></label>
+      <label class="f">Group (package folder)<input id="sGroup" list="grpNames" placeholder="e.g. Infinity D2"><datalist id="grpNames"></datalist></label>
+      <label class="f"># in group<input id="sSeq" inputmode="numeric"></label>
+      <label class="f">Time<input id="sTime" placeholder="e.g. 11:00 – 11:30"></label>
+    </div>
+    <div class="held-note" id="sHeld"></div>
+    <div class="section"><h3>Speakers <span id="sLayout" style="text-transform:none;letter-spacing:0;margin-left:8px"></span></h3>
+      <div class="sp-rows" id="sRows"></div>
+      <div class="add-row"><input id="sAdd" list="spNames" placeholder="Add a speaker: type a name (existing or new)"><datalist id="spNames"></datalist><button class="btn" id="sAddBtn">Add</button></div>
+    </div>
+    <div class="section"><h3 id="sWallHead">Wall preview</h3><div class="wall" id="wall"></div></div>
+  </div>`;
+  mainFor = 'ses:' + se.id; wallSig = null;
+  const id = se.id;
+  const saveSes = debounce(async () => {
+    await api(`/api/sessions/${id}`, { title: $('#sTitle').value, event: $('#sEvent').value === '-' ? '' : $('#sEvent').value, stage: $('#sStage').value,
+      group: $('#sGroup').value.trim(), seq: $('#sSeq').value, time: $('#sTime').value });
+    unsaved = false;
+    refresh();
+  }, 400);
+  SES_INPUTS.forEach(([sel]) => $(sel).addEventListener('input', () => { unsaved = true; saveSes(); }));
+  $('#sDel').onclick = async () => { if (!confirm(`Delete session "${curSes().title}"? Its speakers are kept.`)) return; await api(`/api/sessions/${id}/delete`, {}); selSes = null; mainFor = null; refresh(); };
+  $('#sExport').onclick = () => doExportSessions([id]);
+  $('#sCopy').onclick = async () => {
+    const se = curSes(), lines = [se.title, ...sesInfo(se).sps.map( // this session's wording, as on the wall
+s => [s.name, s.designation, s.company].filter(Boolean).join(' | '))];
+    await navigator.clipboard.writeText(lines.join('\n'));
+    $('#sCopy').textContent = 'Copied'; setTimeout(() => $('#sCopy') && ($('#sCopy').textContent = 'Copy text'), 1200);
+  };
+  const add = async () => {
+    const v = $('#sAdd').value.trim(); if (!v) return;
+    const hit = S.speakers.find(s => s.name.trim().toLowerCase() === v.toLowerCase());
+    await api(`/api/sessions/${id}/add-speaker`, hit ? { id: hit.id } : { name: v }); $('#sAdd').value = ''; refresh();
+  };
+  $('#sAddBtn').onclick = add; $('#sAdd').onkeydown = e => { if (e.key === 'Enter') add(); };
+  $('#sRows').onclick = async e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const ids = [...curSes().speakers.filter(spById)], i = +b.dataset.i;
+    if (b.dataset.act === 'edit') { selId = ids[i]; setView('speakers'); return; }
+    if (b.dataset.act === 'text') {  // this wall's own designation / company; clearing both goes back to the speaker's
+      const sp = spById(ids[i]), cur = (curSes().speaker_text || {})[ids[i]] || {};
+      const d = prompt(`Designation for ${sp.name} on this wall only (blank = none).\nCancel keeps it; type "reset" to use the speaker's own again.`, cur.designation ?? sp.designation);
+      if (d === null) return;
+      const text = { ...(curSes().speaker_text || {}) };
+      if (d.trim().toLowerCase() === 'reset') delete text[ids[i]];
+      else {
+        const c = prompt(`Company for ${sp.name} on this wall only:`, cur.company ?? sp.company);
+        if (c === null) return;
+        text[ids[i]] = { designation: d.trim(), company: c.trim() };
+      }
+      await api(`/api/sessions/${id}`, { speaker_text: text }); refresh(); return;
+    }
+    if (b.dataset.act === 'up' && i > 0) [ids[i - 1], ids[i]] = [ids[i], ids[i - 1]];
+    if (b.dataset.act === 'down' && i < ids.length - 1) [ids[i + 1], ids[i]] = [ids[i], ids[i + 1]];
+    if (b.dataset.act === 'rm') ids.splice(i, 1);
+    await api(`/api/sessions/${id}`, { speakers: ids }); refresh();
+  };
+}
+async function updateWall(se, sps) {
+  const sig = JSON.stringify([se.title, se.layout, se.speakers, sps.map(s => [s.name, s.designation, s.company, s.meta?.t, s.adjust])]);
+  if (wallSig === sig) return;
+  wallSig = sig;
+  const get = async q => (await fetch(`/api/wall/${se.id}?${q}_=${Date.now()}`)).text();
+  let html;
+  if (PAIRED.includes(se.brand)) {  // IIF / FAF export both walls: show the pair
+    const [a, b] = await Promise.all([get('screen=0&'), get('screen=1&')]);
+    // both SVGs sit in one document: give the second its own ids so url(#...) can't resolve into the first
+    const b2 = b.replace(/\bid="([^"]+)"/g, 'id="w2-$1"').replace(/url\(#([^)]+)\)/g, 'url(#w2-$1)').replace(/href="#([^"]+)"/g, 'href="#w2-$1"');
+    html = `<div class="wcap">No screen</div>${a}<div class="wcap">With screen</div>${b2}`;
+  } else html = await get('');
+  if (view === 'sessions' && curSes()?.id === se.id) $('#wall').innerHTML = html;
+}
+
+/* ---------- uploads ---------- */
+async function uploadPhoto(id, file, mode) {
+  await api(`/api/speakers/${id}/photo${mode ? '?mode=' + mode : ''}`, file, { raw: true, headers: { 'X-Filename': encodeURIComponent(file.name) } });
+  refresh();
+}
+const list = $('#list');
+list.ondragover = e => { e.preventDefault(); list.classList.add('drop'); };
+list.ondragleave = () => list.classList.remove('drop');
+list.ondrop = async e => {
+  e.preventDefault(); list.classList.remove('drop');
+  if (view === 'sessions') return;
+  for (const f of [...e.dataTransfer.files].filter(f => f.type.startsWith('image/'))) {
+    const sp = await api('/api/speakers/from-photo', f, { raw: true, headers: { 'X-Filename': encodeURIComponent(f.name) } });
+    selId = sp.id;
+  }
+  refresh();
+};
+list.onclick = e => {
+  const c = e.target.closest('[data-chk],[data-schk]');
+  if (c) {  // shift-click ticks/unticks the whole range from the last box clicked
+    const id = c.dataset.chk || c.dataset.schk, set = tickedSet(), i = visIds.indexOf(id), j = visIds.indexOf(lastTick);
+    const ids = e.shiftKey && j >= 0 ? visIds.slice(Math.min(i, j), Math.max(i, j) + 1) : [id];
+    ids.forEach(x => c.checked ? set.add(x) : set.delete(x));
+    lastTick = id; renderList(); return;
+  }
+  const it = e.target.closest('.item'); if (!it) return;
+  if (view === 'sessions') selSes = it.dataset.id; else selId = it.dataset.id;
+  renderList(); renderMain();
+};
+const tickAll = () => { visIds.forEach(id => tickedSet().add(id)); renderList(); };
+$('#selAll').onclick = tickAll;
+$('#selNone').onclick = () => { tickedSet().clear(); renderList(); };
+$('#q').oninput = () => { query = $('#q').value; renderList(); };
+$('#q').onkeydown = e => {
+  if (e.key === 'Escape') { $('#q').value = query = ''; renderList(); }
+  if (e.key === 'Enter' && visIds.length) { if (view === 'sessions') selSes = visIds[0]; else selId = visIds[0]; renderList(); renderMain(); }
+};
+$('#filt').onchange = e => { filt[view] = e.target.value; localSet('filt-' + view, e.target.value); renderList(); };
+const typing = () => { const a = document.activeElement; return a && (a.matches('input:not([type=checkbox]), textarea, select') || a.isContentEditable); };
+document.addEventListener('keydown', e => {
+  const mod = e.ctrlKey || e.metaKey;
+  if (mod && e.key.toLowerCase() === 'f') { e.preventDefault(); $('#q').focus(); $('#q').select(); }
+  else if (mod && e.key.toLowerCase() === 'a' && !typing() && !getSelection().toString()) { e.preventDefault(); tickAll(); }
+  else if (e.key === 'Escape' && !typing() && tickedSet().size) { tickedSet().clear(); renderList(); }
+});
+document.addEventListener('paste', e => {  // Ctrl+V an image on a speaker's page = new photo for them
+  if (view !== 'speakers' || !cur()) return;
+  const f = [...(e.clipboardData?.files || [])].find(f => f.type.startsWith('image/'));
+  if (!f) return;
+  e.preventDefault();
+  if (confirm(`Use the pasted image as ${cur().name || 'this speaker'}'s photo?`)) uploadPhoto(selId, new File([f], f.name || 'pasted.png', { type: f.type }));
+});
+$('#packageBtn').onclick = async () => {
+  const n = S.sessions.filter(s => !s.held).length, held = S.sessions.length - n;
+  if (!confirm(`Render all ${n} walls that aren't on hold into\n${S.package_dir}\n(replaces the PNGs there, rebuilds _Overview.jpg and the CSVs; ${held} on-hold walls are left out). Takes a few minutes.`)) return;
+  try { await api('/api/package', {}); } catch (e) { alert(e.message); }
+  refresh();
+};
+$('#addBtn').onclick = async () => {
+  if (view === 'sessions') { const se = await api('/api/sessions', { event: EVENT_OF[brand] || undefined }); selSes = se.id; mainFor = null; await refresh(); $('#sTitle')?.focus(); return; }
+  const sp = await api('/api/speakers', {}); selId = sp.id; await refresh(); $('#fName')?.focus();
+};
+$('#tabs').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.view !== view) setView(b.dataset.view); };
+function setView(v) { view = v; localSet('view', v); mainFor = null; $('#q').value = query = ''; lastTick = null; wallSig = null; $('#main').innerHTML = ''; renderList(); renderMain(); renderTop(); }
+$('#csvBtn').onclick = () => $('#csvFile').click();
+$('#csvFile').onchange = async e => { const f = e.target.files[0]; if (!f) return; const r = await api('/api/import', await f.text(), { raw: true, headers: { 'Content-Type': 'text/csv' } }); e.target.value = '';
+  if (r.sessions) { alert(`Imported ${r.sessions} sessions (${r.added} speaker slots). Speakers without a photo show an empty diamond: add their photos in the Speakers tab.`); if (view !== 'sessions') setView('sessions'); }
+  else alert(`Added ${r.added} speakers.`);
+  refresh(); };
+
+/* ---------- export ---------- */
+async function doExport(ids) {
+  if (!ids.length) { alert('Tick speakers in the list first.'); return; }
+  try { await api('/api/export', { ids, scale: +$('#scale').value }); } catch (e) { alert(e.message); }
+  refresh();
+}
+async function doExportSessions(ids) {
+  if (!ids.length) { alert('Tick sessions in the list first.'); return; }
+  try { await api('/api/sessions/export', { ids }); } catch (e) { alert(e.message); }
+  refresh();
+}
+$('#exportSel').onclick = () => view === 'sessions' ? doExportSessions([...checkedSes]) : doExport([...checked]);
+$('#exportAll').onclick = () => view === 'sessions' ? doExportSessions(S.sessions.map(s => s.id)) : doExport(S.speakers.map(s => s.id));
+$('#openOut').onclick = () => openFolder(view === 'sessions' ? { sessions: 1 } : {});
+if (!ON_PC) { $('#openOut').textContent = 'Download folder'; $('#openOut').title = 'Download the output folder as a zip'; }
+$('#scale').onchange = e => { localSet('scale', e.target.value); renderMain(); };
+$('#settingsBtn').onclick = () => { $('#setModel').value = S.settings.codex_model; $('#setMode').value = S.settings.default_mode; $('#setHold').value = (S.settings.hold_events || []).join(', '); settingsDlg.showModal(); };
+$('#saveSettings').onclick = async () => {
+  const pw = $('#setPw').value.trim();
+  if (pw) { try { await api('/api/password', { password: pw }); } catch (e) { return alert(e.message); } $('#setPw').value = ''; }
+  await api('/api/settings', { codex_model: $('#setModel').value, default_mode: $('#setMode').value, hold_events: $('#setHold').value }); settingsDlg.close(); refresh();
+};
+$('#logout').hidden = ON_PC;  // on the PC itself there is no login
+$('#logout').onclick = async () => { await api('/api/logout', {}); location.reload(); };
+
+function debounce(f, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => f(...a), ms); }; }
+// live sync: anything that changes the data (this page, another tab, or a script run outside it) shows up here
+let dataV = null;
+async function poll() {
+  try {
+    const busy = S && (S.speakers.some(s => s.busy) || S.package?.running || S.exports.some(x => !['done'].includes(x.status) && !x.status.startsWith('error')));
+    const { v, package: pk } = await api('/api/version');
+    if (busy || !S || pk || v !== dataV) { dataV = v; await refresh(); }
+  } catch {}
+  setTimeout(poll, 1500);
+}
+window.addEventListener('focus', () => refresh().catch(() => {}));
+refresh().then(poll);
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="14mm"
+   height="14mm"
+   viewBox="0 0 14 14"
+   version="1.1"
+   id="svg476144"
+   inkscape:version="1.1.2 (0a00cf5339, 2022-02-04)"
+   sodipodi:docname="youtube.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview476146"
+     pagecolor="#ffffff"
+     bordercolor="#999999"
+     borderopacity="1"
+     inkscape:pageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:document-units="mm"
+     showgrid="false"
+     showguides="false"
+     width="14mm"
+     inkscape:showpageshadow="false"
+     showborder="false"
+     inkscape:zoom="5.3921852"
+     inkscape:cx="39.316157"
+     inkscape:cy="34.03073"
+     inkscape:window-width="1360"
+     inkscape:window-height="744"
+     inkscape:window-x="0"
+     inkscape:window-y="16"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs476141" />
+  <g
+     inkscape:label="Слой 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <path
+       id="path476442-4"
+       style="fill:#ff0000;fill-opacity:1;stroke:#000000;stroke-width:0;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="M 6.2129608,3.2238874 3.698696,3.3116546 C 2.5067444,3.3405226 1.769294,3.782901 1.738216,4.8680042 1.5135992,6.225757 1.58812,7.6364418 1.7143208,9.056255 c 0.098679,1.01194 0.635506,1.577008 1.7214248,1.582064 2.0273456,0.170998 4.2766244,0.187433 7.2032194,0.0258 0.730717,-0.106579 1.42595,-0.273348 1.583572,-1.3520616 C 12.498592,7.9562586 12.41508,6.4391538 12.283123,4.9003122 12.205918,4.135853 11.888637,3.5184334 10.918617,3.3700698 10.38785,3.3028402 9.841956,3.2748634 9.2903544,3.2617146 8.2559168,3.2259634 7.2453476,3.2221274 6.2129608,3.2238874 Z m -0.332672,2.10999 2.8811884,1.6568292 -2.860518,1.6930028 z" />
+  </g>
+</svg>

@@ -1,0 +1,277 @@
+{
+ "name": "Mahalakshmi P",
+ "role": "Global Senior PR Manager",
+ "logo": "C:/Users/USER/ibw-interview-sekar/assets/bitget.png",
+ "wall": "C:/Users/USER/ibw-interview-sekar/gfx/wall_maha.png",
+ "out": "C:/Users/USER/Downloads/IBW2026_Mahalakshmi_Bitget_Interview.mp4",
+ "sources": {
+  "A": "C:/Users/USER/ibw-interview-sekar/src2/2 Nov 2026/IMG_9522.MOV",
+  "B": "C:/Users/USER/ibw-interview-sekar/src2/2 Nov 2026/IMG_9523.MOV"
+ },
+ "edl": [
+  [
+   "A",
+   39.0,
+   43.0,
+   "Q",
+   1
+  ],
+  [
+   "A",
+   6.1,
+   17.6,
+   "P",
+   0
+  ],
+  [
+   "A",
+   17.6,
+   28.85,
+   "W",
+   0
+  ],
+  [
+   "A",
+   43.6,
+   48.6,
+   "Q",
+   2
+  ],
+  [
+   "B",
+   8.3,
+   15.4,
+   "P",
+   0
+  ],
+  [
+   "B",
+   15.4,
+   27.62,
+   "W",
+   0
+  ],
+  [
+   "A",
+   57.0,
+   61.5,
+   "Q",
+   3
+  ],
+  [
+   "B",
+   38.62,
+   42.55,
+   "P",
+   0
+  ],
+  [
+   "A",
+   61.6,
+   64.8,
+   "Q",
+   4
+  ],
+  [
+   "B",
+   47.35,
+   57.25,
+   "P",
+   0
+  ],
+  [
+   "B",
+   57.25,
+   67.6,
+   "W",
+   0
+  ]
+ ],
+ "namecard": [
+  "A",
+  6.6,
+  12.4
+ ],
+ "captions": [
+  [
+   "A",
+   6.1,
+   9.5,
+   "Meeting all of my friends and amazing projects, right?",
+   "a"
+  ],
+  [
+   "A",
+   9.5,
+   11.9,
+   "I've been attending IBW since 2022.",
+   "a"
+  ],
+  [
+   "A",
+   11.9,
+   14.4,
+   "And what's a lot of fun is",
+   "a"
+  ],
+  [
+   "A",
+   14.4,
+   17.9,
+   "not only do you see a lot of Indian projects and builders,",
+   "a"
+  ],
+  [
+   "A",
+   17.9,
+   20.4,
+   "you also get people globally coming together",
+   "a"
+  ],
+  [
+   "A",
+   20.4,
+   23.6,
+   "and discussing where the industry is moving forward.",
+   "a"
+  ],
+  [
+   "A",
+   23.6,
+   26.1,
+   "And a lot of ideas get generated there.",
+   "a"
+  ],
+  [
+   "A",
+   26.1,
+   28.85,
+   "So that's what really gets me excited about IBW.",
+   "a"
+  ],
+  [
+   "B",
+   8.3,
+   11.3,
+   "What excites me most is that now people",
+   "a"
+  ],
+  [
+   "B",
+   11.3,
+   13.85,
+   "are not just building, you know, trading crypto.",
+   "a"
+  ],
+  [
+   "B",
+   13.85,
+   15.6,
+   "They're also building crypto projects.",
+   "a"
+  ],
+  [
+   "B",
+   15.6,
+   19.6,
+   "There are a lot of traders, developers and entrepreneurs in India",
+   "a"
+  ],
+  [
+   "B",
+   19.6,
+   24.6,
+   "who are now focusing on blockchain and, you know, Web3 as a sector.",
+   "a"
+  ],
+  [
+   "B",
+   24.6,
+   27.62,
+   "So that is something that really gets me excited.",
+   "a"
+  ],
+  [
+   "B",
+   38.62,
+   40.05,
+   "DYOR",
+   "a"
+  ],
+  [
+   "B",
+   40.05,
+   42.55,
+   "and never invest more than you can lose.",
+   "a"
+  ],
+  [
+   "B",
+   47.35,
+   50.4,
+   "Because India has a very large, you know,",
+   "a"
+  ],
+  [
+   "B",
+   50.4,
+   52.85,
+   "trader, like digital-first population.",
+   "a"
+  ],
+  [
+   "B",
+   52.85,
+   54.8,
+   "We have a lot of developers",
+   "a"
+  ],
+  [
+   "B",
+   54.8,
+   57.25,
+   "and we also have people who are traders.",
+   "a"
+  ],
+  [
+   "B",
+   57.25,
+   60.95,
+   "So the only thing missing in India is regulatory clarity.",
+   "a"
+  ],
+  [
+   "B",
+   60.95,
+   63.25,
+   "And I think once that is achieved,",
+   "a"
+  ],
+  [
+   "B",
+   63.25,
+   65.3,
+   "India is going to be the next big destination",
+   "a"
+  ],
+  [
+   "B",
+   65.3,
+   67.6,
+   "for crypto and blockchain globally.",
+   "a"
+  ]
+ ],
+ "logo_h": 40,
+ "zoom": 1.12,
+ "roomtone": {
+  "A": [
+   29.1,
+   30.3
+  ],
+  "B": [
+   29.65,
+   30.65
+  ]
+ }
+}

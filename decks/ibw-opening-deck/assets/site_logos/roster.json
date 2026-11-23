@@ -1,0 +1,453 @@
+{
+ "Title Sponsor": [
+  [
+   "Binance",
+   "/assets/images/2026/sponsors/binance.svg",
+   "assets/site_logos/binance.svg"
+  ]
+ ],
+ "Platinum Sponsors": [
+  [
+   "CoinDCX",
+   "/assets/images/2026/sponsors/coindcx.svg",
+   "assets/site_logos/coindcx.svg"
+  ],
+  [
+   "CoinSwitch",
+   "/assets/images/2026/sponsors/coinswitch.svg",
+   "assets/site_logos/coinswitch.svg"
+  ],
+  [
+   "BINGOLD",
+   "/assets/images/2026/sponsors/bingold.webp",
+   "assets/site_logos/bingold.webp"
+  ]
+ ],
+ "Gold Sponsors": [
+  [
+   "Blockmaze",
+   "/assets/images/2026/sponsors/blockmaze.svg",
+   "assets/site_logos/blockmaze.svg"
+  ],
+  [
+   "Mudrex",
+   "/assets/images/2026/sponsors/mudrex.png",
+   "assets/site_logos/mudrex.png"
+  ],
+  [
+   "A7 International",
+   "/assets/images/2026/sponsors/a7.svg",
+   "assets/site_logos/a7.svg"
+  ]
+ ],
+ "Silver Sponsors": [
+  [
+   "Tangem",
+   "/assets/images/2026/sponsors/tangem.svg",
+   "assets/site_logos/tangem.svg"
+  ],
+  [
+   "Pi42",
+   "/assets/images/2026/sponsors/pi42.svg",
+   "assets/site_logos/pi42.svg"
+  ],
+  [
+   "Bybit",
+   "/assets/images/2026/sponsors/bybit.svg",
+   "assets/site_logos/bybit.svg"
+  ],
+  [
+   "Verem",
+   "/assets/images/2026/sponsors/verem.png",
+   "assets/site_logos/verem.png"
+  ],
+  [
+   "Liminal",
+   "/assets/images/2026/sponsors/liminal.svg",
+   "assets/site_logos/liminal.svg"
+  ]
+ ],
+ "Bronze Sponsors": [
+  [
+   "rns.id",
+   "/assets/images/2026/sponsors/rns-id.svg",
+   "assets/site_logos/rns-id.svg"
+  ],
+  [
+   "WazirX",
+   "/assets/images/2026/sponsors/wazirx.png",
+   "assets/site_logos/wazirx.png"
+  ],
+  [
+   "Limocoin",
+   "/assets/images/2026/sponsors/limocoin.png",
+   "assets/site_logos/limocoin.png"
+  ],
+  [
+   "Cosmic",
+   "/assets/images/2026/sponsors/cosmic.png",
+   "assets/site_logos/cosmic.png"
+  ],
+  [
+   "Mochatrade",
+   "/assets/images/2026/sponsors/mochatrade.svg",
+   "assets/site_logos/mochatrade.svg"
+  ],
+  [
+   "Fuel",
+   "/assets/images/2026/sponsors/fuel.svg",
+   "assets/site_logos/fuel.svg"
+  ],
+  [
+   "BORN.LIVE",
+   "/assets/images/2026/sponsors/bornlive.png",
+   "assets/site_logos/bornlive.png"
+  ]
+ ],
+ "Special Partner": [
+  [
+   "PwC",
+   "/assets/images/2026/partners/pwc.svg",
+   "assets/site_logos/pwc.svg"
+  ]
+ ],
+ "Media Partners": [
+  [
+   "Coin Gabbar",
+   "/assets/images/2026/partners/coin-gabbar.svg",
+   "assets/site_logos/coin-gabbar.svg"
+  ],
+  [
+   "Cryptopolitan",
+   "/assets/images/2026/partners/cryptopolitan.png",
+   "assets/site_logos/cryptopolitan.png"
+  ],
+  [
+   "Bitcoin.com",
+   "/assets/images/2026/partners/bitcoin-com.png",
+   "assets/site_logos/bitcoin-com.png"
+  ],
+  [
+   "Coin Edition",
+   "/assets/images/2026/partners/coin-edition.svg",
+   "assets/site_logos/coin-edition.svg"
+  ],
+  [
+   "Bitcoin World",
+   "/assets/images/2026/partners/bitcoin-world.webp",
+   "assets/site_logos/bitcoin-world.webp"
+  ],
+  [
+   "The Coin Republic",
+   "/assets/images/2026/partners/coin-republic.png",
+   "assets/site_logos/coin-republic.png"
+  ],
+  [
+   "Coinpedia",
+   "/assets/images/2026/partners/coinpedia.png",
+   "assets/site_logos/coinpedia.png"
+  ],
+  [
+   "Cointelegraph",
+   "/assets/images/2026/partners/cointelegraph.webp",
+   "assets/site_logos/cointelegraph.webp"
+  ],
+  [
+   "DroomDroom",
+   "/assets/images/2026/partners/droomdroom.svg",
+   "assets/site_logos/droomdroom.svg"
+  ],
+  [
+   "The Market Periodical",
+   "/assets/images/2026/partners/market-periodical.webp",
+   "assets/site_logos/market-periodical.webp"
+  ],
+  [
+   "Blockwisely",
+   "/assets/images/2026/partners/blockwisely.png",
+   "assets/site_logos/blockwisely.png"
+  ],
+  [
+   "The Crypto Times",
+   "/assets/images/2026/partners/the-crypto-times.png",
+   "assets/site_logos/the-crypto-times.png"
+  ],
+  [
+   "Orbis86",
+   "/assets/images/2026/partners/orbis86.webp",
+   "assets/site_logos/orbis86.webp"
+  ],
+  [
+   "Yellow Media",
+   "/assets/images/2026/partners/yellow.png",
+   "assets/site_logos/yellow.png"
+  ],
+  [
+   "Coinscapture",
+   "/assets/images/2026/partners/coinscapture.svg",
+   "assets/site_logos/coinscapture.svg"
+  ],
+  [
+   "Live Bitcoin News",
+   "/assets/images/2026/partners/live-bitcoin-news.png",
+   "assets/site_logos/live-bitcoin-news.png"
+  ],
+  [
+   "Cryptoken Media",
+   "/assets/images/2026/partners/cryptoken-media.svg",
+   "assets/site_logos/cryptoken-media.svg"
+  ],
+  [
+   "FORKOFF",
+   "/assets/images/2026/partners/forkoff.svg",
+   "assets/site_logos/forkoff.svg"
+  ],
+  [
+   "TheCryptoHype",
+   "/assets/images/2026/partners/thecryptohype.png",
+   "assets/site_logos/thecryptohype.png"
+  ],
+  [
+   "CryptoJist",
+   "/assets/images/2026/partners/cryptojist.png",
+   "assets/site_logos/cryptojist.png"
+  ],
+  [
+   "Block24Seven",
+   "/assets/images/2026/partners/block24seven.png",
+   "assets/site_logos/block24seven.png"
+  ],
+  [
+   "Crypto Waley",
+   "/assets/images/2026/partners/cryptowaley.png",
+   "assets/site_logos/cryptowaley.png"
+  ],
+  [
+   "HODL PR",
+   "/assets/images/2026/partners/hodl-pr.png",
+   "assets/site_logos/hodl-pr.png"
+  ],
+  [
+   "TheNewsCrypto",
+   "/assets/images/2026/partners/thenewscrypto.webp",
+   "assets/site_logos/thenewscrypto.webp"
+  ],
+  [
+   "BD Ventures",
+   "/assets/images/2026/partners/bd-ventures.png",
+   "assets/site_logos/bd-ventures.png"
+  ],
+  [
+   "Capvise Group",
+   "/assets/images/2026/partners/capvise.svg",
+   "assets/site_logos/capvise.svg"
+  ],
+  [
+   "The Blockopedia",
+   "/assets/images/2026/partners/blockopedia.webp",
+   "assets/site_logos/blockopedia.webp"
+  ],
+  [
+   "Cryptonite UAE",
+   "/assets/images/2026/partners/cryptonite-uae.png",
+   "assets/site_logos/cryptonite-uae.png"
+  ]
+ ],
+ "Community Partners": [
+  [
+   "CryptoJobsList",
+   "/assets/images/2026/partners/cryptojobslist.svg",
+   "assets/site_logos/cryptojobslist.svg"
+  ],
+  [
+   "Team1 India",
+   "/assets/images/2026/partners/team1-india.png",
+   "assets/site_logos/team1-india.png"
+  ],
+  [
+   "DeDen",
+   "/assets/images/2026/partners/deden.webp",
+   "assets/site_logos/deden.webp"
+  ],
+  [
+   "HyprEarn",
+   "/assets/images/2026/partners/hyprearn.png",
+   "assets/site_logos/hyprearn.png"
+  ],
+  [
+   "Web3 Meetups",
+   "/assets/images/2026/partners/web3meetups.svg",
+   "assets/site_logos/web3meetups.svg"
+  ],
+  [
+   "Hashtag Web3",
+   "/assets/images/2026/partners/hashtagweb3.png",
+   "assets/site_logos/hashtagweb3.png"
+  ],
+  [
+   "Tribe Academy",
+   "/assets/images/2026/partners/tribe-academy.png",
+   "assets/site_logos/tribe-academy.png"
+  ],
+  [
+   "Airdrop Alert Daily",
+   "/assets/images/2026/partners/airdrop-alert-daily.webp",
+   "assets/site_logos/airdrop-alert-daily.webp"
+  ],
+  [
+   "Build3",
+   "/assets/images/2026/partners/build3.webp",
+   "assets/site_logos/build3.webp"
+  ],
+  [
+   "Builder Base",
+   "/assets/images/2026/partners/builder-base.webp",
+   "assets/site_logos/builder-base.webp"
+  ],
+  [
+   "Inner Circle",
+   "/assets/images/2026/partners/inner-circle.webp",
+   "assets/site_logos/inner-circle.webp"
+  ],
+  [
+   "A36 Labs",
+   "/assets/images/2026/partners/a36-labs.png",
+   "assets/site_logos/a36-labs.png"
+  ],
+  [
+   "OxSpace",
+   "/assets/images/2026/partners/oxspace.svg",
+   "assets/site_logos/oxspace.svg"
+  ],
+  [
+   "Agents Clan",
+   "/assets/images/2026/partners/agents-clan.webp",
+   "assets/site_logos/agents-clan.webp"
+  ],
+  [
+   "Zo House",
+   "/assets/images/2026/partners/zo-house.png",
+   "assets/site_logos/zo-house.png"
+  ],
+  [
+   "Allspark Research",
+   "/assets/images/2026/partners/allspark-research.png",
+   "assets/site_logos/allspark-research.png"
+  ],
+  [
+   "GrowthFi Studio",
+   "/assets/images/2026/partners/growthfi-studio.webp",
+   "assets/site_logos/growthfi-studio.webp"
+  ],
+  [
+   "Web3India",
+   "/assets/images/2026/partners/web3india.webp",
+   "assets/site_logos/web3india.webp"
+  ],
+  [
+   "Cubane",
+   "/assets/images/2026/partners/cubane.png",
+   "assets/site_logos/cubane.png"
+  ],
+  [
+   "BlocSoc IITR",
+   "/assets/images/2026/partners/blocsoc-iitr.svg",
+   "assets/site_logos/blocsoc-iitr.svg"
+  ],
+  [
+   "Blocsoc IIT Delhi",
+   "/assets/images/2026/partners/blocsoc.webp",
+   "assets/site_logos/blocsoc.webp"
+  ],
+  [
+   "PU DAO",
+   "/assets/images/2026/partners/pu-dao.webp",
+   "assets/site_logos/pu-dao.webp"
+  ],
+  [
+   "GTU DAO",
+   "/assets/images/2026/partners/gtu-dao.webp",
+   "assets/site_logos/gtu-dao.webp"
+  ],
+  [
+   "Techfest",
+   "/assets/images/2026/partners/techfest.webp",
+   "assets/site_logos/techfest.webp"
+  ],
+  [
+   "H.E.R. DAO",
+   "/assets/images/2026/partners/her-dao.webp",
+   "assets/site_logos/her-dao.webp"
+  ],
+  [
+   "Girls Leading Tech",
+   "/assets/images/2026/partners/girls-leading-tech.webp",
+   "assets/site_logos/girls-leading-tech.webp"
+  ],
+  [
+   "Apna Coding",
+   "/assets/images/2026/partners/apna-coding.png",
+   "assets/site_logos/apna-coding.png"
+  ],
+  [
+   "Web3 Mumbai",
+   "/assets/images/2026/partners/web3-mumbai.webp",
+   "assets/site_logos/web3-mumbai.webp"
+  ],
+  [
+   "Hyderabad DAO",
+   "/assets/images/2026/partners/hyddao.png",
+   "assets/site_logos/hyddao.png"
+  ],
+  [
+   "Lucknow DAO",
+   "/assets/images/2026/partners/lucknow-dao.webp",
+   "assets/site_logos/lucknow-dao.webp"
+  ],
+  [
+   "Web3 Surat",
+   "/assets/images/2026/partners/web3-surat.png",
+   "assets/site_logos/web3-surat.png"
+  ],
+  [
+   "Web3 Aligarh",
+   "/assets/images/2026/partners/web3-aligarh.png",
+   "assets/site_logos/web3-aligarh.png"
+  ],
+  [
+   "Web3 Kerala Community",
+   "/assets/images/2026/partners/web3-kerala.png",
+   "assets/site_logos/web3-kerala.png"
+  ],
+  [
+   "Infini3",
+   "/assets/images/2026/partners/infini3.png",
+   "assets/site_logos/infini3.png"
+  ],
+  [
+   "99th Floor",
+   "/assets/images/2026/partners/99th-floor.png",
+   "assets/site_logos/99th-floor.png"
+  ],
+  [
+   "Gryd",
+   "/assets/images/2026/partners/gryd.png",
+   "assets/site_logos/gryd.png"
+  ],
+  [
+   "Namaste Web3",
+   "/assets/images/2026/partners/namaste-web3.png",
+   "assets/site_logos/namaste-web3.png"
+  ],
+  [
+   "HackTour India",
+   "/assets/images/2026/partners/hacktour-india.svg",
+   "assets/site_logos/hacktour-india.svg"
+  ],
+  [
+   "ArQ",
+   "/assets/images/2026/partners/arq.webp",
+   "assets/site_logos/arq.webp"
+  ]
+ ]
+}

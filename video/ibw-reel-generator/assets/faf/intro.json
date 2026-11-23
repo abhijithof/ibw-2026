@@ -1,0 +1,24 @@
+{
+ "h": 640,
+ "w": 1769,
+ "layers": {
+  "lotus": "intro/lotus.png",
+  "text": "intro/text.png",
+  "tag": "intro/tag.png",
+  "letters": "intro/letters.png"
+ },
+ "logo": "intro/logo.png",
+ "facets": "intro/facets.png",
+ "n_facets": 9,
+ "lotus_c": [
+  268.10229317143325,
+  264.61271884900947
+ ],
+ "tag": {
+  "y0": 396,
+  "y1": 596,
+  "x_top": 436,
+  "x_bot": 353,
+  "x_right_top": 1718
+ }
+}

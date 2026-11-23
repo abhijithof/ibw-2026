@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBW 2026 Stage Video Generator</title>
+<style>
+  :root {
+    --bg: #0b0b0d; --panel: #141418; --panel2: #1b1b21; --line: #2a2a33;
+    --text: #ececf1; --muted: #9393a0; --accent: #8b7bff; --danger: #ff5c6c; --ok: #4fd18b;
+    --rainbow: linear-gradient(90deg, #5b7cf0, #a35fd3 35%, #d76398 55%, #e3c34a 80%, #b6dd4a);
+    --plat: linear-gradient(90deg, #2b2b2e, #6a6a70 50%, #222225);
+    --gold: linear-gradient(90deg, #b8873c, #f3d27a 50%, #c4943f);
+    --silver: linear-gradient(90deg, #9a9a9a, #f2f2f2 50%, #a8a8a8);
+    --bronze: linear-gradient(90deg, #8a4b22, #e0a06a 50%, #9a5a2c);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 "Segoe UI", system-ui, sans-serif; }
+  header { display: flex; align-items: center; gap: 16px; padding: 14px 22px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: rgba(11,11,13,.92); backdrop-filter: blur(8px); z-index: 5; }
+  header h1 { font-size: 16px; margin: 0; font-weight: 600; letter-spacing: .2px; }
+  header h1 span { color: var(--muted); font-weight: 400; }
+  header .spacer { flex: 1; }
+  button { font: inherit; color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+  button:hover { border-color: #444452; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #0b0b0d; font-weight: 600; }
+  button.primary:hover { filter: brightness(1.08); }
+  button:disabled { opacity: .45; cursor: default; }
+  main { padding: 18px 22px 40px; max-width: 1800px; margin: 0 auto; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+  .preview { padding: 14px; }
+  .stage { position: relative; aspect-ratio: 3 / 1; background: #000; border-radius: 8px; overflow: hidden; }
+  .stage img, .stage video { width: 100%; height: 100%; display: block; object-fit: contain; }
+  .stage .busy { position: absolute; right: 10px; top: 10px; font-size: 12px; color: var(--muted); background: rgba(0,0,0,.6); padding: 3px 8px; border-radius: 6px; display: none; }
+  .controls { display: flex; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tabs button { padding: 6px 12px; font-size: 13px; }
+  .tabs button.on { background: #2a2a35; border-color: #55556a; }
+  input[type=range] { accent-color: var(--accent); }
+  #scrub { flex: 1; min-width: 200px; }
+  .tc { font-variant-numeric: tabular-nums; color: var(--muted); min-width: 120px; text-align: right; }
+  .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+  @media (max-width: 1500px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } main, header { padding-left: 16px; padding-right: 16px; } }
+  .tier { padding: 12px; display: flex; flex-direction: column; min-height: 280px; }
+  .tier-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .pill { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: 5px 12px; border-radius: 99px; color: #111; }
+  .pill.title { background: var(--rainbow); color: #fff; }
+  .pill.platinum { background: var(--plat); color: #fff; }
+  .pill.gold { background: var(--gold); }
+  .pill.silver { background: var(--silver); }
+  .pill.bronze { background: var(--bronze); color: #1f1208; }
+  .fmts { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 12px 0 4px; font-size: 13px; }
+  .fmts label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .saved { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: rgba(79,209,139,.08); border: 1px solid rgba(79,209,139,.35); display: none; font-size: 13px; }
+  .saved b { color: var(--ok); }
+  .saved .files { margin-top: 6px; display: flex; flex-direction: column; gap: 3px; }
+  .saved a { color: var(--accent); text-decoration: none; }
+  .note { color: var(--muted); font-size: 12px; margin-top: 8px; }
+  .count { margin-left: auto; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .count.over { color: var(--danger); }
+  .clear { padding: 2px 8px; font-size: 11px; color: var(--muted); }
+  .drop { border: 1.5px dashed #3a3a46; border-radius: 10px; padding: 14px; text-align: center; color: var(--muted); cursor: pointer; font-size: 13px; transition: .15s; }
+  .drop:hover, .drop.hot { border-color: var(--accent); color: var(--text); background: rgba(139,123,255,.06); }
+  .list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; flex: 1; min-height: 40px; border-radius: 8px; }
+  .list.hot { outline: 1.5px dashed var(--accent); outline-offset: 3px; }
+  .logo { display: grid; grid-template-columns: 22px 92px 1fr auto; gap: 10px; align-items: center; background: var(--panel2); border: 1px solid var(--line); border-radius: 9px; padding: 8px; }
+  .logo.dragging { opacity: .4; }
+  .logo.over-slot { opacity: .55; }
+  .handle { cursor: grab; color: #5a5a68; text-align: center; user-select: none; font-size: 16px; }
+  .idx { font-size: 11px; color: var(--muted); }
+  .thumb { width: 92px; height: 44px; background: #050507; border-radius: 6px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .thumb img { max-width: 84px; max-height: 36px; }
+  .thumb img.white { filter: brightness(0) invert(1); }
+  .meta { min-width: 0; }
+  .meta .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; }
+  .meta .row { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+  .meta input[type=range] { width: 100%; min-width: 60px; }
+  .meta .pct { font-size: 11px; color: var(--muted); width: 36px; text-align: right; font-variant-numeric: tabular-nums; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .seg button { border: 0; border-radius: 0; padding: 2px 7px; font-size: 11px; background: transparent; color: var(--muted); }
+  .seg button.on { background: #2e2e3a; color: var(--text); }
+  .del { background: transparent; border: 0; color: #6c6c7a; font-size: 18px; padding: 4px 6px; }
+  .del:hover { color: var(--danger); }
+  .hint { color: var(--muted); font-size: 12px; margin-top: 8px; }
+  .render { margin-top: 14px; padding: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 900px) { .render { grid-template-columns: 1fr; } }
+  .render h2 { font-size: 13px; margin: 0 0 10px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+  .bar { height: 8px; background: #23232b; border-radius: 99px; overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: var(--rainbow); transition: width .3s; }
+  .jobline { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .outs { display: flex; flex-direction: column; gap: 6px; }
+  .out { display: flex; align-items: center; gap: 10px; background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font-size: 13px; }
+  .out .f { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .out a { color: var(--accent); text-decoration: none; }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #222230; border: 1px solid #3a3a4a; padding: 10px 16px; border-radius: 10px; display: none; z-index: 9; max-width: 90vw; }
+  .toast.err { border-color: var(--danger); }
+  .empty { color: #55555f; font-size: 12px; text-align: center; padding: 10px 0; }
+  .opts { display: flex; gap: 8px; }
+  .opts:empty { display: none; }
+  .opt { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-size: 13px; }
+  .opt span { padding: 0 10px; color: var(--muted); }
+  .opt button { border: 0; border-left: 1px solid var(--line); border-radius: 0; padding: 6px 12px; font-size: 13px; background: transparent; color: var(--muted); }
+  .opt button.on { background: var(--panel2); color: var(--accent); }
+  .switch { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 3px; }
+  .switch button { border: 0; background: transparent; color: var(--muted); padding: 6px 14px; border-radius: 7px; font-size: 13px; }
+  .switch button.on { background: var(--panel2); color: var(--text); box-shadow: inset 0 0 0 1px #3a3a46; }
+  /* Institutional Forum: the forum website's palette (deep green, cream, gold) */
+  body.forum { --bg: #03110c; --panel: #071a12; --panel2: #0c2419; --line: #1b3427; --text: #f4f1e8; --muted: #8aa493; --accent: #c8a86b; }
+  body.forum header { background: rgba(3,17,12,.92); }
+  body.forum header h1 { font-family: Georgia, serif; font-weight: 400; font-size: 18px; }
+  body.forum .pill { background: transparent; color: #c8a86b; border: 1px solid rgba(200,168,107,.45); }
+  body.forum .bar > div { background: linear-gradient(90deg, #a8884b, #e6cf9a 50%, #c8a86b); }
+  body.forum .drop:hover, body.forum .drop.hot { background: rgba(200,168,107,.06); }
+  body.forum .thumb { background: #03110c; }
+  /* Future Asset Forum: the site's void black and crimson */
+  body.faf { --bg: #050304; --panel: #0b0708; --panel2: #140d0e; --line: #2a1b1d; --text: #f2ecea; --muted: #a89795; --accent: #e32940; }
+  body.faf header { background: rgba(5,3,4,.92); }
+  body.faf header h1 { font-family: Georgia, serif; font-weight: 400; font-size: 18px; }
+  body.faf .bar > div { background: linear-gradient(90deg, #9e1024, #ff6274 50%, #e32940); }
+  .modebar { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+  .modebar .what { color: var(--muted); font-size: 12px; }
+  .noreel #grid, .noreel #hint { display: none; }
+  /* edit mode: draggable boxes over the preview, and the fields under it */
+  .modebar #btnEdit { margin-left: auto; padding: 6px 14px; font-size: 13px; }
+  .modebar #btnEdit.on { background: var(--accent); border-color: var(--accent); color: #0b0b0d; font-weight: 600; }
+  .edit { position: absolute; inset: 0; display: none; }
+  .ebox { position: absolute; border: 1.5px dashed rgba(255,255,255,.5); border-radius: 3px; cursor: move; touch-action: none; }
+  .ebox:hover { border-color: var(--accent); background: rgba(255,255,255,.04); }
+  .ebox.sel { border: 1.5px solid var(--accent); background: rgba(255,255,255,.06); }
+  .ebox span { position: absolute; left: -1px; top: -1px; font-size: 11px; line-height: 1.5; background: var(--accent); color: #0b0b0d; padding: 0 6px; border-radius: 3px 0 4px 0; white-space: nowrap; pointer-events: none; opacity: 0; }
+  .ebox:hover span, .ebox.sel span { opacity: 1; }
+  .editpanel { display: none; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); gap: 22px; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  body.editing .editpanel { display: grid; }
+  @media (max-width: 1100px) { body.editing .editpanel { grid-template-columns: 1fr; } }
+  .editpanel h3 { display: flex; align-items: center; gap: 10px; font-size: 13px; margin: 0 0 8px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+  .editpanel h3 button { margin-left: auto; padding: 3px 10px; font-size: 12px; text-transform: none; letter-spacing: 0; }
+  .erow { display: grid; grid-template-columns: minmax(110px, 1fr) auto auto auto auto; gap: 10px; align-items: center; padding: 3px 8px; border-radius: 8px; }
+  .erow.sel { background: var(--panel2); }
+  .erow .go { text-align: left; background: transparent; border: 0; padding: 4px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .erow.moved .go::after { content: " \2022"; color: var(--accent); }
+  .erow label, .trow label { font-size: 12px; color: var(--muted); display: inline-flex; gap: 5px; align-items: center; }
+  .erow .rst, .trow .rst { padding: 3px 8px; font-size: 12px; color: var(--muted); }
+  .editpanel input[type=number], .editpanel input[type=text] { font: inherit; font-size: 13px; color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 4px 7px; }
+  .editpanel input[type=number] { width: 68px; font-variant-numeric: tabular-nums; }
+  .editpanel input:focus { outline: none; border-color: var(--accent); }
+  .trow { display: grid; grid-template-columns: minmax(90px, 150px) minmax(0, 1fr) auto; gap: 10px; align-items: center; margin-bottom: 7px; }
+  .trow input[type=text] { width: 100%; }
+  .trow input.changed { border-color: var(--accent); }
+  .tactions { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="switch" id="switch"></div>
+  <h1><span id="projTitle">IBW 2026</span> <span id="projSub">· Sponsor reel · 4608×1536 · 25 fps</span></h1>
+  <div class="spacer"></div>
+  <button id="btnQuick" title="Low-res full video to check timing">Quick preview video</button>
+  <button id="btnRender" class="primary">Render video</button>
+</header>
+<main>
+  <section class="card preview">
+    <div class="modebar"><div class="switch" id="modes"></div><span class="what" id="modeWhat"></span><button id="btnEdit" style="display:none" title="Move, resize and re-word the title and credits">Edit layout</button></div>
+    <div class="stage">
+      <img id="still" alt="Frame preview">
+      <video id="vid" controls loop style="display:none"></video>
+      <div class="edit" id="edit"></div>
+      <div class="busy" id="busy">rendering frame…</div>
+    </div>
+    <div class="controls">
+      <div class="tabs" id="tabs"></div>
+      <div class="opts" id="opts"></div>
+      <input type="range" id="scrub" min="0" max="630" value="600">
+      <div class="tc" id="tc"></div>
+    </div>
+    <div class="editpanel" id="editPanel">
+      <div>
+        <h3>Position &amp; size <button id="btnResetAll">Reset all</button></h3>
+        <div id="eRows"></div>
+        <div class="note">Drag a box on the preview to move it; scroll over it to resize. Arrow keys nudge the selected one (Shift: 10 px). X / Y are px moved from the design on the output video. Every change is saved and goes into the next render.</div>
+      </div>
+      <div>
+        <h3>Text</h3>
+        <div id="tRows"></div>
+        <div class="tactions"><button id="btnText" class="primary">Apply text</button><span class="note" id="textNote" style="margin:0"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card render">
+    <div>
+      <h2>Render</h2>
+      <div class="bar"><div id="prog"></div></div>
+      <div class="jobline"><span id="jobState">Idle</span><span id="jobEta"></span></div>
+      <div class="fmts" id="fmts"></div>
+      <div class="note" id="varNote"></div>
+      <div class="saved" id="saved"></div>
+      <div class="note">For the video wall use <b>HAP Q</b>: it keeps the colour gradients cleanest. Plain <b>HAP</b> is the format the 2025 file came in; use it if the media server doesn't take HAP Q.<span id="wideNote"> The H.264 MP4 is <span id="wideW">4608</span> px wide, which Windows' built-in player can't play (its limit is 4096 px); open it in VLC.</span></div>
+    </div>
+    <div>
+      <h2 style="display:flex;align-items:center">Outputs <button id="btnFolder" style="margin-left:auto;padding:4px 10px;font-size:12px">Open folder</button></h2>
+      <div class="outs" id="outs"></div>
+    </div>
+  </section>
+
+  <section class="grid" id="grid"></section>
+  <div class="hint" id="hint"></div>
+
+
+</main>
+<div class="toast" id="toast"></div>
+<input type="file" id="file" accept=".png,.jpg,.jpeg,.webp,.svg,.gif" multiple hidden>
+
+<script>
+const $ = s => document.querySelector(s);
+const PROJECTS = ['ibw', 'forum', 'faf'];
+const MODE_WHAT = {
+  reel: 'The animated sponsor video.',
+  background: 'Just the background: a seamless loop, nothing on it.',
+  screensaver: 'The animated title and credits over the background.',
+  logo: 'Just the logo, 20 s, looping cleanly.',
+  countdown: 'Counts down 10 to 0 over the background, then fades to black.',
+};
+let P = location.hash.slice(1) || (() => { try { return localStorage.getItem('ibwProject'); } catch (e) { return null; } })() || 'ibw';
+if (!PROJECTS.includes(P)) P = 'ibw';
+let S = null, frame = 600, stillTimer = null, uploadTier = null, dragId = null, polling = null;
+let M = savedMode(P);
+function savedMode(p) { try { return localStorage.getItem('ibwMode_' + p) || ''; } catch (e) { return ''; } }
+
+function toast(msg, err) {
+  const t = $('#toast'); t.textContent = msg; t.className = 'toast' + (err ? ' err' : '');
+  t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', err ? 6000 : 2600);
+}
+async function api(path, body, raw) {
+  path += (path.includes('?') ? '&' : '?') + 'p=' + P + '&m=' + M;
+  const r = await fetch(path, body === undefined ? {} : { method: 'POST', body: raw ? body : JSON.stringify(body), headers: raw ? raw : { 'Content-Type': 'application/json' } });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+function tc(n) { const s = n / S.fps; return `${s.toFixed(2)}s · frame ${n}`; }
+
+function refreshStill(delay = 250) {
+  clearTimeout(stillTimer);
+  stillTimer = setTimeout(() => {
+    $('#busy').style.display = 'block';
+    const img = new Image();
+    img.onload = () => { $('#still').src = img.src; $('#busy').style.display = 'none'; };
+    img.onerror = () => { $('#busy').style.display = 'none'; };
+    img.src = `/api/still?frame=${frame}&scale=0.5&p=${P}&m=${M}&t=${Date.now()}`;
+  }, delay);
+  $('#vid').style.display = 'none'; $('#still').style.display = 'block';
+  $('#tc').textContent = tc(frame);
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', +b.dataset.f === frame));
+  renderBoxes();
+}
+
+// ------------------------------------------------------------ edit mode
+// L: the stage's movable elements (boxes in design px) and editable text, from /api/layout
+let L = null, editing = false, sel = null, saveTimer = null;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+async function loadLayout() {
+  try { L = await api('/api/layout'); } catch (e) { L = { editable: false }; toast(e.message, true); }
+  if (!L.editable) { L = null; return setEditing(false); }
+  if (sel && !L.elements.some(e => e.id === sel)) sel = null;
+  renderBoxes(); renderEditPanel();
+}
+async function setEditing(on) {
+  editing = on && !!(S && S.editable);
+  const b = $('#btnEdit'); b.classList.toggle('on', editing); b.textContent = editing ? 'Done editing' : 'Edit layout';
+  document.body.classList.toggle('editing', editing);
+  if (editing && !L) { await loadLayout(); renderTextRows(); }
+  renderBoxes();
+}
+$('#btnEdit').onclick = () => setEditing(!editing);
+
+function renderBoxes() {
+  const ov = $('#edit'); ov.innerHTML = '';
+  if (!editing || !L || $('#vid').style.display === 'block') { ov.style.display = 'none'; return; }
+  ov.style.display = 'block';
+  // bigger boxes first, so a small one over a big one can still be grabbed
+  for (const e of [...L.elements].sort((a, b) => b.box[2] * b.box[3] - a.box[2] * a.box[3])) {
+    if (frame < e.range[0] || frame > e.range[1]) continue;
+    const b = document.createElement('div'); b.className = 'ebox' + (e.id === sel ? ' sel' : ''); b.dataset.id = e.id;
+    b.innerHTML = `<span>${esc(e.label)}</span>`;
+    placeBox(b, e, e.dx, e.dy, e.k);
+    hookBox(b, e); ov.appendChild(b);
+  }
+}
+// the box with a pending (unsaved) move / size: as the server will place it
+function placeBox(b, e, dx, dy, k) {
+  const [DW, DH] = L.design, r = k / e.k, [cx, cy, w, h] = e.box;
+  const x = cx + dx - e.dx, y = cy + dy - e.dy;
+  b.style.left = (x - w * r / 2) / DW * 100 + '%'; b.style.top = (y - h * r / 2) / DH * 100 + '%';
+  b.style.width = w * r / DW * 100 + '%'; b.style.height = h * r / DH * 100 + '%';
+}
+function select(id) {
+  sel = id;
+  document.querySelectorAll('.ebox').forEach(b => b.classList.toggle('sel', b.dataset.id === id));
+  document.querySelectorAll('.erow').forEach(r => r.classList.toggle('sel', r.dataset.id === id));
+}
+function hookBox(b, e) {
+  const pend = { dx: e.dx, dy: e.dy, k: e.k };
+  b.addEventListener('pointerdown', ev => {
+    ev.preventDefault(); select(e.id); b.setPointerCapture(ev.pointerId);
+    const sx = ev.clientX, sy = ev.clientY, u = L.design[0] / $('#edit').clientWidth, x0 = pend.dx, y0 = pend.dy;
+    let moved = false;
+    b.onpointermove = m => {
+      if (Math.abs(m.clientX - sx) + Math.abs(m.clientY - sy) > 2) moved = true;
+      pend.dx = x0 + (m.clientX - sx) * u; pend.dy = y0 + (m.clientY - sy) * u;
+      placeBox(b, e, pend.dx, pend.dy, pend.k);
+    };
+    b.onpointerup = () => { b.onpointermove = b.onpointerup = null; if (moved) saveElement(e.id, { dx: pend.dx, dy: pend.dy }); };
+  });
+  b.addEventListener('wheel', ev => {
+    ev.preventDefault(); select(e.id);
+    pend.k = Math.min(3, Math.max(0.3, pend.k * (ev.deltaY < 0 ? 1.04 : 1 / 1.04)));
+    placeBox(b, e, pend.dx, pend.dy, pend.k);
+    saveElement(e.id, { k: pend.k }, 450);
+  }, { passive: false });
+  b._pend = pend;
+}
+async function saveElement(id, patch, delay = 0) {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    try { await api('/api/layout', { id, ...patch }); } catch (e) { toast(e.message, true); }
+    await loadLayout(); refreshStill(0);
+  }, delay);
+}
+// arrow keys nudge the selected element by 1 output px (Shift: 10)
+document.addEventListener('keydown', ev => {
+  if (!editing || !L || !sel || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[ev.key];
+  if (!d) return;
+  ev.preventDefault();
+  const e = L.elements.find(x => x.id === sel), b = document.querySelector(`.ebox[data-id="${sel}"]`);
+  const pend = b ? b._pend : { dx: e.dx, dy: e.dy, k: e.k }, step = (ev.shiftKey ? 10 : 1) / L.unit;
+  pend.dx += d[0] * step; pend.dy += d[1] * step;
+  if (b) placeBox(b, e, pend.dx, pend.dy, pend.k);
+  saveElement(sel, { dx: pend.dx, dy: pend.dy }, 400);
+});
+
+function renderEditPanel() {
+  const rows = $('#eRows'); rows.innerHTML = '';
+  for (const e of L.elements) {
+    const r = document.createElement('div');
+    const moved = e.dx || e.dy || e.k !== 1;
+    r.className = 'erow' + (e.id === sel ? ' sel' : '') + (moved ? ' moved' : ''); r.dataset.id = e.id;
+    r.innerHTML = `<button class="go" title="Show it on the preview">${esc(e.label)}</button>
+      <label>X <input type="number" step="1" data-f="dx" value="${Math.round(e.dx * L.unit)}"></label>
+      <label>Y <input type="number" step="1" data-f="dy" value="${Math.round(e.dy * L.unit)}"></label>
+      <label>Size <input type="number" step="1" min="30" max="300" data-f="k" value="${Math.round(e.k * 100)}">%</label>
+      <button class="rst" title="Back to the design" ${moved ? '' : 'disabled'}>Reset</button>`;
+    r.querySelector('.go').onclick = () => {
+      select(e.id);
+      if (frame < e.range[0] || frame > e.range[1]) { frame = e.frame; $('#scrub').value = frame; refreshStill(0); }
+    };
+    r.querySelectorAll('input').forEach(inp => inp.onchange = () => {
+      const v = parseFloat(inp.value); if (!isFinite(v)) return;
+      select(e.id);
+      saveElement(e.id, inp.dataset.f === 'k' ? { k: v / 100 } : { [inp.dataset.f]: v / L.unit });
+    });
+    r.querySelector('.rst').onclick = async () => {
+      try { await api('/api/layout', { reset: e.id }); } catch (er) { toast(er.message, true); }
+      await loadLayout(); refreshStill(0);
+    };
+    rows.appendChild(r);
+  }
+}
+$('#btnResetAll').onclick = async () => {
+  if (!L || !confirm('Put every element back where the design has it? (Text is kept.)')) return;
+  try { await api('/api/layout', { reset: 'all' }); } catch (e) { toast(e.message, true); }
+  await loadLayout(); refreshStill(0);
+};
+
+// text: rendered again in the stage's own type when applied (a few seconds)
+function renderTextRows() {
+  const rows = $('#tRows'); rows.innerHTML = '';
+  if (!L) return;
+  for (const t of L.text) {
+    const r = document.createElement('div'); r.className = 'trow';
+    r.innerHTML = `<label>${esc(t.label)}</label><input type="text" data-id="${t.id}" value="${esc(t.value)}" placeholder="${esc(t.default)}">
+      <button class="rst" title="Back to: ${esc(t.default)}" ${t.value === t.default ? 'disabled' : ''}>Default</button>`;
+    const inp = r.querySelector('input');
+    inp.oninput = () => inp.classList.toggle('changed', inp.value !== t.value);
+    inp.onkeydown = ev => { if (ev.key === 'Enter') applyText(); };
+    r.querySelector('.rst').onclick = () => { inp.value = t.default; inp.oninput(); applyText(); };
+    rows.appendChild(r);
+  }
+  const it = L.text.some(t => t.italic), sep = L.text.some(t => t.value.includes('•'));
+  $('#textNote').textContent = [it ? 'Wrap words in *asterisks* for the italic accent.' : '', sep ? 'Separate the date / venue parts with • or |.' : ''].join(' ');
+}
+async function applyText() {
+  const values = {};
+  for (const inp of document.querySelectorAll('#tRows input')) {
+    const t = L.text.find(x => x.id === inp.dataset.id);
+    if (inp.value.trim() !== t.value) values[t.id] = inp.value;
+  }
+  if (!Object.keys(values).length) return toast('No text changed.');
+  const btn = $('#btnText'); btn.disabled = true; btn.textContent = 'Setting the type…';
+  try { await api('/api/text', { values }); toast('Text updated.'); }
+  catch (e) { toast(e.message, true); }
+  btn.disabled = false; btn.textContent = 'Apply text';
+  await loadLayout(); renderTextRows(); refreshStill(0);
+}
+$('#btnText').onclick = applyText;
+
+function renderTabs() {
+  const tabs = $('#tabs'); tabs.innerHTML = '';
+  const names = { intro: 'Intro', lockup: 'Lockup', partners: 'Partners', title: 'Title', platinum: 'Platinum', gold: 'Gold', silver: 'Silver', bronze: 'Bronze', outro: 'Ending', logo: 'Logo', credits: 'Credits', start: 'Loop start', middle: 'Middle', seam: 'Seam', week: 'Week logo', conference: 'Conference logo', ten: '10', five: '5', one: '1', zero: '0', end: 'End' };
+  const marks = Object.entries(S.marks).map(([k, f]) => [names[k] || k, f]);
+  for (const [label, f] of marks) {
+    const b = document.createElement('button'); b.textContent = label; b.dataset.f = f;
+    b.onclick = () => { frame = f; $('#scrub').value = f; refreshStill(0); };
+    tabs.appendChild(b);
+  }
+  $('#scrub').max = S.frames - 1;
+}
+
+// reel-wide switches (the forum's background pattern): an Off / On pair each
+function renderOptions() {
+  const box = $('#opts'); box.innerHTML = '';
+  for (const o of S.options) {
+    const seg = document.createElement('div'); seg.className = 'opt';
+    seg.innerHTML = `<span>${o.label}</span>`;
+    for (const [label, on] of [['Off', false], ['On', true]]) {
+      const b = document.createElement('button'); b.textContent = label; b.className = o.on === on ? 'on' : '';
+      b.onclick = async () => {
+        if (o.on === on) return;
+        try { await api('/api/option', { id: o.id, on }); await load(); refreshStill(0); } catch (e) { toast(e.message, true); }
+      };
+      seg.appendChild(b);
+    }
+    box.appendChild(seg);
+  }
+}
+
+function logoCard(lg, i, tier) {
+  const el = document.createElement('div');
+  el.className = 'logo'; el.dataset.id = lg.id;
+  el.innerHTML = `
+    <div class="handle" draggable="true" title="Drag to reorder">⋮⋮<div class="idx">${i + 1}</div></div>
+    <div class="thumb"><img class="${lg.mode === 'white' ? 'white' : ''}" src="/logos/${lg.mode === 'white' && lg.file_white ? lg.file_white : lg.file}?p=${P}"></div>
+    <div class="meta">
+      <div class="name" title="${lg.name}">${lg.name}</div>
+      <div class="row"><input type="range" min="30" max="200" step="5" value="${Math.round(lg.scale * 100)}"><span class="pct">${Math.round(lg.scale * 100)}%</span></div>
+      <div class="row"><span class="seg"><button data-m="white" class="${lg.mode === 'white' ? 'on' : ''}">White</button><button data-m="original" class="${lg.mode !== 'white' ? 'on' : ''}">Original</button></span></div>
+    </div>
+    <button class="del" title="Remove">×</button>`;
+  if (i >= tier.max) el.classList.add('over-slot');
+  const rng = el.querySelector('input'), pct = el.querySelector('.pct');
+  rng.oninput = () => pct.textContent = rng.value + '%';
+  rng.onchange = async () => { await api('/api/update', { id: lg.id, scale: rng.value / 100 }); lg.scale = rng.value / 100; jumpTo(tier); };
+  el.querySelectorAll('.seg button').forEach(b => b.onclick = async () => {
+    await api('/api/update', { id: lg.id, mode: b.dataset.m }); await load(); jumpTo(tier);
+  });
+  el.querySelector('.del').onclick = async () => { await api('/api/delete', { id: lg.id }); await load(); jumpTo(tier); };
+  const h = el.querySelector('.handle');
+  h.addEventListener('dragstart', e => { dragId = lg.id; el.classList.add('dragging'); e.dataTransfer.setData('text/plain', lg.id); e.dataTransfer.setDragImage(el, 20, 20); });
+  h.addEventListener('dragend', () => { dragId = null; el.classList.remove('dragging'); });
+  return el;
+}
+
+function jumpTo(tier) {
+  const t = S.tiers.find(x => x.id === tier.id) || tier;
+  if (t.previewFrame == null) return refreshStill();   // empty tier: not in this reel
+  frame = t.previewFrame; $('#scrub').max = S.frames - 1; $('#scrub').value = frame; refreshStill();
+}
+
+function renderGrid() {
+  const g = $('#grid'); g.innerHTML = '';
+  for (const t of S.tiers) {
+    const c = document.createElement('div'); c.className = 'card tier'; c.dataset.tier = t.id;
+    const over = t.logos.length > t.max;
+    c.innerHTML = `
+      <div class="tier-head"><span class="pill ${t.id}">${t.label}</span><span class="count ${over ? 'over' : ''}">${t.logos.length} / ${t.max}</span>${t.logos.length ? '<button class="clear" title="Remove all logos in this tier">Clear</button>' : ''}</div>
+      <div class="drop">Drop logos here or <u>browse</u></div>
+      <div class="list"></div>`;
+    const list = c.querySelector('.list');
+    if (!t.logos.length) list.innerHTML = '<div class="empty">No logos yet</div>';
+    t.logos.forEach((lg, i) => list.appendChild(logoCard(lg, i, t)));
+    const clr = c.querySelector('.clear');
+    if (clr) clr.onclick = async () => {
+      if (!confirm(`Remove all ${t.logos.length} logos from ${t.label}?`)) return;
+      await api('/api/clear', { tier: t.id }); await load(); jumpTo(t);
+    };
+    const drop = c.querySelector('.drop');
+    drop.onclick = () => { uploadTier = t.id; $('#file').click(); };
+    // file drops anywhere on the tier card; logo drags onto the list
+    c.addEventListener('dragover', e => {
+      e.preventDefault();
+      if (dragId) { list.classList.add('hot'); } else drop.classList.add('hot');
+    });
+    c.addEventListener('dragleave', e => { if (!c.contains(e.relatedTarget)) { list.classList.remove('hot'); drop.classList.remove('hot'); } });
+    c.addEventListener('drop', async e => {
+      e.preventDefault(); list.classList.remove('hot'); drop.classList.remove('hot');
+      if (dragId) return moveLogo(dragId, t.id, e.clientY, list);
+      if (e.dataTransfer.files.length) uploadFiles(t.id, [...e.dataTransfer.files]);
+    });
+    g.appendChild(c);
+  }
+}
+
+async function moveLogo(id, tierId, y, list) {
+  const tiers = {};
+  for (const t of S.tiers) tiers[t.id] = t.logos.map(l => l.id).filter(x => x !== id);
+  const cards = [...list.querySelectorAll('.logo')].filter(c => c.dataset.id !== id);
+  let pos = cards.length;
+  for (let i = 0; i < cards.length; i++) { const r = cards[i].getBoundingClientRect(); if (y < r.top + r.height / 2) { pos = i; break; } }
+  tiers[tierId].splice(pos, 0, id);
+  await api('/api/arrange', { tiers });
+  await load();
+  jumpTo(S.tiers.find(t => t.id === tierId));
+}
+
+async function rasterSvg(file) {
+  const text = await file.text();
+  const url = URL.createObjectURL(new Blob([text], { type: 'image/svg+xml' }));
+  const img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = url; });
+  let w = img.naturalWidth, h = img.naturalHeight;
+  const vb = text.match(/viewBox\s*=\s*["']\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)/i);
+  if (vb) { w = +vb[1]; h = +vb[2]; }
+  if (!w || !h) { w = 1000; h = 500; }
+  const k = 2000 / Math.max(w, h);
+  const cv = document.createElement('canvas'); cv.width = Math.round(w * k); cv.height = Math.round(h * k);
+  cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+  URL.revokeObjectURL(url);
+  return new Promise(ok => cv.toBlob(ok, 'image/png'));
+}
+
+async function uploadFiles(tierId, files) {
+  for (const f of files) {
+    try {
+      let blob = f, name = f.name;
+      if (/\.svg$/i.test(f.name) || f.type === 'image/svg+xml') { blob = await rasterSvg(f); name = f.name.replace(/\.svg$/i, '.png'); }
+      const r = await api('/api/upload?tier=' + tierId, blob, { 'X-Filename': encodeURIComponent(name), 'Content-Type': 'application/octet-stream' });
+      if (r.warning) toast(r.warning, true);
+    } catch (e) { toast(`${f.name}: ${e.message}`, true); }
+  }
+  await load();
+  jumpTo(S.tiers.find(t => t.id === tierId));
+}
+
+$('#file').onchange = e => { if (uploadTier) uploadFiles(uploadTier, [...e.target.files]); e.target.value = ''; };
+$('#scrub').oninput = e => { frame = +e.target.value; $('#tc').textContent = tc(frame); refreshStill(180); };
+
+function fmtSize(b) { return b > 1e9 ? (b / 1e9).toFixed(2) + ' GB' : (b / 1e6).toFixed(1) + ' MB'; }
+function renderJobs() {
+  const job = S.jobs[S.jobs.length - 1];
+  const running = job && (job.state === 'rendering' || job.state === 'queued');
+  $('#btnRender').disabled = running; $('#btnQuick').disabled = running;
+  if (!job) { $('#jobState').textContent = 'Idle'; $('#jobEta').textContent = ''; $('#prog').style.width = '0'; }
+  else {
+    const pct = Math.round(job.frame / job.total * 100);
+    $('#prog').style.width = pct + '%';
+    const other = job.project !== P ? ` (${(S.projects.find(p => p.id === job.project) || {}).title || job.project})` : '';
+    const what = job.mode ? ' \u00b7 ' + ({ background: 'Background', logo: 'Logo loop', countdown: 'Countdown' }[job.mode] || 'Screensaver') : '';
+    const kind = (job.preview ? 'Quick preview' : 'Render') + what + other;
+    $('#jobState').textContent = job.state === 'error' ? `${kind} failed: ${job.error}` :
+      job.state === 'done' ? `${kind} finished in ${Math.round(job.elapsed)}s` : `${kind}: ${pct}% (${job.frame}/${job.total})`;
+    $('#jobEta').textContent = running && job.eta != null ? `~${job.eta}s left` : '';
+    if (job.state === 'done' && job.preview && polling && job.project === P && job.mode === M && job.id !== $('#vid').dataset.job) {
+      const v = $('#vid'); v.dataset.job = job.id; v.src = '/out/' + job.files[0]; v.style.display = 'block'; $('#still').style.display = 'none'; v.play();
+      renderBoxes();
+    }
+    const sv = $('#saved');
+    if (job.state === 'done' && !job.preview && job.project === P && job.mode === M) {
+      const fresh = sv.dataset.job !== job.id; sv.dataset.job = job.id;
+      sv.style.display = 'block';
+      if (fresh && polling) setTimeout(() => sv.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50);
+      sv.innerHTML = `<b>Saved.</b> out\\${job.folder.replace(/\//g, '\\')} <button id="btnShow" style="margin-left:8px;padding:3px 10px;font-size:12px">Show in folder</button>
+        <div class="files">${job.files.map(f => `<span>${f.split('/').pop()} &middot; <a href="/out/${f}?dl=1">Download</a></span>`).join('')}</div>`;
+      $('#btnShow').onclick = () => api('/api/open-folder', { file: job.files[0] });
+    } else sv.style.display = 'none';
+  }
+  const outs = $('#outs'); outs.innerHTML = '';
+  if (!S.outputs.length) outs.innerHTML = '<div class="empty">Rendered videos appear here (saved in the out folder)</div>';
+  for (const o of S.outputs) {
+    const d = document.createElement('div'); d.className = 'out';
+    d.innerHTML = `<span class="f" title="${o.file}">${o.file}</span><span style="color:var(--muted)">${fmtSize(o.size)}</span><a href="/out/${o.file}?dl=1">Download</a><a href="#" class="show">Show</a>`;
+    d.querySelector('.show').onclick = e => { e.preventDefault(); api('/api/open-folder', { file: o.file }); };
+    outs.appendChild(d);
+  }
+  if (running && !polling) polling = setInterval(poll, 1000);
+  if (!running && polling) { clearInterval(polling); polling = null; }
+}
+async function poll() { S = await api('/api/state'); renderJobs(); }
+async function load() {
+  const prevMarks = S && S.project === P ? JSON.stringify(S.marks) : null;
+  S = await api('/api/state'); M = S.mode; renderGrid(); renderJobs(); renderFormats(); renderOptions(); renderModes();
+  $('#varNote').textContent = S.note;
+  $('#hint').innerHTML = S.hint;
+  $('#projTitle').textContent = S.title;
+  const [w, h] = S.size, ml = S.modes.find(x => x.id === M).label;
+  $('#projSub').textContent = `\u00b7 ${ml} \u00b7 ${w}\u00d7${h} \u00b7 ${S.fps} fps`;
+  $('.stage').style.aspectRatio = `${w} / ${h}`;
+  $('#wideNote').style.display = w > 4096 ? '' : 'none'; $('#wideW').textContent = w;
+  document.body.classList.toggle('noreel', M !== 'reel');
+  if (prevMarks !== null && prevMarks !== JSON.stringify(S.marks)) renderTabs();
+  $('#btnEdit').style.display = S.editable ? '' : 'none';
+  L = null;                                  // another stage / mode: its elements are fetched again
+  if (editing) await setEditing(S.editable);
+}
+function renderSwitch() {
+  const sw = $('#switch'); sw.innerHTML = '';
+  for (const p of S.projects) {
+    const b = document.createElement('button'); b.textContent = p.id === 'ibw' ? 'IBW Video' : p.title;
+    b.className = p.id === P ? 'on' : ''; b.onclick = () => switchProject(p.id); sw.appendChild(b);
+  }
+  document.body.classList.toggle('forum', P === 'forum');
+  document.body.classList.toggle('faf', P === 'faf');
+  document.title = `${S.title} · Reel Generator`;
+}
+// Screensaver / Background loop (each stage lists the ones it has)
+function renderModes() {
+  const box = $('#modes'); box.innerHTML = '';
+  for (const m of S.modes) {
+    const b = document.createElement('button'); b.textContent = m.label; b.className = m.id === M ? 'on' : '';
+    b.onclick = () => switchMode(m.id); box.appendChild(b);
+  }
+  $('#modeWhat').textContent = MODE_WHAT[M] || '';
+}
+async function switchMode(id) {
+  if (id === M) return;
+  M = id; try { localStorage.setItem('ibwMode_' + P, id); } catch (e) {}
+  $('#saved').style.display = 'none'; $('#vid').pause();
+  await load(); renderTabs();
+  frame = firstFrame(); $('#scrub').value = frame; refreshStill(0);
+}
+function firstFrame() {
+  if (M !== 'reel') return S.marks.middle ?? S.marks.week ?? S.marks.title ?? S.marks.logo ?? Object.values(S.marks)[0];
+  const t = S.tiers.find(t => t.previewFrame != null);
+  return t ? t.previewFrame : Object.values(S.marks)[0];
+}
+async function switchProject(id) {
+  if (id === P || !PROJECTS.includes(id)) return;
+  P = id; M = savedMode(id); location.hash = id; try { localStorage.setItem('ibwProject', id); } catch (e) {}
+  $('#saved').style.display = 'none'; $('#vid').pause();
+  await load(); renderSwitch(); renderTabs();
+  frame = firstFrame(); $('#scrub').value = frame; refreshStill(0);
+}
+function chosenFormats() {
+  try { const v = JSON.parse(localStorage.getItem('ibwFormats')); if (Array.isArray(v) && v.length) return v; } catch (e) {}
+  return S.defaultFormats;
+}
+function renderFormats() {
+  const box = $('#fmts'); if (box.dataset.done) return; box.dataset.done = 1;
+  const on = chosenFormats();
+  for (const f of S.formats) {
+    const l = document.createElement('label');
+    l.innerHTML = `<input type="checkbox" value="${f.id}" ${on.includes(f.id) ? 'checked' : ''}> ${f.label}`;
+    l.querySelector('input').onchange = () => {
+      const v = [...box.querySelectorAll('input:checked')].map(i => i.value);
+      try { localStorage.setItem('ibwFormats', JSON.stringify(v)); } catch (e) {}
+    };
+    box.appendChild(l);
+  }
+}
+
+async function startRender(preview) {
+  $('#prog').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const formats = [...document.querySelectorAll('#fmts input:checked')].map(i => i.value);
+  if (!preview && !formats.length) return toast('Pick at least one output format.', true);
+  try { await api('/api/render', { preview, formats, mode: M }); await poll(); if (!polling) polling = setInterval(poll, 1000); }
+  catch (e) { toast(e.message, true); }
+}
+$('#btnRender').onclick = () => startRender(false);
+$('#btnQuick').onclick = () => startRender(true);
+$('#btnFolder').onclick = () => api('/api/open-folder', {});
+window.addEventListener('hashchange', () => switchProject(location.hash.slice(1)));
+
+(async () => {
+  await load();
+  renderSwitch();
+  if (!S.ready) toast('Assets for this reel are missing; run the prep step first (see README).', true);
+  renderTabs();
+  if (P !== 'ibw' || M !== 'reel') frame = firstFrame();
+  $('#scrub').value = frame; refreshStill(0);
+})();
+</script>
+</body>
+</html>

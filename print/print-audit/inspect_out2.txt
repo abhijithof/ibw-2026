@@ -1,0 +1,12 @@
+docColor DocumentColorSpace.CMYK
+placed 2
+raster 1
+text 2
+symbols 0
+plugin 0
+mesh 0
+PLACED C:\Users\USER\Downloads\Vintage Mumbai Waterfront Poster_upscayl_4x_high-fidelity-4x.png exists=true w 150.9 h 113.2 L -3.9 T -56.0 hidden=false
+PLACED C:\Users\USER\Downloads\Mumbai Blockchain Week Poster_upscayl_4x_high-fidelity-4x.png exists=true w 152.5 h 114.4 L -2.6 T -51.5 hidden=false
+RASTER '' Final BG@0.75x.png emb=true cs=ImageColorSpace.CMYK w 150.0 h 102.0 L -3.0 T 59.8 layerLocked=false
+TEXT '2026' font Jost-Italic L 73.3 T -67.2 layer Layer 1
+TEXT '2026' font Jost-Italic L 75.9 T 0.7 layer Layer 1

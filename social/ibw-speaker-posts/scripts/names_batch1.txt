@@ -1,0 +1,78 @@
+Raoul Pal|Real Vision
+Raj Gokal|Solana
+Praneeth Srikanti|Ethereal Ventures
+Gavin Wood|Polkadot
+Dan Morehead|Pantera Capital
+Richard Teng|Binance
+Paolo Ardoino|Tether
+Haider Rafique|OKX
+Star Xu|OKX
+Justin Sun|TRON
+Joseph Lubin|Consensys
+Brian Armstrong|Coinbase
+Michael Saylor|Strategy
+Dan Held|bitcoin
+Tyler Winklevoss|Gemini
+Cameron Winklevoss|Gemini
+Jeremy Allaire|Circle
+Kyle Samani|Multicoin Capital
+Arthur Hayes|BitMEX
+Akshat Vaidya|Maelstrom
+Balaji Srinivasan|
+Anatoly Yakovenko|Solana
+Daniel Larimer|EOS
+Stani Kulechov|Aave
+Shayne Coplan|Polymarket
+Charles Hoskinson|Cardano
+John Nahas|Ava Labs
+Yat Siu|Animoca Brands
+Brendan Eich|Brave
+Jutta Steiner|Parity
+Sergey Nazarov|Chainlink
+Juan Benet|Protocol Labs
+Alex Atallah|OpenSea OpenRouter
+Devin Finzer|OpenSea
+Illia Polosukhin|NEAR
+Jae Kwon|Cosmos
+Sandeep Nailwal|Polygon
+Jordi Baylina|Polygon
+Mihailo Bjelic|Polygon
+Alex Gluchowski|zkSync
+Uri Kolodny|StarkWare
+Eli Ben-Sasson|StarkWare
+Jack Lu|Wanchain
+Temujin Louie|Wanchain
+Loi Luu|Kyber Network
+Rune Christensen|MakerDAO Sky
+Robert Leshner|Compound Superstate
+Kain Warwick|Synthetix
+Fernando Martinelli|Balancer
+Kris Marszalek|Crypto.com
+Changpeng Zhao|Binance CZ
+Brad Garlinghouse|Ripple
+James Ferguson|Immutable
+Robbie Ferguson|Immutable
+Alex Connolly|Immutable
+Michael Quoc|Demand.io
+Emilie Choi|Coinbase
+Dan Schulman|
+Erik Voorhees|ShapeShift
+Chris Dixon|a16z
+Evan Cheng|Mysten Labs
+Greg Solano|Yuga Labs
+Muneeb Ali|Stacks
+Jason Lau|OKX
+Haseeb Qureshi|Dragonfly
+Aleksander Larsen|Sky Mavis
+Arjun Bhuptani|Connext
+Pranav Kanade|VanEck
+Alex Blania|Worldcoin
+Joseph Poon|Lightning Network
+Meltem Demirors|
+David Schwartz|Ripple
+Roham Gharegozlou|Dapper Labs
+Neha Narula|MIT
+Eowyn Chen|Trust Wallet
+Ken Kodama|EMURGO
+Mark Rydon|Aethir
+Jody Mettler|BitGo

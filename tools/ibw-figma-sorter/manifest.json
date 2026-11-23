@@ -1,0 +1,8 @@
+{
+  "name": "IBW File Sorter",
+  "id": "ibw-file-sorter-local",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page"
+}

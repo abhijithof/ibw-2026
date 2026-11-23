@@ -1,0 +1,377 @@
+{
+ "name": "Adithya Dinesh",
+ "role": "Ecosystem & Growth",
+ "logo": "C:/Users/USER/ibw-interview-sekar/assets/starkware.png",
+ "wall": "C:/Users/USER/ibw-interview-sekar/gfx/wall_adithya.png",
+ "out": "C:/Users/USER/Downloads/IBW2026_Adithya_Starkware_Interview.mp4",
+ "sources": {
+  "C": "C:/Users/USER/ibw-interview-sekar/src2/2 Nov 2026/IMG_9524.MOV"
+ },
+ "edl": [
+  [
+   "C",
+   84.0,
+   88.0,
+   "Q",
+   1
+  ],
+  [
+   "C",
+   11.4,
+   23.1,
+   "P",
+   0
+  ],
+  [
+   "C",
+   88.2,
+   93.2,
+   "Q",
+   2
+  ],
+  [
+   "C",
+   30.65,
+   43.5,
+   "P",
+   0
+  ],
+  [
+   "C",
+   43.5,
+   56.45,
+   "W",
+   0
+  ],
+  [
+   "C",
+   93.4,
+   97.9,
+   "Q",
+   3
+  ],
+  [
+   "C",
+   63.2,
+   73.15,
+   "P",
+   0
+  ],
+  [
+   "C",
+   73.15,
+   80.0,
+   "W",
+   0
+  ],
+  [
+   "C",
+   2.2,
+   5.4,
+   "Q",
+   4
+  ],
+  [
+   "C",
+   99.42,
+   112.45,
+   "P",
+   0
+  ],
+  [
+   "C",
+   112.45,
+   122.4,
+   "W",
+   0
+  ],
+  [
+   "C",
+   122.4,
+   128.55,
+   "P",
+   0
+  ]
+ ],
+ "namecard": [
+  "C",
+  11.9,
+  17.7
+ ],
+ "captions": [
+  [
+   "C",
+   11.4,
+   12.25,
+   "People.",
+   "a"
+  ],
+  [
+   "C",
+   12.25,
+   15.3,
+   "I've spent most of my time in crypto actually being remote",
+   "a"
+  ],
+  [
+   "C",
+   15.3,
+   17.9,
+   "in my hometown in the southern side of India called Kerala,",
+   "a"
+  ],
+  [
+   "C",
+   17.9,
+   20.1,
+   "so it's very nice to see faces here",
+   "a"
+  ],
+  [
+   "C",
+   20.1,
+   21.85,
+   "and actually talk to the people that I actually work with,",
+   "a"
+  ],
+  [
+   "C",
+   21.85,
+   23.1,
+   "so that's a pleasure.",
+   "a"
+  ],
+  [
+   "C",
+   30.65,
+   33.0,
+   "I feel like I have a very controversial take on this.",
+   "a"
+  ],
+  [
+   "C",
+   33.0,
+   35.95,
+   "I'm very long Indians and I'm very short on India.",
+   "a"
+  ],
+  [
+   "C",
+   35.95,
+   38.1,
+   "I feel like India as a government entity",
+   "a"
+  ],
+  [
+   "C",
+   38.1,
+   40.8,
+   "has not done a lot for the Indian ecosystem as far as I've seen,",
+   "a"
+  ],
+  [
+   "C",
+   40.8,
+   43.5,
+   "but the Indians are incredibly cracked at whatever they're doing.",
+   "a"
+  ],
+  [
+   "C",
+   43.5,
+   47.4,
+   "We've been able to, let's say, capture 17% of the world's crypto population itself,",
+   "a"
+  ],
+  [
+   "C",
+   47.4,
+   50.8,
+   "and a lot of the code, like very intricate, delicate code",
+   "a"
+  ],
+  [
+   "C",
+   50.8,
+   52.65,
+   "has also been written by a lot of Indians as well.",
+   "a"
+  ],
+  [
+   "C",
+   52.65,
+   54.3,
+   "So very bullish on Indians,",
+   "a"
+  ],
+  [
+   "C",
+   54.3,
+   56.45,
+   "but not very bullish on the country itself.",
+   "a"
+  ],
+  [
+   "C",
+   63.2,
+   64.0,
+   "Pick a niche.",
+   "a"
+  ],
+  [
+   "C",
+   64.0,
+   65.95,
+   "There's a lot of things that you can focus on.",
+   "a"
+  ],
+  [
+   "C",
+   65.95,
+   67.75,
+   "Stay away from all the noise,",
+   "a"
+  ],
+  [
+   "C",
+   67.75,
+   69.2,
+   "focus on people",
+   "a"
+  ],
+  [
+   "C",
+   69.2,
+   71.65,
+   "and only talk to people who can provide you value.",
+   "a"
+  ],
+  [
+   "C",
+   71.65,
+   73.15,
+   "Learn up as much as possible.",
+   "a"
+  ],
+  [
+   "C",
+   73.15,
+   76.7,
+   "Don't just be a man of just one trade,",
+   "a"
+  ],
+  [
+   "C",
+   76.7,
+   77.9,
+   "be a jack of all trades.",
+   "a"
+  ],
+  [
+   "C",
+   77.9,
+   80.0,
+   "It's okay even if you're not a master of none.",
+   "a"
+  ],
+  [
+   "C",
+   99.42,
+   102.3,
+   "I am very bullish on India because of the people in it.",
+   "a"
+  ],
+  [
+   "C",
+   102.3,
+   104.7,
+   "I feel like everyone, every single one who is building here",
+   "a"
+  ],
+  [
+   "C",
+   104.7,
+   107.35,
+   "actively in the ecosystem has a lot to contribute.",
+   "a"
+  ],
+  [
+   "C",
+   107.35,
+   109.55,
+   "And we've been contributing actively",
+   "a"
+  ],
+  [
+   "C",
+   109.55,
+   112.45,
+   "towards every single major technological advancement that's been there.",
+   "a"
+  ],
+  [
+   "C",
+   112.45,
+   114.9,
+   "If you take a look at, let's say, quantum computers and ECDSA,",
+   "a"
+  ],
+  [
+   "C",
+   114.9,
+   116.45,
+   "we have a lot of Indians over there.",
+   "a"
+  ],
+  [
+   "C",
+   116.45,
+   118.5,
+   "If you take a look at any single populace,",
+   "a"
+  ],
+  [
+   "C",
+   118.5,
+   120.6,
+   "like you go to the US, you see US markets,",
+   "a"
+  ],
+  [
+   "C",
+   120.6,
+   122.4,
+   "24/7 markets, you see Indians there.",
+   "a"
+  ],
+  [
+   "C",
+   122.4,
+   125.2,
+   "So very long and very bullish on Indians,",
+   "a"
+  ],
+  [
+   "C",
+   125.2,
+   127.0,
+   "and I feel like we will get the support we deserve",
+   "a"
+  ],
+  [
+   "C",
+   127.0,
+   128.55,
+   "in the government very soon as well.",
+   "a"
+  ]
+ ],
+ "logo_h": 40,
+ "zoom": 1.12,
+ "roomtone": {
+  "C": [
+   56.5,
+   57.65
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+var d=app.activeDocument, o=[];
+var g=d.gradients.getByName("JAPAP Gold Metal");
+var t=null; for(var i=0;i<d.textFrames.length;i++) if(d.textFrames[i].contents=="MESSENGER") t=d.textFrames[i];
+var dd=t.duplicate(), ol=dd.createOutline(), b=ol.geometricBounds; ol.remove();
+var gc=new GradientColor(); gc.gradient=g; gc.origin=[(b[0]+b[2])/2, b[1]]; gc.angle=-90; gc.length=b[1]-b[3];
+t.textRange.characterAttributes.fillColor=gc;
+var f=t.textRange.characterAttributes.fillColor; o.push("angle "+f.angle+" len "+f.length+" origin "+f.origin);
+var x=new ExportOptionsPNG24(); x.artBoardClipping=true; x.horizontalScale=x.verticalScale=40;
+d.exportFile(new File("C:/Users/USER/japap-kiosk/work/ai_export3.png"), ExportType.PNG24, x);
+var ff=new File("C:/Users/USER/japap-kiosk/work/probe5.txt"); ff.open("w"); ff.write(o.join("\n")); ff.close();

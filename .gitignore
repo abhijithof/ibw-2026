@@ -1,0 +1,17 @@
+﻿node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+work/
+out/
+dist/
+target/
+.next/
+.env
+.env.*
+*.log
+*.mp4
+*.mov
+*.wav
+*.mp3

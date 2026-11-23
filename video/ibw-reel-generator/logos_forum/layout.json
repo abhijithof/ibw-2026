@@ -1,0 +1,29 @@
+{
+ "elements": {
+  "intro_title": {
+   "dx": -0.0,
+   "dy": -20.9
+  },
+  "partners_cards": {
+   "dx": 2.1,
+   "dy": 64.1
+  },
+  "partners_title": {
+   "dx": 0.0,
+   "dy": 53.4
+  },
+  "out_title": {
+   "dx": -8.5,
+   "dy": 132.4
+  },
+  "credit_2": {
+   "dx": 0.0,
+   "dy": 102.5
+  },
+  "credit_1": {
+   "dx": 2.1,
+   "dy": 89.7
+  }
+ },
+ "text": {}
+}

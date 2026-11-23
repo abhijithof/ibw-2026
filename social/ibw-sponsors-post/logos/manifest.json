@@ -1,0 +1,172 @@
+[
+ {
+  "tier": "platinum",
+  "name": "CoinDCX",
+  "file": "platinum_01_CoinDCX.png",
+  "src": "C:\\Users\\USER\\Downloads\\IBW2026_Sponsors_Partners_Logos\\2_Platinum_Sponsors\\01_CoinDCX.svg",
+  "size": [
+   5969,
+   1199
+  ]
+ },
+ {
+  "tier": "platinum",
+  "name": "CoinSwitch",
+  "file": "platinum_02_CoinSwitch.png",
+  "src": "C:\\Users\\USER\\Downloads\\IBW2026_Sponsors_Partners_Logos\\2_Platinum_Sponsors\\02_CoinSwitch.svg",
+  "size": [
+   7930,
+   1030
+  ]
+ },
+ {
+  "tier": "platinum",
+  "name": "BINGOLD",
+  "file": "platinum_03_BINGOLD.png",
+  "src": "C:\\Users\\USER\\Downloads\\IBW2026_Sponsors_Partners_Logos\\HQ_PNG\\2_Platinum_Sponsors\\03_BINGOLD.png",
+  "size": [
+   3996,
+   1128
+  ]
+ },
+ {
+  "tier": "gold",
+  "name": "Blockmaze",
+  "file": "gold_01_Blockmaze.png",
+  "src": "C:\\Users\\USER\\Downloads\\IBW2026_Sponsors_Partners_Logos\\HQ_PNG\\3_Gold_Sponsors\\01_Blockmaze.png",
+  "size": [
+   2374,
+   327
+  ]
+ },
+ {
+  "tier": "gold",
+  "name": "Mudrex",
+  "file": "gold_02_Mudrex.png",
+  "src": "C:\\Users\\USER\\Downloads\\IBW2026_Sponsors_Partners_Logos\\HQ_PNG\\3_Gold_Sponsors\\02_Mudrex.png",
+  "size": [
+   3999,
+   1067
+  ]
+ },
+ {
+  "tier": "silver",
+  "name": "Tangem",
+  "file": "silver_01_Tangem.png",
+  "src": "C:\\Users\\USER\\Downloads\\IBW2026_Sponsors_Partners_Logos\\4_Silver_Sponsors\\01_Tangem.svg",
+  "size": [
+   5184,
+   1102
+  ]
+ },
+ {
+  "tier": "silver",
+  "name": "Pi42",
+  "file": "silver_02_Pi42.png",
+  "src": "C:\\Users\\USER\\Downloads\\IBW2026_Sponsors_Partners_Logos\\4_Silver_Sponsors\\02_Pi42.svg",
+  "size": [
+   3385,
+   1187
+  ]
+ },
+ {
+  "tier": "silver",
+  "name": "Bybit",
+  "file": "silver_03_Bybit.png",
+  "src": "C:\\Users\\USER\\Downloads\\IBW2026_Sponsors_Partners_Logos\\4_Silver_Sponsors\\03_Bybit.svg",
+  "size": [
+   3600,
+   1200
+  ]
+ },
+ {
+  "tier": "silver",
+  "name": "Verem",
+  "file": "silver_04_Verem.png",
+  "src": "C:\\Users\\USER\\Downloads\\IBW2026_Sponsors_Partners_Logos\\4_Silver_Sponsors\\05_Verem.png",
+  "size": [
+   900,
+   249
+  ]
+ },
+ {
+  "tier": "silver",
+  "name": "Liminal",
+  "file": "silver_05_Liminal.png",
+  "src": "C:\\Users\\USER\\Downloads\\IBW2026_Sponsors_Partners_Logos\\HQ_SVG\\4_Silver_Sponsors\\04_Liminal.svg",
+  "size": [
+   6534,
+   1189
+  ]
+ },
+ {
+  "tier": "bronze",
+  "name": "rns.id",
+  "file": "bronze_01_rns.id.png",
+  "src": "C:\\Users\\USER\\Downloads\\IBW2026_Sponsors_Partners_Logos\\5_Bronze_Sponsors\\01_rns.id.svg",
+  "size": [
+   5262,
+   1200
+  ]
+ },
+ {
+  "tier": "bronze",
+  "name": "WazirX",
+  "file": "bronze_02_WazirX.png",
+  "src": "C:\\Users\\USER\\Downloads\\IBW2026_Sponsors_Partners_Logos\\HQ_SVG\\5_Bronze_Sponsors\\02_WazirX.svg",
+  "size": [
+   5307,
+   1154
+  ]
+ },
+ {
+  "tier": "bronze",
+  "name": "Limocoin",
+  "file": "bronze_03_Limocoin.png",
+  "src": "C:\\Users\\USER\\Downloads\\IBW2026_Sponsors_Partners_Logos\\HQ_PNG\\5_Bronze_Sponsors\\03_Limocoin.png",
+  "size": [
+   3964,
+   3973
+  ]
+ },
+ {
+  "tier": "bronze",
+  "name": "Cosmic",
+  "file": "bronze_04_Cosmic.png",
+  "src": "C:\\Users\\USER\\Downloads\\IBW2026_Sponsors_Partners_Logos\\HQ_PNG\\5_Bronze_Sponsors\\04_Cosmic.png",
+  "size": [
+   1763,
+   454
+  ]
+ },
+ {
+  "tier": "bronze",
+  "name": "Mochatrade",
+  "file": "bronze_05_Mochatrade.png",
+  "src": "C:\\Users\\USER\\Downloads\\IBW2026_Sponsors_Partners_Logos\\5_Bronze_Sponsors\\05_Mochatrade.svg",
+  "size": [
+   8602,
+   1200
+  ]
+ },
+ {
+  "tier": "bronze",
+  "name": "Fuel",
+  "file": "bronze_06_Fuel.png",
+  "src": "C:\\Users\\USER\\Downloads\\IBW2026_Sponsors_Partners_Logos\\5_Bronze_Sponsors\\06_Fuel.svg",
+  "size": [
+   5218,
+   1200
+  ]
+ },
+ {
+  "tier": "bronze",
+  "name": "BORN.LIVE",
+  "file": "bronze_07_BORN.LIVE.png",
+  "src": "C:\\Users\\USER\\Downloads\\IBW2026_Sponsors_Partners_Logos\\5_Bronze_Sponsors\\07_BORN.LIVE.png",
+  "size": [
+   1152,
+   160
+  ]
+ }
+]

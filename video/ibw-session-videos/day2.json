@@ -1,0 +1,142 @@
+{
+ "day": 2,
+ "walls": "C:/Users/USER/Downloads/IBW2026_PIP_Day2/Infinity Stage",
+ "walls_faf": "C:/Users/USER/Downloads/IBW2026_PIP_Day2/FAF (Future Asset Forum)",
+ "out": "E:/IBW 2026 CONFERENCE/YouTube Session Videos/Day 2 - Infinity Stage",
+ "sessions": [
+  {
+   "seq": 2,
+   "title": "Invisible Stack: Fast, Private and Connected On-Chain Finance",
+   "rec": "A",
+   "in": 433.6,
+   "out": 2409.3,
+   "wall": "C:/Users/USER/ibw-session-videos/walls_custom/D2-02.png",
+   "drop": [
+    "24c3f4d87c"
+   ],
+   "add": []
+  },
+  {
+   "seq": 4,
+   "title": "Gift City Opportunities",
+   "rec": "A",
+   "in": 2483.6,
+   "out": 3462.9
+  },
+  {
+   "seq": 3,
+   "title": "India at the Edge: Technology, Power and the Future",
+   "rec": "A",
+   "in": 3558.4,
+   "out": 4790.8
+  },
+  {
+   "seq": 5,
+   "title": "Your Money, Your Custody: Hardware, Institutions and Wallets",
+   "rec": "A",
+   "in": 4863.8,
+   "out": 6696.3,
+   "wall": "C:/Users/USER/ibw-session-videos/walls_custom/D2-05.png",
+   "drop": [
+    "4dfc5f3781"
+   ],
+   "add": [
+    "56084b4920"
+   ]
+  },
+  {
+   "seq": 6,
+   "title": "Futures, Perps and the Indian Trader: Crypto Derivatives",
+   "rec": "A",
+   "in": 6820.5,
+   "out": 8574.3
+  },
+  {
+   "seq": 7,
+   "title": "The Future of Crypto Exchanges: Mainstream Financial Infrastructure",
+   "rec": "A",
+   "in": 8691.0,
+   "out": 9589.9
+  },
+  {
+   "seq": 8,
+   "title": "Growing Under the Rulebook: Winning Users in India’s Compliance Era",
+   "rec": "A",
+   "in": 9696.3,
+   "out": 11536.1
+  },
+  {
+   "seq": 10,
+   "title": "“THE VAULTS”: Bridging Technology and Commerce",
+   "rec": "B",
+   "in": 72.7,
+   "out": 670.5
+  },
+  {
+   "seq": 12,
+   "title": "What Becomes Valuable When Intelligence Becomes Abundant",
+   "rec": "B",
+   "in": 1771.0,
+   "out": 2891.7,
+   "theme": "faf",
+   "walls": "walls_faf"
+  },
+  {
+   "seq": 13,
+   "title": "When Agents Can Pay: The Rails for AI-Powered Utility",
+   "rec": "B",
+   "in": 3019.5,
+   "out": 5512.4,
+   "theme": "faf",
+   "walls": "walls_faf"
+  },
+  {
+   "seq": 14,
+   "title": "The Great Reallocation: From Utility to Culture",
+   "rec": "B",
+   "in": 5608.7,
+   "out": 7734.5,
+   "theme": "faf",
+   "walls": "walls_faf"
+  },
+  {
+   "seq": 15,
+   "title": "What AI Cannot Replicate: The Scarcity of Physical Experiences",
+   "rec": "B",
+   "in": 7833.0,
+   "out": 9377.1,
+   "theme": "faf",
+   "walls": "walls_faf",
+   "wall": "C:/Users/USER/ibw-session-videos/walls_custom/D2-15.png",
+   "drop": [
+    "6ef6aa1e10"
+   ],
+   "add": [],
+   "extra_people": [
+    {
+     "name": "Manish Vashisht",
+     "designation": "Co-founder",
+     "company": "Paradise Cinemas"
+    }
+   ]
+  },
+  {
+   "seq": 16,
+   "title": "IBW Closing by Hashed Emergent Team",
+   "rec": "B",
+   "in": 9550.3,
+   "out": 9665.0,
+   "intro_mov": "gfx/closing_logo_intro.mov",
+   "intro_len": 13.0,
+   "intro_audio": "audio/logo_intro.wav",
+   "note": "rendered by hand: make_session --intro-mov + finish_av --intro audio/logo_intro.wav",
+   "extra_people": [
+    {
+     "name": "Karthik Selvaraj",
+     "designation": "Head of Events & Operations",
+     "company": "Hashed Emergent"
+    }
+   ]
+  }
+ ]
+}

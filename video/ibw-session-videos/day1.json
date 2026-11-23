@@ -1,0 +1,98 @@
+{
+ "day": 1,
+ "walls": "C:/Users/USER/Downloads/IBW2026_PIP_Day1/Infinity Stage",
+ "out": "E:/IBW 2026 CONFERENCE/YouTube Session Videos/Day 1 - Infinity Stage",
+ "sessions": [
+  {
+   "seq": 2,
+   "title": "Welcome to IBW 2026",
+   "rec": "A",
+   "in": 153.6,
+   "out": 693.3
+  },
+  {
+   "seq": 3,
+   "title": "How India Wins Really Big in the New Economy",
+   "rec": "A",
+   "in": 726.7,
+   "out": 1650.8
+  },
+  {
+   "seq": 4,
+   "title": "India Landscape Report Launch 2026",
+   "rec": "A",
+   "in": 1746.0,
+   "out": 2802.7
+  },
+  {
+   "seq": 5,
+   "title": "TradFi-DeFi Convergence & the Financial Super App Evolution",
+   "rec": "A",
+   "in": 2866.2,
+   "out": 4374.3
+  },
+  {
+   "seq": 6,
+   "title": "Collateral Is the New Bridge: RWAs Merge TradFi and DeFi",
+   "rec": "A",
+   "in": 4494.0,
+   "out": 6965.7
+  },
+  {
+   "seq": 7,
+   "title": "India's Balance Sheet On-Chain: Gold, Land and Bonds",
+   "rec": "A",
+   "in": 7073.4,
+   "out": 8493.5
+  },
+  {
+   "seq": 9,
+   "title": "No Star, No Fee, No Media Plan: The Hanuman Ansh Story",
+   "rec": "B",
+   "in": 74.7,
+   "out": 1473.2
+  },
+  {
+   "seq": 10,
+   "title": "The Next 100 Million Will Never Search for 'Crypto'",
+   "rec": "B",
+   "in": 1538.4,
+   "out": 2726.2
+  },
+  {
+   "seq": 11,
+   "title": "The Stablecoin Stack: Emerging-Market Rails, What Is Missing",
+   "rec": "B",
+   "in": 2866.2,
+   "out": 4299.9
+  },
+  {
+   "seq": 12,
+   "title": "Future of Ownership & the Rise of Third Markets",
+   "rec": "B",
+   "in": 4636.6,
+   "out": 6104.3
+  },
+  {
+   "seq": 14,
+   "title": "A Tale of Two Strategies: Why Liquid and Venture Diverge",
+   "rec": "B",
+   "in": 6198.6,
+   "out": 7823.6
+  },
+  {
+   "seq": 15,
+   "title": "What Happens When AI Can Build a Protocol?",
+   "rec": "B",
+   "in": 7870.6,
+   "out": 10322.5
+  },
+  {
+   "seq": 16,
+   "title": "Devcon in India: What It Means for Indian Builders",
+   "rec": "B",
+   "in": 10402.7,
+   "out": 11324.3
+  }
+ ]
+}

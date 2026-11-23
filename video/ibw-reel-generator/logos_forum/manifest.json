@@ -1,0 +1,48 @@
+{
+ "tiers": {
+  "title": [],
+  "platinum": [],
+  "gold": [
+   {
+    "id": "d91a94ba8e",
+    "name": "Blockmaze",
+    "file": "files/d91a94ba8e.png",
+    "w": 2374,
+    "h": 327,
+    "scale": 1.0,
+    "mode": "white"
+   },
+   {
+    "id": "4ce4f05481",
+    "name": "CoinSwitch",
+    "file": "files/4ce4f05481.png",
+    "w": 2394,
+    "h": 312,
+    "scale": 1.0,
+    "mode": "white"
+   },
+   {
+    "id": "ed7ed42ab8",
+    "name": "Mudrex",
+    "file": "files/ed7ed42ab8.png",
+    "w": 1738,
+    "h": 464,
+    "scale": 1.0,
+    "mode": "white",
+    "file_white": "files/ed7ed42ab8_white.png"
+   },
+   {
+    "id": "15607114a1",
+    "name": "Liminal",
+    "file": "files/15607114a1.png",
+    "w": 2389,
+    "h": 435,
+    "scale": 1.0,
+    "mode": "white"
+   }
+  ],
+  "silver": [],
+  "bronze": []
+ },
+ "pattern": true
+}

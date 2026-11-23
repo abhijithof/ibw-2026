@@ -1,0 +1,943 @@
+[
+ {
+  "slug": "vitalik-buterin",
+  "name": "Vitalik Buterin",
+  "designation": "Co-Founder",
+  "org": "Ethereum"
+ },
+ {
+  "slug": "raoul-pal",
+  "name": "Raoul Pal",
+  "designation": "Co-Founder & CEO",
+  "org": "Real Vision"
+ },
+ {
+  "slug": "raj-gokal",
+  "name": "Raj Gokal",
+  "designation": "Co-Founder",
+  "org": "Solana"
+ },
+ {
+  "slug": "praneeth-srikanti",
+  "name": "Praneeth Srikanti",
+  "designation": "Investment Partner",
+  "org": "Ethereal Ventures",
+  "photo": {
+   "zoom": 0.82
+  }
+ },
+ {
+  "slug": "gavin-wood",
+  "name": "Gavin Wood",
+  "designation": "Founder",
+  "org": "Polkadot"
+ },
+ {
+  "slug": "dan-morehead",
+  "name": "Dan Morehead",
+  "designation": "Founder & Managing Partner",
+  "org": "Pantera Capital"
+ },
+ {
+  "slug": "richard-teng",
+  "name": "Richard Teng",
+  "designation": "Co-CEO",
+  "org": "Binance"
+ },
+ {
+  "slug": "paolo-ardoino",
+  "name": "Paolo Ardoino",
+  "designation": "CEO",
+  "org": "Tether"
+ },
+ {
+  "slug": "haider-rafique",
+  "name": "Haider Rafique",
+  "designation": "Global Managing Partner & CMO",
+  "org": "OKX"
+ },
+ {
+  "slug": "star-xu",
+  "name": "Star Xu",
+  "designation": "Founder & CEO",
+  "org": "OKX"
+ },
+ {
+  "slug": "justin-sun",
+  "name": "Justin Sun",
+  "designation": "Founder",
+  "org": "TRON"
+ },
+ {
+  "slug": "joseph-lubin",
+  "name": "Joseph Lubin",
+  "designation": "Founder & CEO",
+  "org": "Consensys"
+ },
+ {
+  "slug": "brian-armstrong",
+  "name": "Brian Armstrong",
+  "designation": "Co-Founder & CEO",
+  "org": "Coinbase"
+ },
+ {
+  "slug": "michael-saylor",
+  "name": "Michael Saylor",
+  "designation": "Co-Founder & Executive Chairman",
+  "org": "Strategy"
+ },
+ {
+  "slug": "dan-held",
+  "name": "Dan Held",
+  "designation": "General Partner",
+  "org": "Asymmetric"
+ },
+ {
+  "slug": "tyler-winklevoss",
+  "name": "Tyler Winklevoss",
+  "designation": "Co-Founder & CEO",
+  "org": "Gemini"
+ },
+ {
+  "slug": "cameron-winklevoss",
+  "name": "Cameron Winklevoss",
+  "designation": "Co-Founder & President",
+  "org": "Gemini"
+ },
+ {
+  "slug": "jeremy-allaire",
+  "name": "Jeremy Allaire",
+  "designation": "Co-Founder & CEO",
+  "org": "Circle"
+ },
+ {
+  "slug": "kyle-samani",
+  "name": "Kyle Samani",
+  "designation": "Co-Founder",
+  "org": "Multicoin Capital"
+ },
+ {
+  "slug": "arthur-hayes",
+  "name": "Arthur Hayes",
+  "designation": "Co-Founder, BitMEX & CIO",
+  "org": "Maelstrom"
+ },
+ {
+  "slug": "akshat-vaidya",
+  "name": "Akshat Vaidya",
+  "designation": "Co-Founder & Managing Partner",
+  "org": "Maelstrom",
+  "photo": {
+   "zoom": 0.82
+  }
+ },
+ {
+  "slug": "balaji-srinivasan",
+  "name": "Balaji Srinivasan",
+  "designation": "Founder",
+  "org": "The Network State"
+ },
+ {
+  "slug": "anatoly-yakovenko",
+  "name": "Anatoly Yakovenko",
+  "designation": "Co-Founder",
+  "org": "Solana"
+ },
+ {
+  "slug": "daniel-larimer",
+  "name": "Daniel Larimer",
+  "designation": "Co-Founder",
+  "org": "Block.one"
+ },
+ {
+  "slug": "stani-kulechov",
+  "name": "Stani Kulechov",
+  "designation": "Founder & CEO",
+  "org": "Aave"
+ },
+ {
+  "slug": "shayne-coplan",
+  "name": "Shayne Coplan",
+  "designation": "Founder & CEO",
+  "org": "Polymarket"
+ },
+ {
+  "slug": "charles-hoskinson",
+  "name": "Charles Hoskinson",
+  "designation": "Founder",
+  "org": "Cardano"
+ },
+ {
+  "slug": "john-nahas",
+  "name": "John Nahas",
+  "designation": "Chief Business Officer",
+  "org": "Ava Labs"
+ },
+ {
+  "slug": "yat-siu",
+  "name": "Yat Siu",
+  "designation": "Co-Founder & Executive Chairman",
+  "org": "Animoca Brands"
+ },
+ {
+  "slug": "brendan-eich",
+  "name": "Brendan Eich",
+  "designation": "Co-Founder & CEO",
+  "org": "Brave"
+ },
+ {
+  "slug": "jutta-steiner",
+  "name": "Jutta Steiner",
+  "designation": "Co-Founder",
+  "org": "Parity Technologies"
+ },
+ {
+  "slug": "sergey-nazarov",
+  "name": "Sergey Nazarov",
+  "designation": "Co-Founder",
+  "org": "Chainlink"
+ },
+ {
+  "slug": "juan-benet",
+  "name": "Juan Benet",
+  "designation": "Founder & CEO",
+  "org": "Protocol Labs"
+ },
+ {
+  "slug": "alex-atallah",
+  "name": "Alex Atallah",
+  "designation": "Co-Founder, OpenSea & CEO",
+  "org": "OpenRouter"
+ },
+ {
+  "slug": "devin-finzer",
+  "name": "Devin Finzer",
+  "designation": "Co-Founder & CEO",
+  "org": "OpenSea"
+ },
+ {
+  "slug": "illia-polosukhin",
+  "name": "Illia Polosukhin",
+  "designation": "Co-Founder",
+  "org": "NEAR Protocol"
+ },
+ {
+  "slug": "jae-kwon",
+  "name": "Jae Kwon",
+  "designation": "Co-Founder",
+  "org": "Cosmos"
+ },
+ {
+  "slug": "sandeep-nailwal",
+  "name": "Sandeep Nailwal",
+  "designation": "Co-Founder & CEO",
+  "org": "Polygon Foundation"
+ },
+ {
+  "slug": "jordi-baylina",
+  "name": "Jordi Baylina",
+  "designation": "Co-Founder, Polygon & Founder",
+  "org": "ZisK"
+ },
+ {
+  "slug": "mihailo-bjelic",
+  "name": "Mihailo Bjelic",
+  "designation": "Co-Founder",
+  "org": "Polygon"
+ },
+ {
+  "slug": "alex-gluchowski",
+  "name": "Alex Gluchowski",
+  "designation": "Co-Founder & CEO",
+  "org": "Matter Labs (ZKsync)"
+ },
+ {
+  "slug": "uri-kolodny",
+  "name": "Uri Kolodny",
+  "designation": "Co-Founder",
+  "org": "StarkWare"
+ },
+ {
+  "slug": "eli-ben-sasson",
+  "name": "Eli Ben-Sasson",
+  "designation": "Co-Founder & CEO",
+  "org": "StarkWare"
+ },
+ {
+  "slug": "jack-lu",
+  "name": "Jack Lu",
+  "designation": "Founder",
+  "org": "Wanchain"
+ },
+ {
+  "slug": "temujin-louie",
+  "name": "Temujin Louie",
+  "designation": "CEO",
+  "org": "Wanchain"
+ },
+ {
+  "slug": "loi-luu",
+  "name": "Loi Luu",
+  "designation": "Co-Founder",
+  "org": "Kyber Network"
+ },
+ {
+  "slug": "rune-christensen",
+  "name": "Rune Christensen",
+  "designation": "Co-Founder",
+  "org": "Sky (formerly MakerDAO)"
+ },
+ {
+  "slug": "robert-leshner",
+  "name": "Robert Leshner",
+  "designation": "Founder, Compound & CEO",
+  "org": "Superstate"
+ },
+ {
+  "slug": "kain-warwick",
+  "name": "Kain Warwick",
+  "designation": "Founder",
+  "org": "Synthetix"
+ },
+ {
+  "slug": "fernando-martinelli",
+  "name": "Fernando Martinelli",
+  "designation": "Co-Founder",
+  "org": "Balancer"
+ },
+ {
+  "slug": "kris-marszalek",
+  "name": "Kris Marszalek",
+  "designation": "Co-Founder & CEO",
+  "org": "Crypto.com"
+ },
+ {
+  "slug": "changpeng-zhao",
+  "name": "Changpeng Zhao",
+  "designation": "Co-Founder",
+  "org": "Binance"
+ },
+ {
+  "slug": "brad-garlinghouse",
+  "name": "Brad Garlinghouse",
+  "designation": "CEO",
+  "org": "Ripple"
+ },
+ {
+  "slug": "james-ferguson",
+  "name": "James Ferguson",
+  "designation": "Co-Founder & CEO",
+  "org": "Immutable"
+ },
+ {
+  "slug": "robbie-ferguson",
+  "name": "Robbie Ferguson",
+  "designation": "Co-Founder & President",
+  "org": "Immutable"
+ },
+ {
+  "slug": "alex-connolly",
+  "name": "Alex Connolly",
+  "designation": "Co-Founder & CTO",
+  "org": "Immutable"
+ },
+ {
+  "slug": "michael-quoc",
+  "name": "Michael Quoc",
+  "designation": "Founder & CEO",
+  "org": "Demand.io"
+ },
+ {
+  "slug": "emilie-choi",
+  "name": "Emilie Choi",
+  "designation": "President & COO",
+  "org": "Coinbase"
+ },
+ {
+  "slug": "dan-schulman",
+  "name": "Dan Schulman",
+  "designation": "CEO",
+  "org": "Verizon"
+ },
+ {
+  "slug": "erik-voorhees",
+  "name": "Erik Voorhees",
+  "designation": "Founder",
+  "org": "ShapeShift"
+ },
+ {
+  "slug": "chris-dixon",
+  "name": "Chris Dixon",
+  "designation": "Founder & Managing Partner",
+  "org": "a16z crypto"
+ },
+ {
+  "slug": "evan-cheng",
+  "name": "Evan Cheng",
+  "designation": "Co-Founder & CEO",
+  "org": "Mysten Labs"
+ },
+ {
+  "slug": "greg-solano",
+  "name": "Greg Solano",
+  "designation": "Co-Founder & Chairman",
+  "org": "Yuga Labs"
+ },
+ {
+  "slug": "muneeb-ali",
+  "name": "Muneeb Ali",
+  "designation": "Co-Founder",
+  "org": "Stacks"
+ },
+ {
+  "slug": "jody-mettler",
+  "name": "Jody Mettler",
+  "designation": "President",
+  "org": "BitGo Trust Company"
+ },
+ {
+  "slug": "jason-lau",
+  "name": "Jason Lau",
+  "designation": "Chief Innovation Officer",
+  "org": "OKX"
+ },
+ {
+  "slug": "haseeb-qureshi",
+  "name": "Haseeb Qureshi",
+  "designation": "Managing Partner",
+  "org": "Dragonfly"
+ },
+ {
+  "slug": "aleksander-larsen",
+  "name": "Aleksander Larsen",
+  "designation": "Co-Founder",
+  "org": "Sky Mavis"
+ },
+ {
+  "slug": "arjun-bhuptani",
+  "name": "Arjun Bhuptani",
+  "designation": "Co-Founder",
+  "org": "Everclear (formerly Connext)"
+ },
+ {
+  "slug": "pranav-kanade",
+  "name": "Pranav Kanade",
+  "designation": "Portfolio Manager",
+  "org": "VanEck"
+ },
+ {
+  "slug": "alex-blania",
+  "name": "Alex Blania",
+  "designation": "Co-Founder & CEO",
+  "org": "Tools for Humanity"
+ },
+ {
+  "slug": "meltem-demirors",
+  "name": "Meltem Demirors",
+  "designation": "Founder & General Partner",
+  "org": "Crucible Capital"
+ },
+ {
+  "slug": "david-schwartz",
+  "name": "David Schwartz",
+  "designation": "CTO Emeritus",
+  "org": "Ripple"
+ },
+ {
+  "slug": "roham-gharegozlou",
+  "name": "Roham Gharegozlou",
+  "designation": "Co-Founder & CEO",
+  "org": "Dapper Labs"
+ },
+ {
+  "slug": "neha-narula",
+  "name": "Neha Narula",
+  "designation": "Director, Digital Currency Initiative",
+  "org": "MIT"
+ },
+ {
+  "slug": "eowyn-chen",
+  "name": "Eowyn Chen",
+  "designation": "Interim CMO",
+  "org": "Binance"
+ },
+ {
+  "slug": "ken-kodama",
+  "name": "Ken Kodama",
+  "designation": "CEO",
+  "org": "EMURGO"
+ },
+ {
+  "slug": "mark-rydon",
+  "name": "Mark Rydon",
+  "designation": "Co-Founder & CSO",
+  "org": "Aethir"
+ },
+ {
+  "slug": "debangana-ghosh",
+  "name": "Debangana Ghosh",
+  "designation": "Principal Correspondent",
+  "org": "Moneycontrol"
+ },
+ {
+  "slug": "amit-mehra",
+  "name": "Amit Mehra",
+  "designation": "Partner",
+  "org": "Borderless Capital",
+  "photo": {
+   "zoom": 1.15
+  }
+ },
+ {
+  "slug": "vipul-agrawal",
+  "name": "Vipul Agrawal",
+  "designation": "Founder & CEO",
+  "org": "Ryllo"
+ },
+ {
+  "slug": "shravya-aggarwal",
+  "name": "Shravya Aggarwal",
+  "designation": "Investor",
+  "org": "Norwest"
+ },
+ {
+  "slug": "rajesh-dhuddu",
+  "name": "Rajesh Dhuddu",
+  "designation": "Partner & Emerging Tech Leader",
+  "org": "PwC India",
+  "style": "iif",
+  "desig_lines": [
+   "Partner & Emerging Tech Leader",
+   "PwC India"
+  ]
+ },
+ {
+  "slug": "ashutosh-dubey",
+  "name": "Ashutosh Dubey",
+  "designation": "Head of Innovation & Special Projects",
+  "org": "Jio Financial Services",
+  "style": "iif",
+  "desig_lines": [
+   "Head of Innovation &",
+   "Special Projects",
+   "Jio Financial Services"
+  ]
+ },
+ {
+  "slug": "vimal-sagar-tiwari",
+  "name": "Vimal Sagar Tiwari",
+  "designation": "Co-Founder",
+  "org": "CoinSwitch",
+  "style": "iif"
+ },
+ {
+  "slug": "ashima-batra",
+  "name": "Ashima Batra",
+  "designation": "Additional Director",
+  "org": "FIU-IND",
+  "style": "iif_esutra"
+ },
+ {
+  "slug": "amit-malviya",
+  "name": "Amit Malviya",
+  "designation": "Sah Prabhari",
+  "org": "BJP Maharashtra",
+  "style": "iif_esutra"
+ },
+ {
+  "slug": "tuhin-sinha",
+  "name": "Tuhin Sinha",
+  "designation": "National Spokesperson",
+  "org": "BJP",
+  "style": "iif_esutra"
+ },
+ {
+  "slug": "maninder-cheema",
+  "name": "Maninder Cheema",
+  "designation": "Executive Director",
+  "org": "SEBI",
+  "style": "iif_esutra",
+  "photo": {
+   "zoom": 0.93,
+   "dy": 6
+  }
+ },
+ {
+  "slug": "amarjeet-singh",
+  "name": "Amarjeet Singh",
+  "designation": "Former Whole Time Member",
+  "org": "SEBI",
+  "style": "iif_esutra",
+  "photo": {
+   "zoom": 0.84,
+   "dy": 24
+  }
+ },
+ {
+  "slug": "mahek-kewlani",
+  "name": "Mahek Kewlani",
+  "designation": "Regional Director, MENA",
+  "org": "BIGOD"
+ },
+ {
+  "slug": "satish-mishra",
+  "name": "Satish Mishra",
+  "designation": "CTO",
+  "org": "Pi42"
+ },
+ {
+  "slug": "manish-tewari",
+  "name": "Manish Tewari",
+  "designation": "CEO",
+  "org": "Spydra"
+ },
+ {
+  "slug": "manhar-garegrat",
+  "name": "Manhar Garegrat",
+  "designation": "SVP – Country Head India",
+  "org": "Liminal Custody",
+  "desig_lines": [
+   "SVP – Country Head India",
+   "Liminal Custody"
+  ]
+ },
+ {
+  "slug": "alvin-kan",
+  "name": "Alvin Kan",
+  "designation": "COO",
+  "org": "Bitget Wallet"
+ },
+ {
+  "slug": "adithya-dinesh",
+  "name": "Adithya Dinesh",
+  "designation": "Ecosystem",
+  "org": "Starkware"
+ },
+ {
+  "slug": "vishal-chaturvedi",
+  "name": "Dr. Vishal Chaturvedi",
+  "designation": "Writer-Director",
+  "org": "Hanuman Ansh",
+  "name_lines": [
+   "DR. VISHAL",
+   "CHATURVEDI"
+  ],
+  "photo": {
+   "zoom": 0.9,
+   "dx": 115
+  }
+ },
+ {
+  "slug": "prateek-gupta",
+  "name": "Prateek Gupta",
+  "designation": "Head of Business",
+  "org": "Mudrex"
+ },
+ {
+  "slug": "akkshay-rathie",
+  "name": "Akkshay Rathie",
+  "designation": "Director",
+  "org": "Ashirwad Theatres"
+ },
+ {
+  "slug": "nikhil-agarwal",
+  "name": "Nikhil Agarwal",
+  "designation": "Sr Assistant Editor",
+  "org": "The Economic Times Digital"
+ },
+ {
+  "slug": "zac-williamson",
+  "name": "Zac Williamson",
+  "designation": "Co-Founder & CEO",
+  "org": "Aztec Foundation",
+  "photo": {
+   "zoom": 0.92,
+   "dx": 95
+  }
+ },
+ {
+  "slug": "sudhakar-pradhan",
+  "name": "Sudhakar Pradhan",
+  "designation": "Head of Growth",
+  "org": "Pi42"
+ },
+ {
+  "slug": "zoina-shaikh",
+  "name": "Zoina Shaikh",
+  "designation": "Founder",
+  "org": "HODL PR"
+ },
+ {
+  "slug": "francesco-andreoli",
+  "name": "Francesco Andreoli",
+  "designation": "Director of Developer Relations",
+  "org": "MetaMask",
+  "desig_lines": [
+   "Director of Developer Relations",
+   "MetaMask"
+  ]
+ },
+ {
+  "slug": "sitashwa-srivastava",
+  "name": "Sitashwa Srivastava",
+  "designation": "Founder & CEO",
+  "org": "Borderless"
+ },
+ {
+  "slug": "varun-chugh",
+  "name": "Varun Chugh",
+  "designation": "External Financial Advisor",
+  "org": "BIGOD"
+ },
+ {
+  "slug": "tanvi-ratna",
+  "name": "Tanvi Ratna",
+  "designation": "Founder",
+  "org": "Policy 4.0",
+  "style": "iif_forum"
+ },
+ {
+  "slug": "srinivas-sarkar",
+  "name": "Srinivas Sarkar",
+  "designation": "Co-Founder & CEO",
+  "org": "Coupl",
+  "style": "iif_forum"
+ },
+ {
+  "slug": "akshaya-parthasarathy",
+  "name": "Akshaya Parthasarathy",
+  "designation": "Counsel",
+  "org": "Trilegal",
+  "style": "iif_forum"
+ },
+ {
+  "slug": "chandan-goswami",
+  "name": "Chandan Goswami",
+  "designation": "Partner",
+  "org": "AT & Partners",
+  "style": "iif_forum"
+ },
+ {
+  "slug": "sudeep-choudhari",
+  "name": "Sudeep Choudhari",
+  "designation": "Founder",
+  "org": "Nodalera",
+  "style": "iif_forum"
+ },
+ {
+  "slug": "raj-snehil-juneja",
+  "name": "Raj Snehil Juneja",
+  "designation": "MD & GM",
+  "org": "Payward India",
+  "style": "iif_forum",
+  "name_lines": [
+   "RAJ SNEHIL",
+   "JUNEJA"
+  ],
+  "photo": {
+   "zoom": 0.95,
+   "dx": 90
+  }
+ },
+ {
+  "slug": "shaan-zaveri",
+  "name": "Shaan Zaveri",
+  "designation": "Designated Partner",
+  "org": "Terazo",
+  "style": "iif_forum",
+  "photo": {
+   "zoom": 0.95,
+   "dx": 90
+  }
+ },
+ {
+  "slug": "ramesh-krishnamoorthy",
+  "name": "Ramesh Krishnamoorthy",
+  "designation": "Chief – Risk Management",
+  "org": "NPCI",
+  "style": "iif_forum"
+ },
+ {
+  "slug": "rishi-nathany",
+  "name": "Rishi Nathany",
+  "designation": "MD & CEO",
+  "org": "MCX Clearing Corporation",
+  "style": "iif_forum"
+ },
+ {
+  "slug": "pramod-mishra",
+  "name": "Pramod Mishra",
+  "designation": "Director, Decentralised Trust Lead",
+  "org": "PwC",
+  "style": "iif_forum",
+  "desig_lines": [
+   "Director, Decentralised Trust Lead",
+   "PwC"
+  ]
+ },
+ {
+  "slug": "ankur-singh",
+  "name": "Ankur Singh",
+  "designation": "Assistant General Manager",
+  "org": "Reserve Bank of India",
+  "style": "iif_forum"
+ },
+ {
+  "slug": "rohit-jain",
+  "name": "Rohit Jain",
+  "designation": "Chief Strategy & Investment Officer",
+  "org": "CoinDCX",
+  "desig_lines": [
+   "Chief Strategy & Investment Officer",
+   "CoinDCX"
+  ]
+ },
+ {
+  "slug": "darshika-singh",
+  "name": "Darshika Singh",
+  "designation": "Head of Marketing & Growth",
+  "org": "Pi42",
+  "style": "iif_forum"
+ },
+ {
+  "slug": "nick-dodson",
+  "name": "Nick Dodson",
+  "designation": "CEO",
+  "org": "Fuel Labs"
+ },
+ {
+  "slug": "ahaan-raizada",
+  "name": "Ahaan Raizada",
+  "designation": "Global Growth & GTM",
+  "org": "Base, Coinbase"
+ },
+ {
+  "slug": "harsh-bajpai",
+  "name": "Harsh Bajpai",
+  "designation": "Lead",
+  "org": "Zcash Labs",
+  "photo": {
+   "dx": 120
+  }
+ },
+ {
+  "slug": "rachit-agarwal",
+  "name": "Rachit Agarwal",
+  "designation": "Head of Growth",
+  "org": "Sunrise",
+  "photo": {
+   "dx": 130,
+   "zoom": 0.9,
+   "dy": 30
+  }
+ },
+ {
+  "slug": "mridul-gupta",
+  "name": "Mridul Gupta",
+  "designation": "Founding Partner",
+  "org": "CoinDCX"
+ },
+ {
+  "slug": "madhukar-pandey",
+  "name": "Madhukar Pandey",
+  "designation": "ADG",
+  "org": "Maharashtra Police",
+  "style": "iif_forum",
+  "photo": {
+   "dx": 110
+  }
+ },
+ {
+  "slug": "nisha-kant-ojha",
+  "name": "Nisha Kant Ojha",
+  "designation": "Cyber Security Expert",
+  "org": "",
+  "style": "iif_forum",
+  "photo": {
+   "dx": 150
+  }
+ },
+ {
+  "slug": "kaushal-bheda",
+  "name": "Kaushal Bheda",
+  "designation": "Director",
+  "org": "Pelorus Technologies",
+  "style": "iif_forum",
+  "photo": {
+   "dx": 90
+  }
+ },
+ {
+  "slug": "n-shridhar",
+  "name": "N Shridhar",
+  "designation": "Chief Investment & Strategy Officer, Group Director and CEO – Real Estate & Infrastructure (Industrial & Logistics)",
+  "org": "Hiranandani Group",
+  "name_lines": [
+   "N SHRIDHAR"
+  ],
+  "desig_lines": [
+   "Chief Investment & Strategy Officer,",
+   "Group Director and CEO – Real Estate",
+   "& Infrastructure (Industrial & Logistics)",
+   "Hiranandani Group"
+  ],
+  "desig_size": 22,
+  "photo": {
+   "dx": 140
+  }
+ },
+ {
+  "slug": "vinod-tanwani",
+  "name": "Vinod Tanwani",
+  "designation": "Principal Commissioner of Income Tax",
+  "org": "",
+  "style": "iif_forum",
+  "photo": {
+   "dx": 110
+  }
+ },
+ {
+  "slug": "abhishek-mundada",
+  "name": "Abhishek Mundada",
+  "designation": "Partner",
+  "org": "Dhruva LLP",
+  "style": "iif_forum",
+  "photo": {
+   "dx": 110
+  }
+ },
+ {
+  "slug": "dinesh-c-patwari",
+  "name": "Dinesh C Patwari",
+  "designation": "Retired IRS",
+  "org": "",
+  "style": "iif_forum",
+  "photo": {
+   "dx": 110
+  }
+ },
+ {
+  "slug": "kanhaiya-singh",
+  "name": "Kanhaiya Singh",
+  "designation": "Co-Founder",
+  "org": "E-Sutra",
+  "style": "iif_forum",
+  "photo": {
+   "dx": 150
+  }
+ },
+ {
+  "slug": "devraj-sanyal",
+  "name": "Dr Devraj Sanyal",
+  "designation": "Head AI & Data Sciences",
+  "org": "Reserve Bank Innovation Hub",
+  "style": "iif_forum",
+  "photo": {
+   "dx": 150
+  },
+  "name_lines": [
+   "DR DEVRAJ",
+   "SANYAL"
+  ]
+ }
+]

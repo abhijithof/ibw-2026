@@ -1,0 +1,7 @@
+#target illustrator
+(function(){ var doc=null; for (var i=0;i<app.documents.length;i++) if (app.documents[i].name=="PhotoOp.ai") doc=app.documents[i];
+var o=["docColor "+doc.documentColorSpace,"placed "+doc.placedItems.length,"raster "+doc.rasterItems.length,"text "+doc.textFrames.length,"symbols "+doc.symbolItems.length,"plugin "+doc.pluginItems.length,"mesh "+doc.meshItems.length];
+for (i=0;i<doc.placedItems.length;i++){var p=doc.placedItems[i],nm="?",ex="?";try{nm=decodeURI(p.file.fsName);ex=p.file.exists}catch(e){nm="ERR "+e}var b=p.geometricBounds;o.push("PLACED "+nm+" exists="+ex+" w "+((b[2]-b[0])/72).toFixed(1)+" h "+((b[1]-b[3])/72).toFixed(1)+" L "+(b[0]/72).toFixed(1)+" T "+(b[1]/72).toFixed(1)+" hidden="+p.hidden);}
+for (i=0;i<doc.rasterItems.length;i++){var r=doc.rasterItems[i],b=r.geometricBounds,em="?";try{em=r.embedded}catch(e){}var nm="";try{nm=r.file?decodeURI(r.file.name):""}catch(e){}o.push("RASTER '"+r.name+"' "+nm+" emb="+em+" cs="+r.imageColorSpace+" w "+((b[2]-b[0])/72).toFixed(1)+" h "+((b[1]-b[3])/72).toFixed(1)+" L "+(b[0]/72).toFixed(1)+" T "+(b[1]/72).toFixed(1)+" layerLocked="+r.layer.locked);}
+for (i=0;i<doc.textFrames.length;i++){var t=doc.textFrames[i],b=t.geometricBounds;o.push("TEXT '"+t.contents+"' font "+t.textRange.characterAttributes.textFont.name+" L "+(b[0]/72).toFixed(1)+" T "+(b[1]/72).toFixed(1)+" layer "+t.layer.name);}
+var f=new File("C:/Users/USER/print-audit/inspect_out2.txt");f.encoding="UTF-8";f.open("w");f.write(o.join("\n"));f.close();return "ok";})();

@@ -1,0 +1,102 @@
+<!doctype html>
+<!-- No `class="dark"`. It was vestigial: nothing in src read it, no `dark:`
+     variant was ever configured, and the theme now rides on `data-theme`,
+     written by the script below before the first paint. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- viewport-fit=cover so env(safe-area-inset-*) resolves inside a WebView.
+
+         interactive-widget=resizes-content is the software keyboard. The shell
+         locks document scroll (see html[data-shell] in tokens.css), which also
+         removes the browser's own "scroll the page to reveal the focused field"
+         fallback — and the chat composer is pinned to the bottom of its pane.
+         Chrome and Android honour this attribute and shrink the layout viewport
+         for the keyboard; iOS Safari ignores it, which is why useShellViewport
+         measures visualViewport into --kb as well. Belt and braces, because the
+         two platforms fix it at different layers. -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+
+    <!-- Only read when the page is launched from a Home Screen icon. The
+         manifest's `display: standalone` already covers iOS 15.4+; this is the
+         older-iOS belt. In standalone there is no Safari toolbar at all, so
+         env(safe-area-inset-bottom) becomes the real home-indicator inset
+         permanently — which is exactly where `--s-4 + --safe-b` was 50px of
+         dead bar and `max()` is 34. -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <!-- `default`, DELIBERATELY NOT `black-translucent`. Translucent lays the
+         page UNDER the status bar and forces LIGHT glyphs forever; `.topbar`
+         paints var(--ground), which is #F5F6F4 in the light theme — white on
+         near-white. Declared rather than omitted so nobody "upgrades" it
+         without reading this. -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <!-- ONE theme-color, with an id, and no `media` attribute. A media-scoped
+         pair follows the OS, which would fight an explicit choice: a user on a
+         light Mac who picks dark would get a light browser chrome. The script
+         below is the single owner of this value. -->
+    <meta id="theme-color" name="theme-color" content="#0E0F0E" />
+    <meta name="color-scheme" content="light dark" />
+
+    <!--
+      THE THEME, BEFORE THE FIRST PAINT.
+
+      Classic script, no `type`, no `defer`: it must run during parse and before
+      the body renders, or a dark-preferring user gets one white frame on every
+      cold load — which is the single most-noticed bug a theme toggle can ship.
+      It is inline for the same reason. A separate file is a second round trip.
+
+      localStorage, NOT platform.secureStorage. That wrapper is async and on
+      native it is the Keychain, which a WebView's inline script cannot read —
+      the preference would be forgotten on every native launch. A theme is not a
+      secret. The `ic.` prefix matches KEY_PREFIX in src/platform/web.ts so the
+      script and the app read the same key.
+    -->
+    <script>
+      ;(function () {
+        var html = document.documentElement
+        var theme = 'dark'
+        try {
+          var stored = localStorage.getItem('ic.ui.theme')
+          theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark'
+        } catch (e) {
+          /* Safari in private mode throws on localStorage. Dark is the brand
+             default and the venue is a darkened hall, so it is the safe fall. */
+        }
+        html.setAttribute('data-theme', theme)
+        var meta = document.getElementById('theme-color')
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#F5F6F4' : '#0E0F0E')
+      })()
+    </script>
+    <!-- /, not a hand-written './'. Vite substitutes the base at build
+         time, which is the only way one file can serve both targets: './' for
+         Capacitor, where an absolute /mark-64.svg 404s off the device
+         filesystem, and '/' for the web, where a relative one 404s on any
+         nested route (/agenda/:id would ask for /agenda/mark-64.svg). See the
+         note at the top of vite.config.ts. -->
+    <link rel="icon" href="/mark-64.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-96x96.png" sizes="96x96" type="image/png" />
+    <!-- 180x180, the size iOS actually asks for. It was pointing at the 192
+         PWA icon, which iOS accepted and downscaled on every launch — a soft
+         Home Screen icon next to everything else on the phone. -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>IBW Connect — India Blockchain Week 2026</title>
+    <script type="module" crossorigin src="/assets/index-Cmbl0y-M.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-VanCRcYS.js">
+    <link rel="modulepreload" crossorigin href="/assets/router-GV_yp6CO.js">
+    <link rel="modulepreload" crossorigin href="/assets/query-B6y4_KSR.js">
+    <link rel="modulepreload" crossorigin href="/assets/schema-COoUKrvh.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DSe0BeNa.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

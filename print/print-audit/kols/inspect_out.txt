@@ -1,0 +1,351 @@
+AB1 'Artboard 1' L -77.48 T 79.12 w 24.00 h 36.00
+AB2 'Day' L -77.48 T 26.27 w 24.00 h 36.00
+AB3 'Artboard 1 copy 2' L -42.20 T 26.27 w 24.00 h 36.00
+AB4 'Artboard 1 copy 3' L -42.20 T 79.12 w 24.00 h 36.00
+LAYER 'Layer 1' vis=true locked=false
+  TextFrame '' L -32.97 T -0.67 w 5.54 h 1.04 'Please explore' font=JostRoman-Medium
+  GroupItem '' L -38.95 T 10.93 w 17.50 h 5.32 n=2
+    GroupItem '' L -35.81 T 6.89 w 11.21 h 1.28 n=2
+      PathItem '' L -24.97 T 6.59 w 0.38 h 0.59
+      GroupItem '' L -35.81 T 6.89 w 10.74 h 1.28 n=23
+        PathItem '' L -25.46 T 6.42 w 0.40 h 0.43
+        PathItem '' L -25.75 T 6.42 w 0.23 h 0.42
+        CompoundPathItem '' L -26.22 T 6.42 w 0.37 h 0.43
+        PathItem '' L -26.69 T 6.42 w 0.40 h 0.43
+        PathItem '' L -27.12 T 6.42 w 0.34 h 0.43
+        PathItem '' L -27.58 T 6.42 w 0.40 h 0.43
+        CompoundPathItem '' L -28.03 T 6.57 w 0.40 h 0.57
+        CompoundPathItem '' L -28.75 T 6.42 w 0.41 h 0.43
+        PathItem '' L -29.08 T 6.51 w 0.27 h 0.51
+        CompoundPathItem '' L -29.56 T 6.42 w 0.42 h 0.60
+        PathItem '' L -30.07 T 6.41 w 0.43 h 0.59
+        PathItem '' L -30.34 T 6.42 w 0.23 h 0.42
+        PathItem '' L -30.95 T 6.58 w 0.52 h 0.59
+        CompoundPathItem '' L -31.61 T 6.42 w 0.37 h 0.43
+        CompoundPathItem '' L -31.81 T 6.59 w 0.11 h 0.59
+        CompoundPathItem '' L -32.34 T 6.59 w 0.42 h 0.60
+        PathItem '' L -32.80 T 6.42 w 0.38 h 0.42
+        PathItem '' L -33.00 T 6.57 w 0.08 h 0.57
+        GroupItem '' L -35.81 T 6.89 w 0.26 h 1.24 n=1
+          PathItem '' L -35.81 T 6.89 w 0.26 h 1.24
+        GroupItem '' L -35.32 T 6.36 w 1.40 h 0.71 n=1
+          PathItem '' L -35.32 T 6.36 w 1.40 h 0.71
+        GroupItem '' L -34.69 T 6.89 w 1.12 h 0.94 n=1
+          PathItem '' L -34.69 T 6.89 w 1.12 h 0.94
+        GroupItem '' L -35.46 T 6.89 w 1.54 h 1.24 n=1
+          PathItem '' L -35.46 T 6.89 w 1.54 h 1.24
+        GroupItem '' L -34.57 T 6.89 w 0.99 h 1.28 n=1
+          PathItem '' L -34.57 T 6.89 w 0.99 h 1.28
+    GroupItem '' L -38.95 T 10.93 w 17.50 h 2.69 n=10
+      CompoundPathItem '' L -22.97 T 9.87 w 1.52 h 1.59
+      CompoundPathItem '' L -24.73 T 9.82 w 1.62 h 1.52
+      CompoundPathItem '' L -26.48 T 9.87 w 1.52 h 1.59
+      CompoundPathItem '' L -28.45 T 10.61 w 1.88 h 2.31
+      CompoundPathItem '' L -30.76 T 10.93 w 1.18 h 2.63
+      CompoundPathItem '' L -31.56 T 10.66 w 0.58 h 2.36
+      CompoundPathItem '' L -33.41 T 10.88 w 1.49 h 2.57
+      CompoundPathItem '' L -35.04 T 9.86 w 1.36 h 1.61
+      CompoundPathItem '' L -36.81 T 9.87 w 1.52 h 1.59
+      CompoundPathItem '' L -38.95 T 10.61 w 2.07 h 2.31
+  TextFrame '' L -4.27 T 14.57 w 45.52 h 10.50 'STANDEE 2' font=JostRoman-Medium
+  TextFrame '' L -49.16 T 10.11 w 2.83 h 7.32 'x' font=JostRoman-Medium
+  TextFrame '' L -49.30 T 62.90 w 2.83 h 7.32 'x' font=JostRoman-Medium
+  TextFrame '' L -4.09 T 6.09 w 12.63 h 2.18 'BACK TO BACK' font=JostRoman-Medium
+  TextFrame '' L -3.36 T 57.12 w 12.63 h 2.18 'BACK TO BACK' font=JostRoman-Medium
+  TextFrame '' L -3.70 T 65.46 w 44.38 h 10.50 'STANDEE 1' font=JostRoman-Medium
+  RasterItem '' L -33.05 T 49.88 w 5.69 h 5.69 embedded 
+  TextFrame '' L 55.72 T 60.21 w 0.13 h 0.13 '' font=?
+  PlacedItem '' L -37.47 T 68.39 w 14.54 h 14.54 FILE C:\Users\USER\Downloads\Cover (1).png exists=true
+  RasterItem '' L -33.37 T -2.20 w 6.31 h 6.31 embedded 
+  GroupItem 'IBW 2026 Conference lockup' L -34.34 T 24.17 w 8.37 h 2.84 n=16
+    PathItem '' L -32.03 T 22.11 w 0.51 h 0.58
+    CompoundPathItem '' L -31.49 T 22.11 w 0.59 h 0.58
+    PathItem '' L -30.87 T 22.12 w 0.59 h 0.61
+    CompoundPathItem '' L -30.26 T 22.10 w 0.42 h 0.55
+    CompoundPathItem '' L -29.84 T 22.10 w 0.45 h 0.55
+    CompoundPathItem '' L -29.37 T 22.10 w 0.47 h 0.55
+    CompoundPathItem '' L -28.88 T 22.10 w 0.45 h 0.55
+    PathItem '' L -28.42 T 22.12 w 0.59 h 0.61
+    PathItem '' L -27.79 T 22.11 w 0.51 h 0.58
+    CompoundPathItem '' L -27.27 T 22.10 w 0.45 h 0.55
+    PathItem '' L -32.71 T 22.33 w 6.64 h 0.99
+    PathItem '' L -30.26 T 23.63 w 1.29 h 1.03
+    CompoundPathItem '' L -31.06 T 23.57 w 0.69 h 0.94
+    PathItem '' L -31.57 T 23.57 w 0.32 h 0.94
+    GroupItem '' L -34.34 T 24.17 w 2.66 h 2.66 n=20
+      PathItem '' L -32.63 T 24.12 w 0.87 h 0.67 op37.9999995231628
+      CompoundPathItem '' L -34.34 T 24.17 w 2.66 h 2.66
+      PathItem '' L -32.38 T 24.12 w 0.62 h 0.83 op40.0000005960465
+      PathItem '' L -34.26 T 23.48 w 0.83 h 0.62 op40.0000005960465
+      PathItem '' L -32.63 T 24.13 w 0.87 h 0.67 op40.0000005960465
+      PathItem '' L -32.63 T 24.13 w 0.87 h 0.67 op40.0000005960465
+      PathItem '' L -34.27 T 23.48 w 0.67 h 0.87 op40.0000005960465
+      PathItem '' L -33.34 T 24.13 w 0.60 h 0.82 op40.0000005960465
+      PathItem '' L -34.27 T 22.49 w 0.83 h 0.60 op40.0000005960465
+      PathItem '' L -33.62 T 24.13 w 0.87 h 0.56 op40.0000005960465
+      PathItem '' L -34.27 T 22.49 w 0.56 h 0.87 op40.0000005960465
+      PathItem '' L -33.62 T 22.50 w 0.89 h 0.89 op40.0000005960465
+      PathItem '' L -34.00 T 22.79 w 1.23 h 0.24 op40.0000005960465
+      PathItem '' L -33.62 T 23.48 w 0.88 h 0.88 op40.0000005960465
+      PathItem '' L -32.65 T 23.48 w 0.90 h 0.89 op40.0000005960465
+      PathItem '' L -32.69 T 23.87 w 0.24 h 1.23 op40.0000005960465
+      CompoundPathItem '' L -34.27 T 23.57 w 2.58 h 1.68 op40.0000005960465
+      CompoundPathItem '' L -34.31 T 24.17 w 2.63 h 2.63
+      PathItem '' L -34.31 T 24.17 w 2.63 h 2.63
+      PathItem '' L -31.70 T 23.57 w 0.01 h 0.01 op40.0000005960465
+    TextFrame 'Year' L -28.86 T 23.74 w 2.90 h 1.60 '2026' font=JostItalic-Light
+  GroupItem '' L -36.79 T 18.38 w 13.17 h 2.38 n=22
+    CompoundPathItem '' L -27.05 T 17.03 w 0.95 h 1.00
+    CompoundPathItem '' L -27.85 T 17.03 w 0.78 h 1.00
+    CompoundPathItem '' L -29.33 T 17.03 w 0.90 h 1.00
+    CompoundPathItem '' L -30.19 T 17.03 w 0.67 h 1.00
+    CompoundPathItem '' L -31.10 T 17.03 w 0.79 h 1.00
+    CompoundPathItem '' L -31.95 T 17.06 w 0.79 h 1.06
+    CompoundPathItem '' L -33.13 T 17.06 w 1.08 h 1.06
+    CompoundPathItem '' L -34.20 T 17.03 w 0.92 h 1.00
+    CompoundPathItem '' L -24.54 T 18.37 w 0.93 h 1.10
+    CompoundPathItem '' L -25.78 T 18.34 w 1.08 h 1.06
+    CompoundPathItem '' L -26.18 T 18.32 w 0.25 h 1.00
+    CompoundPathItem '' L -27.09 T 18.32 w 0.79 h 1.00
+    CompoundPathItem '' L -28.05 T 18.38 w 1.06 h 1.07
+    CompoundPathItem '' L -28.70 T 18.32 w 0.79 h 1.00
+    CompoundPathItem '' L -29.55 T 18.34 w 0.79 h 1.06
+    CompoundPathItem '' L -30.83 T 18.32 w 0.79 h 1.00
+    CompoundPathItem '' L -31.69 T 18.34 w 0.79 h 1.06
+    CompoundPathItem '' L -32.79 T 18.38 w 1.06 h 1.07
+    CompoundPathItem '' L -33.72 T 18.34 w 0.86 h 1.05
+    CompoundPathItem '' L -34.72 T 18.32 w 0.90 h 1.00
+    CompoundPathItem '' L -35.95 T 18.34 w 1.08 h 1.06
+    CompoundPathItem '' L -36.79 T 18.32 w 0.74 h 1.00
+  RasterItem '' L -44.20 T 28.55 w 28.00 h 41.18 embedded 
+  GroupItem '' L -70.85 T 2.04 w 10.62 h 1.83 n=11
+    CompoundPathItem '' L -61.04 T 2.04 w 0.81 h 1.40
+    CompoundPathItem '' L -62.18 T 1.48 w 0.94 h 1.28
+    CompoundPathItem '' L -63.17 T 1.48 w 0.82 h 0.85
+    CompoundPathItem '' L -63.68 T 1.92 w 0.32 h 1.29
+    CompoundPathItem '' L -64.84 T 1.92 w 1.00 h 1.33
+    CompoundPathItem '' L -66.36 T 1.49 w 0.83 h 0.87
+    CompoundPathItem '' L -67.36 T 1.46 w 0.97 h 1.22
+    CompoundPathItem '' L -67.91 T 1.75 w 0.55 h 1.12
+    CompoundPathItem '' L -68.32 T 1.92 w 0.32 h 1.29
+    CompoundPathItem '' L -69.47 T 2.04 w 0.95 h 1.42
+    CompoundPathItem '' L -70.85 T 1.97 w 1.33 h 1.34
+  RasterItem '' L -69.11 T -0.65 w 7.19 h 7.19 embedded 
+  GroupItem '' L -74.24 T 11.61 w 17.51 h 6.68 n=2
+    CompoundPathItem '' L -68.89 T 9.21 w 12.16 h 2.08
+    PathItem '' L -74.24 T 11.61 w 5.69 h 6.68
+  GroupItem 'IBW 2026 Conference lockup' L -69.62 T 24.17 w 8.37 h 2.84 n=16
+    PathItem '' L -67.31 T 22.11 w 0.51 h 0.58
+    CompoundPathItem '' L -66.77 T 22.11 w 0.59 h 0.58
+    PathItem '' L -66.15 T 22.12 w 0.59 h 0.61
+    CompoundPathItem '' L -65.54 T 22.10 w 0.42 h 0.55
+    CompoundPathItem '' L -65.12 T 22.10 w 0.45 h 0.55
+    CompoundPathItem '' L -64.66 T 22.10 w 0.47 h 0.55
+    CompoundPathItem '' L -64.16 T 22.10 w 0.45 h 0.55
+    PathItem '' L -63.70 T 22.12 w 0.59 h 0.61
+    PathItem '' L -63.07 T 22.11 w 0.51 h 0.58
+    CompoundPathItem '' L -62.55 T 22.10 w 0.45 h 0.55
+    PathItem '' L -67.99 T 22.33 w 6.64 h 0.99
+    PathItem '' L -65.54 T 23.63 w 1.29 h 1.03
+    CompoundPathItem '' L -66.34 T 23.57 w 0.69 h 0.94
+    PathItem '' L -66.85 T 23.57 w 0.32 h 0.94
+    GroupItem '' L -69.62 T 24.17 w 2.66 h 2.66 n=20
+      PathItem '' L -67.91 T 24.12 w 0.87 h 0.67 op37.9999995231628
+      CompoundPathItem '' L -69.62 T 24.17 w 2.66 h 2.66
+      PathItem '' L -67.66 T 24.12 w 0.62 h 0.83 op40.0000005960465
+      PathItem '' L -69.55 T 23.48 w 0.83 h 0.62 op40.0000005960465
+      PathItem '' L -67.91 T 24.13 w 0.87 h 0.67 op40.0000005960465
+      PathItem '' L -67.91 T 24.13 w 0.87 h 0.67 op40.0000005960465
+      PathItem '' L -69.55 T 23.48 w 0.67 h 0.87 op40.0000005960465
+      PathItem '' L -68.62 T 24.13 w 0.60 h 0.82 op40.0000005960465
+      PathItem '' L -69.55 T 22.49 w 0.83 h 0.60 op40.0000005960465
+      PathItem '' L -68.90 T 24.13 w 0.87 h 0.56 op40.0000005960465
+      PathItem '' L -69.55 T 22.49 w 0.56 h 0.87 op40.0000005960465
+      PathItem '' L -68.90 T 22.50 w 0.89 h 0.89 op40.0000005960465
+      PathItem '' L -69.29 T 22.79 w 1.23 h 0.24 op40.0000005960465
+      PathItem '' L -68.90 T 23.48 w 0.88 h 0.88 op40.0000005960465
+      PathItem '' L -67.93 T 23.48 w 0.90 h 0.89 op40.0000005960465
+      PathItem '' L -67.97 T 23.87 w 0.24 h 1.23 op40.0000005960465
+      CompoundPathItem '' L -69.55 T 23.57 w 2.58 h 1.68 op40.0000005960465
+      CompoundPathItem '' L -69.59 T 24.17 w 2.63 h 2.63
+      PathItem '' L -69.59 T 24.17 w 2.63 h 2.63
+      PathItem '' L -66.98 T 23.57 w 0.01 h 0.01 op40.0000005960465
+    TextFrame 'Year' L -64.14 T 23.74 w 2.90 h 1.60 '2026' font=JostItalic-Light
+  GroupItem '' L -72.07 T 18.38 w 13.17 h 2.38 n=22
+    CompoundPathItem '' L -62.33 T 17.03 w 0.95 h 1.00
+    CompoundPathItem '' L -63.13 T 17.03 w 0.78 h 1.00
+    CompoundPathItem '' L -64.61 T 17.03 w 0.90 h 1.00
+    CompoundPathItem '' L -65.48 T 17.03 w 0.67 h 1.00
+    CompoundPathItem '' L -66.38 T 17.03 w 0.79 h 1.00
+    CompoundPathItem '' L -67.23 T 17.06 w 0.79 h 1.06
+    CompoundPathItem '' L -68.41 T 17.06 w 1.08 h 1.06
+    CompoundPathItem '' L -69.48 T 17.03 w 0.92 h 1.00
+    CompoundPathItem '' L -59.83 T 18.37 w 0.93 h 1.10
+    CompoundPathItem '' L -61.06 T 18.34 w 1.08 h 1.06
+    CompoundPathItem '' L -61.46 T 18.32 w 0.25 h 1.00
+    CompoundPathItem '' L -62.37 T 18.32 w 0.79 h 1.00
+    CompoundPathItem '' L -63.33 T 18.38 w 1.06 h 1.07
+    CompoundPathItem '' L -63.98 T 18.32 w 0.79 h 1.00
+    CompoundPathItem '' L -64.84 T 18.34 w 0.79 h 1.06
+    CompoundPathItem '' L -66.11 T 18.32 w 0.79 h 1.00
+    CompoundPathItem '' L -66.97 T 18.34 w 0.79 h 1.06
+    CompoundPathItem '' L -68.07 T 18.38 w 1.06 h 1.07
+    CompoundPathItem '' L -69.00 T 18.34 w 0.86 h 1.05
+    CompoundPathItem '' L -70.00 T 18.32 w 0.90 h 1.00
+    CompoundPathItem '' L -71.23 T 18.34 w 1.08 h 1.06
+    CompoundPathItem '' L -72.07 T 18.32 w 0.74 h 1.00
+  RasterItem '' L -79.48 T 28.55 w 28.00 h 41.18 embedded 
+  GroupItem '' L -35.74 T 54.34 w 11.58 h 1.83 n=13
+    CompoundPathItem '' L -24.47 T 54.22 w 0.32 h 1.29
+    CompoundPathItem '' L -25.49 T 53.78 w 0.82 h 0.85
+    CompoundPathItem '' L -26.53 T 53.79 w 0.83 h 0.87
+    CompoundPathItem '' L -27.95 T 53.83 w 1.40 h 0.94
+    CompoundPathItem '' L -28.85 T 54.34 w 0.81 h 1.40
+    CompoundPathItem '' L -29.52 T 54.05 w 0.55 h 1.12
+    CompoundPathItem '' L -30.50 T 53.78 w 0.91 h 0.86
+    CompoundPathItem '' L -31.45 T 54.19 w 0.76 h 1.69
+    CompoundPathItem '' L -32.07 T 54.34 w 0.27 h 1.40
+    CompoundPathItem '' L -33.10 T 53.79 w 0.83 h 0.87
+    CompoundPathItem '' L -33.81 T 54.22 w 0.57 h 1.72
+    CompoundPathItem '' L -34.57 T 53.76 w 0.82 h 0.85
+    CompoundPathItem '' L -35.74 T 54.22 w 1.00 h 1.33
+  RasterItem '' L -68.52 T 50.56 w 6.07 h 6.13 embedded 
+  RasterItem '' L -71.91 T 68.44 w 12.86 h 12.86 embedded 
+  GroupItem 'IBW 2026 Conference lockup' L -69.62 T 77.03 w 8.37 h 2.84 n=16
+    PathItem '' L -67.31 T 74.97 w 0.51 h 0.58
+    CompoundPathItem '' L -66.77 T 74.97 w 0.59 h 0.58
+    PathItem '' L -66.15 T 74.98 w 0.59 h 0.61
+    CompoundPathItem '' L -65.54 T 74.95 w 0.42 h 0.55
+    CompoundPathItem '' L -65.12 T 74.95 w 0.45 h 0.55
+    CompoundPathItem '' L -64.66 T 74.95 w 0.47 h 0.55
+    CompoundPathItem '' L -64.16 T 74.95 w 0.45 h 0.55
+    PathItem '' L -63.70 T 74.98 w 0.59 h 0.61
+    PathItem '' L -63.07 T 74.97 w 0.51 h 0.58
+    CompoundPathItem '' L -62.55 T 74.95 w 0.45 h 0.55
+    PathItem '' L -67.99 T 75.18 w 6.64 h 0.99
+    PathItem '' L -65.54 T 76.49 w 1.29 h 1.03
+    CompoundPathItem '' L -66.34 T 76.42 w 0.69 h 0.94
+    PathItem '' L -66.85 T 76.43 w 0.32 h 0.94
+    GroupItem '' L -69.62 T 77.03 w 2.66 h 2.66 n=20
+      PathItem '' L -67.91 T 76.98 w 0.87 h 0.67 op37.9999995231628
+      CompoundPathItem '' L -69.62 T 77.03 w 2.66 h 2.66
+      PathItem '' L -67.66 T 76.98 w 0.62 h 0.83 op40.0000005960465
+      PathItem '' L -69.55 T 76.34 w 0.83 h 0.62 op40.0000005960465
+      PathItem '' L -67.91 T 76.98 w 0.87 h 0.67 op40.0000005960465
+      PathItem '' L -67.91 T 76.98 w 0.87 h 0.67 op40.0000005960465
+      PathItem '' L -69.55 T 76.34 w 0.67 h 0.87 op40.0000005960465
+      PathItem '' L -68.62 T 76.98 w 0.60 h 0.82 op40.0000005960465
+      PathItem '' L -69.55 T 75.35 w 0.83 h 0.60 op40.0000005960465
+      PathItem '' L -68.90 T 76.98 w 0.87 h 0.56 op40.0000005960465
+      PathItem '' L -69.55 T 75.34 w 0.56 h 0.87 op40.0000005960465
+      PathItem '' L -68.90 T 75.36 w 0.89 h 0.89 op40.0000005960465
+      PathItem '' L -69.29 T 75.64 w 1.23 h 0.24 op40.0000005960465
+      PathItem '' L -68.90 T 76.34 w 0.88 h 0.88 op40.0000005960465
+      PathItem '' L -67.93 T 76.33 w 0.90 h 0.89 op40.0000005960465
+      PathItem '' L -67.97 T 76.72 w 0.24 h 1.23 op40.0000005960465
+      CompoundPathItem '' L -69.55 T 76.43 w 2.58 h 1.68 op40.0000005960465
+      CompoundPathItem '' L -69.59 T 77.03 w 2.63 h 2.63
+      PathItem '' L -69.59 T 77.03 w 2.63 h 2.63
+      PathItem '' L -66.98 T 76.43 w 0.01 h 0.01 op40.0000005960465
+    TextFrame 'Year' L -64.14 T 76.60 w 2.90 h 1.60 '2026' font=JostItalic-Light
+  GroupItem '' L -73.24 T 53.49 w 15.56 h 1.72 n=15
+    CompoundPathItem '' L -58.30 T 53.05 w 0.62 h 0.85
+    CompoundPathItem '' L -59.34 T 53.03 w 0.82 h 0.85
+    CompoundPathItem '' L -60.40 T 53.03 w 0.97 h 1.22
+    CompoundPathItem '' L -61.33 T 53.05 w 0.91 h 0.86
+    CompoundPathItem '' L -62.46 T 53.46 w 1.13 h 1.26
+    CompoundPathItem '' L -64.17 T 53.05 w 0.94 h 1.28
+    CompoundPathItem '' L -65.16 T 53.05 w 0.82 h 0.85
+    CompoundPathItem '' L -65.67 T 53.48 w 0.32 h 1.29
+    CompoundPathItem '' L -66.89 T 53.46 w 1.13 h 1.26
+    CompoundPathItem '' L -68.56 T 53.05 w 0.95 h 0.87
+    CompoundPathItem '' L -69.18 T 53.32 w 0.55 h 1.12
+    CompoundPathItem '' L -70.20 T 53.06 w 0.95 h 1.25
+    CompoundPathItem '' L -71.26 T 53.03 w 0.97 h 1.22
+    CompoundPathItem '' L -71.93 T 53.05 w 0.62 h 0.85
+    CompoundPathItem '' L -73.24 T 53.49 w 1.09 h 1.32
+  GroupItem '' L -72.07 T 72.28 w 13.17 h 2.38 n=22
+    CompoundPathItem '' L -62.33 T 70.93 w 0.95 h 1.00
+    CompoundPathItem '' L -63.13 T 70.93 w 0.78 h 1.00
+    CompoundPathItem '' L -64.61 T 70.93 w 0.90 h 1.00
+    CompoundPathItem '' L -65.48 T 70.93 w 0.67 h 1.00
+    CompoundPathItem '' L -66.38 T 70.93 w 0.79 h 1.00
+    CompoundPathItem '' L -67.23 T 70.95 w 0.79 h 1.06
+    CompoundPathItem '' L -68.41 T 70.95 w 1.08 h 1.06
+    CompoundPathItem '' L -69.48 T 70.93 w 0.92 h 1.00
+    CompoundPathItem '' L -59.83 T 72.27 w 0.93 h 1.10
+    CompoundPathItem '' L -61.06 T 72.24 w 1.08 h 1.06
+    CompoundPathItem '' L -61.46 T 72.22 w 0.25 h 1.00
+    CompoundPathItem '' L -62.37 T 72.22 w 0.79 h 1.00
+    CompoundPathItem '' L -63.33 T 72.28 w 1.06 h 1.07
+    CompoundPathItem '' L -63.98 T 72.22 w 0.79 h 1.00
+    CompoundPathItem '' L -64.84 T 72.24 w 0.79 h 1.06
+    CompoundPathItem '' L -66.11 T 72.22 w 0.79 h 1.00
+    CompoundPathItem '' L -66.97 T 72.24 w 0.79 h 1.06
+    CompoundPathItem '' L -68.07 T 72.28 w 1.06 h 1.07
+    CompoundPathItem '' L -69.00 T 72.24 w 0.86 h 1.05
+    CompoundPathItem '' L -70.00 T 72.22 w 0.90 h 1.00
+    CompoundPathItem '' L -71.23 T 72.24 w 1.08 h 1.06
+    CompoundPathItem '' L -72.07 T 72.22 w 0.74 h 1.00
+  RasterItem '' L -79.48 T 81.40 w 28.00 h 41.18 embedded 
+  GroupItem 'IBW 2026 Conference lockup' L -34.34 T 77.03 w 8.37 h 2.84 n=16
+    PathItem '' L -32.03 T 74.97 w 0.51 h 0.58
+    CompoundPathItem '' L -31.49 T 74.97 w 0.59 h 0.58
+    PathItem '' L -30.87 T 74.98 w 0.59 h 0.61
+    CompoundPathItem '' L -30.26 T 74.95 w 0.42 h 0.55
+    CompoundPathItem '' L -29.84 T 74.95 w 0.45 h 0.55
+    CompoundPathItem '' L -29.37 T 74.95 w 0.47 h 0.55
+    CompoundPathItem '' L -28.88 T 74.95 w 0.45 h 0.55
+    PathItem '' L -28.42 T 74.98 w 0.59 h 0.61
+    PathItem '' L -27.79 T 74.97 w 0.51 h 0.58
+    CompoundPathItem '' L -27.27 T 74.95 w 0.45 h 0.55
+    PathItem '' L -32.71 T 75.18 w 6.64 h 0.99
+    PathItem '' L -30.26 T 76.49 w 1.29 h 1.03
+    CompoundPathItem '' L -31.06 T 76.42 w 0.69 h 0.94
+    PathItem '' L -31.57 T 76.43 w 0.32 h 0.94
+    GroupItem '' L -34.34 T 77.03 w 2.66 h 2.66 n=20
+      PathItem '' L -32.63 T 76.98 w 0.87 h 0.67 op37.9999995231628
+      CompoundPathItem '' L -34.34 T 77.03 w 2.66 h 2.66
+      PathItem '' L -32.38 T 76.98 w 0.62 h 0.83 op40.0000005960465
+      PathItem '' L -34.26 T 76.34 w 0.83 h 0.62 op40.0000005960465
+      PathItem '' L -32.63 T 76.98 w 0.87 h 0.67 op40.0000005960465
+      PathItem '' L -32.63 T 76.98 w 0.87 h 0.67 op40.0000005960465
+      PathItem '' L -34.27 T 76.34 w 0.67 h 0.87 op40.0000005960465
+      PathItem '' L -33.34 T 76.98 w 0.60 h 0.82 op40.0000005960465
+      PathItem '' L -34.27 T 75.35 w 0.83 h 0.60 op40.0000005960465
+      PathItem '' L -33.62 T 76.98 w 0.87 h 0.56 op40.0000005960465
+      PathItem '' L -34.27 T 75.34 w 0.56 h 0.87 op40.0000005960465
+      PathItem '' L -33.62 T 75.36 w 0.89 h 0.89 op40.0000005960465
+      PathItem '' L -34.00 T 75.64 w 1.23 h 0.24 op40.0000005960465
+      PathItem '' L -33.62 T 76.34 w 0.88 h 0.88 op40.0000005960465
+      PathItem '' L -32.65 T 76.33 w 0.90 h 0.89 op40.0000005960465
+      PathItem '' L -32.69 T 76.72 w 0.24 h 1.23 op40.0000005960465
+      CompoundPathItem '' L -34.27 T 76.43 w 2.58 h 1.68 op40.0000005960465
+      CompoundPathItem '' L -34.31 T 77.03 w 2.63 h 2.63
+      PathItem '' L -34.31 T 77.03 w 2.63 h 2.63
+      PathItem '' L -31.70 T 76.43 w 0.01 h 0.01 op40.0000005960465
+    TextFrame 'Year' L -28.86 T 76.60 w 2.90 h 1.60 '2026' font=JostItalic-Light
+  GroupItem '' L -36.79 T 71.23 w 13.17 h 2.38 n=22
+    CompoundPathItem '' L -27.05 T 69.89 w 0.95 h 1.00
+    CompoundPathItem '' L -27.85 T 69.89 w 0.78 h 1.00
+    CompoundPathItem '' L -29.33 T 69.89 w 0.90 h 1.00
+    CompoundPathItem '' L -30.19 T 69.89 w 0.67 h 1.00
+    CompoundPathItem '' L -31.10 T 69.89 w 0.79 h 1.00
+    CompoundPathItem '' L -31.95 T 69.91 w 0.79 h 1.06
+    CompoundPathItem '' L -33.13 T 69.91 w 1.08 h 1.06
+    CompoundPathItem '' L -34.20 T 69.89 w 0.92 h 1.00
+    CompoundPathItem '' L -24.54 T 71.22 w 0.93 h 1.10
+    CompoundPathItem '' L -25.78 T 71.19 w 1.08 h 1.06
+    CompoundPathItem '' L -26.18 T 71.17 w 0.25 h 1.00
+    CompoundPathItem '' L -27.09 T 71.17 w 0.79 h 1.00
+    CompoundPathItem '' L -28.05 T 71.23 w 1.06 h 1.07
+    CompoundPathItem '' L -28.70 T 71.17 w 0.79 h 1.00
+    CompoundPathItem '' L -29.55 T 71.19 w 0.79 h 1.06
+    CompoundPathItem '' L -30.83 T 71.17 w 0.79 h 1.00
+    CompoundPathItem '' L -31.69 T 71.19 w 0.79 h 1.06
+    CompoundPathItem '' L -32.79 T 71.23 w 1.06 h 1.07
+    CompoundPathItem '' L -33.72 T 71.19 w 0.86 h 1.05
+    CompoundPathItem '' L -34.72 T 71.17 w 0.90 h 1.00
+    CompoundPathItem '' L -35.95 T 71.19 w 1.08 h 1.06
+    CompoundPathItem '' L -36.79 T 71.17 w 0.74 h 1.00
+  RasterItem '' L -44.20 T 81.40 w 28.00 h 41.18 embedded 

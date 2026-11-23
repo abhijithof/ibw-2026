@@ -1,0 +1,190 @@
+{
+ "tiers": {
+  "title": [
+   {
+    "id": "56f3f6b06b",
+    "name": "Binance",
+    "file": "files/56f3f6b06b.png",
+    "w": 2400,
+    "h": 481,
+    "scale": 1.0,
+    "mode": "white"
+   }
+  ],
+  "platinum": [
+   {
+    "id": "7ad9b3c079",
+    "name": "CoinDCX",
+    "file": "files/7ad9b3c079.png",
+    "w": 2398,
+    "h": 482,
+    "scale": 1.0,
+    "mode": "white"
+   },
+   {
+    "id": "4ce4f05481",
+    "name": "CoinSwitch",
+    "file": "files/4ce4f05481.png",
+    "w": 2394,
+    "h": 312,
+    "scale": 1.0,
+    "mode": "white"
+   },
+   {
+    "id": "447a54a852",
+    "name": "BINGOLD",
+    "file": "files/447a54a852.png",
+    "w": 3000,
+    "h": 847,
+    "scale": 1.15,
+    "mode": "original"
+   }
+  ],
+  "gold": [
+   {
+    "id": "7fa7456421",
+    "name": "Blockmaze",
+    "file": "files/7fa7456421.png",
+    "w": 2374,
+    "h": 327,
+    "scale": 1.0,
+    "mode": "white"
+   },
+   {
+    "id": "ed7ed42ab8",
+    "name": "Mudrex",
+    "file": "files/ed7ed42ab8.png",
+    "w": 1738,
+    "h": 464,
+    "scale": 1.0,
+    "mode": "white",
+    "file_white": "files/ed7ed42ab8_white.png"
+   },
+   {
+    "id": "269c062cc1",
+    "name": "a7",
+    "file": "files/269c062cc1.png",
+    "w": 2000,
+    "h": 254,
+    "scale": 1.0,
+    "mode": "white"
+   }
+  ],
+  "silver": [
+   {
+    "id": "d3b57a8a7e",
+    "name": "Tangem",
+    "file": "files/d3b57a8a7e.png",
+    "w": 2384,
+    "h": 508,
+    "scale": 1.0,
+    "mode": "white"
+   },
+   {
+    "id": "ae17b496a9",
+    "name": "Pi42",
+    "file": "files/ae17b496a9.png",
+    "w": 2381,
+    "h": 835,
+    "scale": 1.0,
+    "mode": "white",
+    "file_white": "files/ae17b496a9_white.png"
+   },
+   {
+    "id": "53dceb0152",
+    "name": "Bybit",
+    "file": "files/53dceb0152.png",
+    "w": 2400,
+    "h": 800,
+    "scale": 0.88,
+    "mode": "white"
+   },
+   {
+    "id": "c03941ddc1",
+    "name": "Verem",
+    "file": "files/c03941ddc1.png",
+    "w": 900,
+    "h": 249,
+    "scale": 1.1,
+    "mode": "white"
+   },
+   {
+    "id": "15607114a1",
+    "name": "Liminal",
+    "file": "files/15607114a1.png",
+    "w": 2389,
+    "h": 435,
+    "scale": 1.0,
+    "mode": "white"
+   }
+  ],
+  "bronze": [
+   {
+    "id": "e8a90394d9",
+    "name": "RNS.ID",
+    "file": "files/e8a90394d9.png",
+    "w": 2400,
+    "h": 547,
+    "scale": 0.88,
+    "mode": "white"
+   },
+   {
+    "id": "9dcde6445c",
+    "name": "WazirX",
+    "file": "files/9dcde6445c.png",
+    "w": 2397,
+    "h": 537,
+    "scale": 1.0,
+    "mode": "white"
+   },
+   {
+    "id": "5f1b2d6983",
+    "name": "Limocoin",
+    "file": "files/5f1b2d6983.png",
+    "w": 990,
+    "h": 990,
+    "scale": 1.2,
+    "mode": "white",
+    "file_white": "files/5f1b2d6983_white.png"
+   },
+   {
+    "id": "2d68f74e3d",
+    "name": "Cosmic",
+    "file": "files/2d68f74e3d.png",
+    "w": 1793,
+    "h": 462,
+    "scale": 1.0,
+    "mode": "white",
+    "file_white": "files/2d68f74e3d_white.png"
+   },
+   {
+    "id": "69e302924f",
+    "name": "MochaTrade",
+    "file": "files/69e302924f.png",
+    "w": 2800,
+    "h": 391,
+    "scale": 1.1,
+    "mode": "white"
+   },
+   {
+    "id": "9909338ba6",
+    "name": "Fuel",
+    "file": "files/9909338ba6.png",
+    "w": 2399,
+    "h": 552,
+    "scale": 1.0,
+    "mode": "white"
+   },
+   {
+    "id": "b0375ff1f4",
+    "name": "BORN.LIVE",
+    "file": "files/b0375ff1f4.png",
+    "w": 1152,
+    "h": 160,
+    "scale": 1.3,
+    "mode": "white"
+   }
+  ]
+ },
+ "pattern": true
+}

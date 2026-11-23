@@ -1,0 +1,175 @@
+{
+ "fps": 30,
+ "duration": 830,
+ "picH": 1240,
+ "segs": [
+  {
+   "kind": "clip",
+   "clip": "kol4274",
+   "from": 0.0,
+   "start": 0,
+   "dur": 140,
+   "src": "segs/v2_00_kol4274.mov",
+   "caps": [
+    {
+     "f": 0,
+     "text": "India Blockchain Week,"
+    },
+    {
+     "f": 33,
+     "text": "the event we wait for"
+    },
+    {
+     "f": 102,
+     "text": "all year long."
+    }
+   ],
+   "zoom": 1.0
+  },
+  {
+   "kind": "clip",
+   "clip": "kol0354",
+   "from": 1.3,
+   "start": 140,
+   "dur": 88,
+   "src": "segs/v2_01_kol0354.mov",
+   "caps": [
+    {
+     "f": 0,
+     "text": "I'm coming to India's"
+    },
+    {
+     "f": 43,
+     "text": "biggest blockchain event."
+    }
+   ],
+   "zoom": 1.0
+  },
+  {
+   "kind": "clip",
+   "clip": "abhijit",
+   "from": 6.02,
+   "start": 228,
+   "dur": 122,
+   "src": "segs/v2_02_abhijit.mov",
+   "caps": [
+    {
+     "f": 0,
+     "text": "Official KOL partner"
+    },
+    {
+     "f": 41,
+     "text": "at India Blockchain Week 2026."
+    }
+   ],
+   "zoom": 1.0
+  },
+  {
+   "kind": "clip",
+   "clip": "kol5756",
+   "from": 8.8,
+   "start": 350,
+   "dur": 83,
+   "src": "segs/v2_03_kol5756.mov",
+   "caps": [
+    {
+     "f": 0,
+     "text": "I'm super excited,"
+    },
+    {
+     "f": 39,
+     "text": "and I'm coming to meet you all!"
+    }
+   ],
+   "zoom": 1.12
+  },
+  {
+   "kind": "clip",
+   "clip": "kol0483",
+   "from": 9.98,
+   "start": 433,
+   "dur": 86,
+   "src": "segs/v2_04_kol0483.mov",
+   "caps": [
+    {
+     "f": 0,
+     "text": "I'll be there, you'll be there,"
+    },
+    {
+     "f": 47,
+     "text": "it's going to be a lot of fun!"
+    }
+   ],
+   "zoom": 1.0
+  },
+  {
+   "kind": "clip",
+   "clip": "kol491",
+   "from": 27.45,
+   "start": 519,
+   "dur": 56,
+   "src": "segs/v2_05_kol491.mov",
+   "caps": [
+    {
+     "f": 0,
+     "text": "And you must come too!"
+    }
+   ],
+   "zoom": 1.0
+  },
+  {
+   "kind": "clip",
+   "clip": "abhishek",
+   "from": 17.06,
+   "start": 575,
+   "dur": 100,
+   "src": "segs/v2_06_abhishek.mov",
+   "caps": [
+    {
+     "f": 0,
+     "text": "See you on 1st & 2nd November"
+    },
+    {
+     "f": 61,
+     "text": "at Fairmont Mumbai."
+    }
+   ],
+   "zoom": 1.0
+  },
+  {
+   "kind": "clip",
+   "clip": "shyam",
+   "from": 30.8,
+   "start": 675,
+   "dur": 32,
+   "src": "segs/v2_07_shyam.mov",
+   "caps": [
+    {
+     "f": 0,
+     "text": "See you in Mumbai."
+    }
+   ],
+   "zoom": 1.0
+  },
+  {
+   "kind": "clip",
+   "clip": "pratik",
+   "from": 19.4,
+   "start": 707,
+   "dur": 72,
+   "src": "segs/v2_08_pratik.mov",
+   "caps": [
+    {
+     "f": 0,
+     "text": "Let's build the future together."
+    }
+   ],
+   "zoom": 1.0
+  },
+  {
+   "kind": "end",
+   "start": 779,
+   "dur": 51
+  }
+ ]
+}

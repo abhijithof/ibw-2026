@@ -1,0 +1,931 @@
+[
+ {
+  "id": "b01d5db417",
+  "title": "Registration & Networking",
+  "speakers": [],
+  "group": "Infinity D1",
+  "seq": 1,
+  "stage": "Infinity Stage, Day 1",
+  "time": "08:30 – 10:30",
+  "format": "BREAK",
+  "flags": [],
+  "created": 1793204978.0886242
+ },
+ {
+  "id": "a3d2a59efa",
+  "title": "Welcome to IBW 2026",
+  "speakers": [
+   "19d6eca7aa"
+  ],
+  "group": "Infinity D1",
+  "seq": 2,
+  "stage": "Infinity Stage, Day 1",
+  "time": "10:30 – 10:45",
+  "format": "KEYNOTE",
+  "flags": [],
+  "created": 1793204978.0896254
+ },
+ {
+  "id": "e85cc3624f",
+  "title": "How India Wins Really Big in the New Economy",
+  "speakers": [
+   "6d4bfb9d32"
+  ],
+  "group": "Infinity D1",
+  "seq": 3,
+  "stage": "Infinity Stage, Day 1",
+  "time": "10:45 – 11:00",
+  "format": "KEYNOTE",
+  "flags": [],
+  "created": 1793204978.0956252
+ },
+ {
+  "id": "9024b59bb8",
+  "title": "India Landscape Report Launch 2026",
+  "speakers": [
+   "14f5ec6dfa"
+  ],
+  "group": "Infinity D1",
+  "seq": 4,
+  "stage": "Infinity Stage, Day 1",
+  "time": "11:00 – 11:20",
+  "format": "KEYNOTE",
+  "flags": [],
+  "created": 1793204978.0991306
+ },
+ {
+  "id": "0045bf0080",
+  "title": "TradFi-DeFi Convergence & the Financial Super App Evolution",
+  "speakers": [
+   "671d186226",
+   "c9dbc978a3"
+  ],
+  "group": "Infinity D1",
+  "seq": 5,
+  "stage": "Infinity Stage, Day 1",
+  "time": "11:20 – 11:45",
+  "format": "FIRESIDE",
+  "flags": [
+   "title from the 2026-10-31 15:02 sheet (was 'Fireside w/ Binance'); its subtitle 'Exploring how crypto exchanges...' is left off the wall"
+  ],
+  "created": 1793204978.1076832
+ },
+ {
+  "id": "16a1f4e0a1",
+  "title": "Collateral Is the New Bridge: RWAs Merge TradFi and DeFi",
+  "speakers": [
+   "1024b9bdaf",
+   "671d186226",
+   "69e38d49a9",
+   "7d005cf7d3"
+  ],
+  "group": "Infinity D1",
+  "seq": 6,
+  "stage": "Infinity Stage, Day 1",
+  "time": "11:45 – 12:30",
+  "format": "PANEL",
+  "flags": [],
+  "created": 1793204978.120711
+ },
+ {
+  "id": "167831c408",
+  "title": "India’s Balance Sheet On-Chain: Gold, Land and Bonds",
+  "speakers": [
+   "4bd3839ee8",
+   "5daee5cd89",
+   "14f5ec6dfa"
+  ],
+  "group": "Infinity D1",
+  "seq": 7,
+  "stage": "Infinity Stage, Day 1",
+  "time": "12:30 – 01:00",
+  "format": "PANEL",
+  "flags": [
+   "Varun Chugh: the sheet writes the company as BINGOLD; set as BinGold, as elsewhere"
+  ],
+  "created": 1793204978.1327114
+ },
+ {
+  "id": "807858ed87",
+  "title": "Lunch Break",
+  "speakers": [],
+  "group": "Infinity D1",
+  "seq": 8,
+  "stage": "Infinity Stage, Day 1",
+  "time": "01:00 – 02:00",
+  "format": "BREAK",
+  "flags": [],
+  "created": 1793204978.1327114
+ },
+ {
+  "id": "b0c66dea0f",
+  "title": "No Star, No Fee, No Media Plan: The Hanuman Ansh Story",
+  "speakers": [
+   "efde16df43",
+   "1ec790a3fb"
+  ],
+  "group": "Infinity D1",
+  "seq": 9,
+  "stage": "Infinity Stage, Day 1",
+  "time": "02:00 – 02:20",
+  "format": "FIRESIDE",
+  "flags": [],
+  "created": 1793387689.8316472
+ },
+ {
+  "id": "5d2bf684b6",
+  "title": "The Next 100 Million Will Never Search for 'Crypto'",
+  "speakers": [
+   "69e38d49a9"
+  ],
+  "group": "Infinity D1",
+  "seq": 10,
+  "stage": "Infinity Stage, Day 1",
+  "time": "02:20 – 02:40",
+  "format": "KEYNOTE",
+  "flags": [],
+  "created": 1793387689.8316472
+ },
+ {
+  "id": "9dd7b6b788",
+  "title": "The Stablecoin Stack: Emerging-Market Rails, What Is Missing",
+  "speakers": [
+   "6ba330540e",
+   "5aaf5d62e2",
+   "9f0d92e1e3",
+   "8403a491df"
+  ],
+  "group": "Infinity D1",
+  "seq": 11,
+  "stage": "Infinity Stage, Day 1",
+  "time": "02:40 – 03:20",
+  "format": "PANEL",
+  "flags": [],
+  "created": 1793204978.15675
+ },
+ {
+  "id": "7cc88dc4ec",
+  "title": "Future of Ownership & the Rise of Third Markets",
+  "speakers": [
+   "5daee5cd89"
+  ],
+  "group": "Infinity D1",
+  "seq": 12,
+  "stage": "Infinity Stage, Day 1",
+  "time": "03:20 – 03:40",
+  "format": "KEYNOTE",
+  "flags": [],
+  "created": 1793204978.15675
+ },
+ {
+  "id": "46c2b260d7",
+  "title": "Special Address",
+  "speakers": [
+   "5d0f77fa52"
+  ],
+  "group": "Infinity D1",
+  "seq": 13,
+  "stage": "Infinity Stage, Day 1",
+  "time": "03:40 – 04:00",
+  "format": "KEYNOTE",
+  "flags": [
+   "the sheet titles this slot only 'Reserved'; the wall says SPECIAL ADDRESS, rename it if there is a title"
+  ],
+  "created": 1793387689.832647
+ },
+ {
+  "id": "ae96e61b4e",
+  "title": "A Tale of Two Strategies: Why Liquid and Venture Diverge",
+  "speakers": [
+   "460df083db",
+   "d9a818f709",
+   "a71adf6af2",
+   "14f5ec6dfa"
+  ],
+  "group": "Infinity D1",
+  "seq": 14,
+  "stage": "Infinity Stage, Day 1",
+  "time": "04:00 – 04:40",
+  "format": "PANEL",
+  "flags": [],
+  "created": 1793204978.169813
+ },
+ {
+  "id": "110d97dc19",
+  "title": "What Happens When AI Can Build a Protocol?",
+  "speakers": [
+   "6e0e36e770",
+   "1ea9ff432d",
+   "3399dd4aef",
+   "56084b4920"
+  ],
+  "group": "Infinity D1",
+  "seq": 15,
+  "stage": "Infinity Stage, Day 1",
+  "time": "04:40 – 05:10",
+  "format": "PANEL",
+  "flags": [
+   "moderator 'Aditya Dinersh, Growth & Ecosystem, Starkware' = Adithya Dinesh (kept his title Ecosystem Manager, as on Day 2)"
+  ],
+  "created": 1793204978.1778128
+ },
+ {
+  "id": "685d941374",
+  "title": "Devcon in India: What It Means for Indian Builders",
+  "speakers": [
+   "dd6d7765a6"
+  ],
+  "group": "Infinity D1",
+  "seq": 16,
+  "stage": "Infinity Stage, Day 1",
+  "time": "05:10 – 05:20",
+  "format": "KEYNOTE",
+  "flags": [
+   "moved from Day 2 to Day 1 in this agenda"
+  ],
+  "created": 1793387689.8341558
+ },
+ {
+  "id": "1af46e9a7b",
+  "title": "Day 1 Wrapup and Day 2 Preview by Crypto Addy",
+  "speakers": [],
+  "group": "Infinity D1",
+  "seq": 17,
+  "stage": "Infinity Stage, Day 1",
+  "time": "05:20 – 05:30",
+  "format": "BREAK",
+  "flags": [],
+  "created": 1793204978.1778128
+ },
+ {
+  "id": "669aff647b",
+  "title": "Registration and Networking",
+  "speakers": [],
+  "group": "Infinity D2",
+  "seq": 1,
+  "stage": "Infinity Stage, Day 2",
+  "time": "08:30 – 10:30",
+  "format": "BREAK",
+  "flags": [],
+  "created": 1793204978.1778128
+ },
+ {
+  "id": "238b829c14",
+  "title": "Invisible Stack: Fast, Private and Connected On-Chain Finance",
+  "speakers": [
+   "24c3f4d87c",
+   "5bd5f2ef05",
+   "035662abff",
+   "56084b4920"
+  ],
+  "group": "Infinity D2",
+  "seq": 2,
+  "stage": "Infinity Stage, Day 2",
+  "time": "10:00 – 10:45",
+  "format": "PANEL",
+  "flags": [
+   "10:45 – 11:30 in sheet (3) overlaps the 11:10 slot",
+   "Adithya: the sheet says 'Ecosystem Manager'; kept 'Ecosystem & Growth' (the user's correction)"
+  ],
+  "created": 1793204978.1998763,
+  "speaker_text": {
+   "56084b4920": {
+    "designation": "Ecosystem Manager",
+    "company": "Starkware"
+   }
+  }
+ },
+ {
+  "id": "f101d0e054",
+  "title": "India at the Edge: Technology, Power and the Future",
+  "speakers": [
+   "3fe894f069",
+   "69259bdf71"
+  ],
+  "group": "Infinity D2",
+  "seq": 3,
+  "stage": "Infinity Stage, Day 2",
+  "time": "10:45 – 11:15",
+  "format": "PANEL",
+  "flags": [
+   "sheet (3) lists Ashima Batra in this row, but the user says she is not part of this session: Tuhin A. Sinha + moderator Bhupendra Chaubey"
+  ],
+  "created": 1793455980.9951499
+ },
+ {
+  "id": "6c05b266f0",
+  "title": "Gift City Opportunities",
+  "speakers": [
+   "04d4284abc"
+  ],
+  "group": "Infinity D2",
+  "seq": 4,
+  "stage": "Infinity Stage, Day 2",
+  "time": "11:15 – 11:30",
+  "format": "KEYNOTE",
+  "flags": [],
+  "created": 1793204978.2118802
+ },
+ {
+  "id": "d438eb05cf",
+  "title": "Your Money, Your Custody: Hardware, Institutions and Wallets",
+  "speakers": [
+   "dfb224d64f",
+   "165495c274",
+   "4dfc5f3781"
+  ],
+  "group": "Infinity D2",
+  "seq": 5,
+  "stage": "Infinity Stage, Day 2",
+  "time": "11:30 – 12:00",
+  "format": "PANEL",
+  "flags": [
+   "Claire McCafferty is off this panel in sheet (3)",
+   "Alvin Kan: the sheet says 'Chief Operating Office' (kept Officer)"
+  ],
+  "created": 1793204978.229393
+ },
+ {
+  "id": "f90c16cb74",
+  "title": "Futures, Perps and the Indian Trader: Crypto Derivatives",
+  "speakers": [
+   "0373848e7b",
+   "83d9241c42",
+   "98eabfe795",
+   "527c1a1914",
+   "eb7d7f5b75"
+  ],
+  "group": "Infinity D2",
+  "seq": 6,
+  "stage": "Infinity Stage, Day 2",
+  "time": "12:00 – 12:45",
+  "format": "PANEL",
+  "flags": [],
+  "created": 1793387689.8366694
+ },
+ {
+  "id": "21f0ab3488",
+  "title": "The Future of Crypto Exchanges: Mainstream Financial Infrastructure",
+  "speakers": [
+   "2f5872e8ef"
+  ],
+  "group": "Infinity D2",
+  "seq": 7,
+  "stage": "Infinity Stage, Day 2",
+  "time": "12:45 – 01:05",
+  "format": "KEYNOTE",
+  "flags": [
+   "Rohit Jain: the sheet spells it 'Stratergy'"
+  ],
+  "created": 1793387689.8366694
+ },
+ {
+  "id": "cbae1fa7b6",
+  "title": "Growing Under the Rulebook: Winning Users in India’s Compliance Era",
+  "speakers": [
+   "b915a1fa8c",
+   "9141139bcc",
+   "59a8a930d4",
+   "5a7e38e490"
+  ],
+  "group": "Infinity D2",
+  "seq": 8,
+  "stage": "Infinity Stage, Day 2",
+  "time": "01:05 – 01:35",
+  "format": "PANEL",
+  "flags": [
+   "moderator Rohit Aggarwal (CTO, Bharatliquid) in sheet (4), was Harsh Bajpai"
+  ],
+  "created": 1793204978.2567747,
+  "speaker_text": {}
+ },
+ {
+  "id": "7643a3c4fe",
+  "title": "Lunch Break",
+  "speakers": [],
+  "group": "Infinity D2",
+  "seq": 9,
+  "stage": "Infinity Stage, Day 2",
+  "time": "01:30 – 02:45",
+  "format": "BREAK",
+  "flags": [],
+  "created": 1793204978.2567747
+ },
+ {
+  "id": "56a572d3e6",
+  "title": "What Becomes Valuable When Intelligence Becomes Abundant",
+  "speakers": [
+   "6b98e6e1fd"
+  ],
+  "group": "Infinity D2",
+  "seq": 12,
+  "stage": "Infinity Stage, Day 2",
+  "time": "03:05 – 03:20",
+  "format": "KEYNOTE",
+  "flags": [
+   "now the first session of the FAF agenda"
+  ],
+  "created": 1793204978.2607753,
+  "event": "FAF"
+ },
+ {
+  "id": "f476bcba4b",
+  "title": "When Agents Can Pay: The Rails for AI-Powered Utility",
+  "speakers": [
+   "e654c06772",
+   "ec1845ec15",
+   "6d2e87d174",
+   "7e98664201"
+  ],
+  "group": "Infinity D2",
+  "seq": 13,
+  "stage": "Infinity Stage, Day 2",
+  "time": "03:20 – 04:00",
+  "format": "PANEL",
+  "flags": [
+   "moderator Rachit Agarwal is only on the IBW Day 2 sheet (the FAF sheet leaves it blank)"
+  ],
+  "created": 1793387689.8376694,
+  "event": "FAF"
+ },
+ {
+  "id": "85f820c316",
+  "title": "The Great Reallocation: From Utility to Culture",
+  "speakers": [
+   "6d4bfb9d32",
+   "0c0bb1a1f2",
+   "1b03fca4fb",
+   "14f5ec6dfa"
+  ],
+  "group": "Infinity D2",
+  "seq": 14,
+  "stage": "Infinity Stage, Day 2",
+  "time": "04:00 – 04:40",
+  "format": "PANEL",
+  "flags": [
+   "skipped placeholder: Leadership, Swiggy Dineout and Scenes (optional)"
+  ],
+  "created": 1793387689.8387206,
+  "event": "FAF",
+  "speaker_text": {
+   "14f5ec6dfa": {
+    "designation": "",
+    "company": "Hashed Emergent"
+   }
+  }
+ },
+ {
+  "id": "0191fcec17",
+  "title": "What AI Cannot Replicate: The Scarcity of Physical Experiences",
+  "speakers": [
+   "53c6342fa8",
+   "cc5ae8d917",
+   "6ef6aa1e10",
+   "1ec790a3fb"
+  ],
+  "group": "Infinity D2",
+  "seq": 15,
+  "stage": "Infinity Stage, Day 2",
+  "time": "04:40 – 05:20",
+  "format": "PANEL",
+  "flags": [
+   "Maninder Singh Bains: the FAF sheet says 'Maninder Singh'"
+  ],
+  "created": 1793387689.8397202,
+  "event": "FAF",
+  "speaker_text": {
+   "1ec790a3fb": {
+    "designation": "Director",
+    "company": "Aashirvad Theatres"
+   }
+  }
+ },
+ {
+  "id": "dc2f7a61d5",
+  "title": "IBW Closing by Hashed Emergent Team",
+  "speakers": [],
+  "group": "Infinity D2",
+  "seq": 16,
+  "stage": "Infinity Stage, Day 2",
+  "time": "05:20 – 05:30",
+  "format": "BREAK",
+  "flags": [],
+  "created": 1793204978.315824
+ },
+ {
+  "id": "944eb359e6",
+  "title": "Registration & Networking",
+  "speakers": [],
+  "group": "Eon D1",
+  "seq": 1,
+  "stage": "Eon Stage (Institutional Forum), Day 1",
+  "time": "08:30 – 10:40",
+  "format": "BREAK",
+  "flags": [],
+  "created": 1793204978.315824,
+  "event": "IIF"
+ },
+ {
+  "id": "f2d6098f15",
+  "title": "Opening note",
+  "speakers": [
+   "22a3aedb28"
+  ],
+  "group": "Eon D1",
+  "seq": 2,
+  "stage": "Eon Stage (Institutional Forum), Day 1",
+  "time": "10:40 – 11:00",
+  "format": "KEYNOTE",
+  "flags": [],
+  "created": 1793204978.3208237,
+  "event": "IIF"
+ },
+ {
+  "id": "69fba82e40",
+  "title": "Banking the Non-Human Client: AI x Payments",
+  "speakers": [
+   "c055b87da3",
+   "6d2e87d174",
+   "b7c833665e",
+   "6b98e6e1fd"
+  ],
+  "group": "Eon D1",
+  "seq": 3,
+  "stage": "Eon Stage (Institutional Forum), Day 1",
+  "time": "11:00 – 11:40",
+  "format": "PANEL",
+  "flags": [],
+  "created": 1793204978.3298235,
+  "event": "IIF"
+ },
+ {
+  "id": "ac800d4fb4",
+  "title": "Code, Capital, Compliance: Indian Law Meets Smart Contracts",
+  "speakers": [
+   "a9eabacee6",
+   "d06f03d4fd",
+   "21c598d2c5",
+   "df442704b7",
+   "6b201b8830"
+  ],
+  "group": "Eon D1",
+  "seq": 4,
+  "stage": "Eon Stage (Institutional Forum), Day 1",
+  "time": "11:40 – 12:20",
+  "format": "PANEL",
+  "flags": [],
+  "created": 1793204978.353117,
+  "event": "IIF"
+ },
+ {
+  "id": "6da563fbda",
+  "title": "Issue, Hold, Distribute: India’s Tokenisation Value Chain",
+  "speakers": [
+   "da51b611b0",
+   "165495c274",
+   "8b82e269f1",
+   "bee003b7d6",
+   "450e987e83"
+  ],
+  "group": "Eon D1",
+  "seq": 5,
+  "stage": "Eon Stage (Institutional Forum), Day 1",
+  "time": "12:20 – 01:00",
+  "format": "PANEL",
+  "flags": [],
+  "created": 1793204978.3670547,
+  "event": "IIF"
+ },
+ {
+  "id": "84643aa33b",
+  "title": "Lunch Break",
+  "speakers": [],
+  "group": "Eon D1",
+  "seq": 6,
+  "stage": "Eon Stage (Institutional Forum), Day 1",
+  "time": "01:00 – 02:00",
+  "format": "BREAK",
+  "flags": [],
+  "created": 1793204978.3670547,
+  "event": "IIF"
+ },
+ {
+  "id": "6f3a45dfcc",
+  "title": "Digital Assets Without Borders: Tax for Global Investors",
+  "speakers": [
+   "59dcc1f7b2",
+   "5504b7c863",
+   "2ea4b7f86a",
+   "50a0c79278"
+  ],
+  "group": "Eon D1",
+  "seq": 7,
+  "stage": "Eon Stage (Institutional Forum), Day 1",
+  "time": "03:00 – 03:40",
+  "format": "PANEL",
+  "flags": [],
+  "created": 1793387689.8446195,
+  "event": "IIF"
+ },
+ {
+  "id": "95e5d1af85",
+  "title": "Break for Shri Ashish Shelar on IBW Main Stage",
+  "speakers": [],
+  "group": "Eon D1",
+  "seq": 8,
+  "stage": "Eon Stage (Institutional Forum), Day 1",
+  "time": "03:45 – 04:15",
+  "format": "BREAK",
+  "flags": [],
+  "created": 1793387689.8446195,
+  "event": "IIF"
+ },
+ {
+  "id": "2be5b94df5",
+  "title": "Policing the Invisible: AI, Cybercrime and Digital Assets",
+  "speakers": [
+   "14e5c84771",
+   "8f4e6b0551",
+   "d35bd37f0d",
+   "6a28bd10d2"
+  ],
+  "group": "Eon D1",
+  "seq": 9,
+  "stage": "Eon Stage (Institutional Forum), Day 1",
+  "time": "04:30 – 05:15",
+  "format": "PANEL",
+  "flags": [],
+  "created": 1793387689.8446195,
+  "event": "IIF"
+ },
+ {
+  "id": "b8147a7f20",
+  "title": "Unlocking Property Liquidity: The Roadmap for Real Estate Tokenisation in India",
+  "speakers": [
+   "ec8992cc1d",
+   "5daee5cd89",
+   "165495c274"
+  ],
+  "group": "Eon D1",
+  "seq": 10,
+  "stage": "Eon Stage (Institutional Forum), Day 1",
+  "time": "05:30 – 06:15",
+  "format": "PANEL",
+  "flags": [
+   "N Sridhar: full title shortened (also CEO of Real Estate & Infrastructure, Industrial & Logistics)",
+   "Tajinder Virk and Manhar Garegrat: 'TBD jointly' in the agenda",
+   "skipped placeholder: MMRDA representative TBC",
+   "skipped moderator: 'Wion Anchor Johan/ Kanishk'"
+  ],
+  "created": 1793387689.8446195,
+  "event": "IIF"
+ },
+ {
+  "id": "612f855ad5",
+  "title": "Day 1 Close",
+  "speakers": [],
+  "group": "Eon D1",
+  "seq": 11,
+  "stage": "Eon Stage (Institutional Forum), Day 1",
+  "time": "05:15 – 05:30",
+  "format": "CLOSING",
+  "flags": [],
+  "created": 1793204978.4082625,
+  "event": "IIF"
+ },
+ {
+  "id": "f9c0de5215",
+  "title": "Registration and Networking",
+  "speakers": [],
+  "group": "Eon D2",
+  "seq": 1,
+  "stage": "Eon Stage (Institutional Forum), Day 2",
+  "time": "08:30 – 10:00",
+  "format": "BREAK",
+  "flags": [],
+  "created": 1793204978.4082625,
+  "event": "IIF"
+ },
+ {
+  "id": "0f36d17764",
+  "title": "Tokenisation",
+  "speakers": [
+   "096478de40"
+  ],
+  "group": "Eon D2",
+  "seq": 2,
+  "stage": "Eon Stage (Institutional Forum), Day 2",
+  "time": "10:30 – 10:50",
+  "format": "KEYNOTE",
+  "flags": [
+   "the sheet's title cell is empty (it read 'bn' before); the wall says OPENING KEYNOTE"
+  ],
+  "created": 1793204978.4082625,
+  "event": "IIF"
+ },
+ {
+  "id": "7a041574dd",
+  "title": "From Policy to Production: What's Live in India",
+  "speakers": [
+   "a3e321007c",
+   "cf54a01d08",
+   "26671f4e8b",
+   "8016078c01",
+   "e081364b54"
+  ],
+  "group": "Eon D2",
+  "seq": 3,
+  "stage": "Eon Stage (Institutional Forum), Day 2",
+  "time": "10:50 – 11:30",
+  "format": "PANEL",
+  "flags": [],
+  "created": 1793204978.428277,
+  "event": "IIF"
+ },
+ {
+  "id": "fb8d98762d",
+  "title": "Stress-Tested: Can Digital Asset Markets Carry Institutional Capital?",
+  "speakers": [
+   "16274df4ed",
+   "b48631a7c8",
+   "bee003b7d6"
+  ],
+  "group": "Eon D2",
+  "seq": 4,
+  "stage": "Eon Stage (Institutional Forum), Day 2",
+  "time": "11:30 – 12:00",
+  "format": "PANEL",
+  "flags": [
+   "Aishwary Gupta is off this panel in sheet (3)"
+  ],
+  "created": 1793204978.4422824,
+  "event": "IIF"
+ },
+ {
+  "id": "b044755c4b",
+  "title": "Building Trust: Security, Resilience and Investor Protection",
+  "speakers": [
+   "000ff8bbbc",
+   "671d186226",
+   "5604931c78",
+   "f07e1390bd",
+   "14f5ec6dfa"
+  ],
+  "group": "Eon D2",
+  "seq": 5,
+  "stage": "Eon Stage (Institutional Forum), Day 2",
+  "time": "12:00 – 12:50",
+  "format": "PANEL",
+  "flags": [],
+  "created": 1793204978.467344,
+  "event": "IIF",
+  "speaker_text": {
+   "14f5ec6dfa": {
+    "designation": "Investment",
+    "company": "Hashed Emergent"
+   }
+  }
+ },
+ {
+  "id": "4ee504c82b",
+  "title": "Lunch Break",
+  "speakers": [],
+  "group": "Eon D2",
+  "seq": 6,
+  "stage": "Eon Stage (Institutional Forum), Day 2",
+  "time": "12:50 – 02:00",
+  "format": "BREAK",
+  "flags": [],
+  "created": 1793204978.467344,
+  "event": "IIF"
+ },
+ {
+  "id": "7da0c0eef7",
+  "title": "Global Markets: Institutional Tokenisation Across Borders",
+  "speakers": [
+   "04d4284abc",
+   "096478de40",
+   "5daee5cd89",
+   "4f3f6982be",
+   "a9eabacee6"
+  ],
+  "group": "Eon D2",
+  "seq": 7,
+  "stage": "Eon Stage (Institutional Forum), Day 2",
+  "time": "02:00 – 02:45",
+  "format": "PANEL",
+  "flags": [
+   "Tajinder Virk: this slot calls him 'Co-Founder & CEO, Blockmaze and Finvasia Group' (one title per person: kept 'CEO & Founder, Blockmaze')"
+  ],
+  "created": 1793204978.4773455,
+  "event": "IIF",
+  "speaker_text": {
+   "5daee5cd89": {
+    "designation": "Co-Founder & CEO",
+    "company": "Blockmaze and Finvasia Group"
+   }
+  }
+ },
+ {
+  "id": "2ed088a87a",
+  "title": "Tea Break",
+  "speakers": [],
+  "group": "Eon D2",
+  "seq": 8,
+  "stage": "Eon Stage (Institutional Forum), Day 2",
+  "time": "02:45 – 03:15",
+  "format": "BREAK",
+  "flags": [],
+  "created": 1793204978.4773455,
+  "event": "IIF"
+ },
+ {
+  "id": "599d0df4d2",
+  "title": "Reimagining Fixed Income: Tokenised Bonds for India",
+  "speakers": [
+   "54adeceb4a",
+   "9b0acafdc6",
+   "2ea4b7f86a",
+   "6a28bd10d2"
+  ],
+  "group": "Eon D2",
+  "seq": 9,
+  "stage": "Eon Stage (Institutional Forum), Day 2",
+  "time": "03:15 – 04:00",
+  "format": "PANEL",
+  "flags": [],
+  "created": 1793387689.8506074,
+  "event": "IIF"
+ },
+ {
+  "id": "b5af0c3d5e",
+  "title": "Trusting the Machine: AI and India’s Financial Future",
+  "speakers": [
+   "9e444da340",
+   "bf069f952d"
+  ],
+  "group": "Eon D2",
+  "seq": 10,
+  "stage": "Eon Stage (Institutional Forum), Day 2",
+  "time": "04:30 – 05:15",
+  "format": "FIRESIDE",
+  "flags": [
+   "moderator Kanishka Sarkar: the 19:32 sheet gives no title or company"
+  ],
+  "created": 1793387689.8506074,
+  "event": "IIF"
+ },
+ {
+  "id": "3d31c170aa",
+  "title": "Institutional Forum Close",
+  "speakers": [],
+  "group": "Eon D2",
+  "seq": 11,
+  "stage": "Eon Stage (Institutional Forum), Day 2",
+  "time": "05:15 – 05:30",
+  "format": "CLOSING",
+  "flags": [],
+  "created": 1793204978.5092244,
+  "event": "IIF"
+ },
+ {
+  "id": "5ab2b490d0",
+  "title": " welcome",
+  "speakers": [
+   "5d0f77fa52"
+  ],
+  "created": 1793526404.394184,
+  "stage": "",
+  "group": "",
+  "seq": null,
+  "time": "",
+  "event": "IIF"
+ },
+ {
+  "title": "“THE VAULTS”: Bridging Technology and Commerce",
+  "speakers": [
+   "4e933c17b0"
+  ],
+  "format": "KEYNOTE",
+  "id": "7425592523",
+  "stage": "Infinity Stage, Day 2",
+  "group": "Infinity D2",
+  "created": 1793556638.108949,
+  "flags": [],
+  "seq": 10,
+  "time": "02:45 – 03:00"
+ },
+ {
+  "title": "Future Asset Forum Introduction",
+  "speakers": [],
+  "format": "EMCEE",
+  "event": "FAF",
+  "id": "aa90e55646",
+  "stage": "Infinity Stage, Day 2",
+  "group": "Infinity D2",
+  "created": 1793556638.108949,
+  "flags": [],
+  "seq": 11,
+  "time": "03:00 – 03:05"
+ }
+]
